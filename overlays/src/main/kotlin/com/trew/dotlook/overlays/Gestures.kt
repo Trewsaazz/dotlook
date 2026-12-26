@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
@@ -25,6 +26,7 @@ import com.trew.dotlook.core.Feature
 import com.trew.dotlook.core.Overlay
 import com.trew.dotlook.core.Pref
 import com.trew.dotlook.core.Scene
+import com.trew.dotlook.core.asState
 import com.trew.dotlook.core.settings
 import com.trew.dotlook.design.*
 import kotlin.math.abs
@@ -49,15 +51,30 @@ class NavPill(private val context: Context) : Overlay {
             Box(Modifier.fillMaxSize().semantics { contentDescription = label; onClick { context.run(OverlayPrefs.PILL_TAP); true } }
                 .pointerInput(Unit) { detectTapGestures(onTap = { context.run(OverlayPrefs.PILL_TAP) }, onLongPress = { context.run(OverlayPrefs.PILL_HOLD) }) }
                 .pointerInput(Unit) { var way = 0f; detectDragGestures(onDragStart = { way = 0f }, onDragEnd = { if (abs(way) > 60) context.run(if (way < 0) OverlayPrefs.PILL_LEFT else OverlayPrefs.PILL_RIGHT) }) { c, by -> c.consume(); way += by.x } }, Alignment.Center) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(12.dp).clip(CircleShape).background(Dot.look.background.copy(alpha = 0.8f)).padding(horizontal = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                    repeat(9) { Box(Modifier.size(4.dp).clip(CircleShape).background(if (it == 4) Dot.look.accent else Dot.look.text)) }
-                }
+                PillFace()
             }
         }
     }
 
     override fun scene(scene: Scene) { if (scene.clear && !scene.fullscreen) window?.show() else window?.hide() }
     override fun stop() { window?.hide(); window = null }
+}
+
+@Composable
+private fun PillFace() {
+    val look = Dot.look
+    val style by OverlayPrefs.PILL_STYLE.asState(); val scale by OverlayPrefs.PILL_SIZE.asState(); val plate by OverlayPrefs.PILL_PLATE.asState()
+    val alpha by OverlayPrefs.PILL_ALPHA.asState(); val accent by OverlayPrefs.PILL_ACCENT.asState()
+    val middle = if (accent) look.accent else look.text
+    val back = Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(12.dp * scale).alpha(alpha).then(if (!plate) Modifier else if (look.glass != null) Modifier.sheet(pill = true) else Modifier.clip(CircleShape).background(look.background.copy(alpha = 0.8f)))
+    Row(back.padding(horizontal = 6.dp), if (style == 3) Arrangement.Center else Arrangement.SpaceBetween, Alignment.CenterVertically) {
+        when (style) {
+            1 -> Box(Modifier.weight(1f).height(4.dp * scale).clip(CircleShape).background(middle))
+            2 -> repeat(5) { Box(Modifier.size(14.dp, 3.dp * scale).clip(CircleShape).background(if (it == 2) middle else look.text)) }
+            3 -> Box(Modifier.size(7.dp * scale).clip(CircleShape).background(middle))
+            else -> repeat(9) { Box(Modifier.size(4.dp * scale).clip(CircleShape).background(if (it == 4) middle else look.text)) }
+        }
+    }
 }
 
 /** Two thin strips at the sides. Swiping inwards runs an action. Their height is limited so Back keeps working elsewhere. */
@@ -77,7 +94,7 @@ class EdgeGestures(private val context: Context) : Overlay {
                     var way = 0f
                     detectDragGestures(onDragStart = { way = 0f }, onDragEnd = { if (abs(way) > 90) context.run(pref) }) { c, by -> c.consume(); way += by.x }
                 }, if (side == Gravity.START) Alignment.CenterStart else Alignment.CenterEnd) {
-                    Box(Modifier.width(3.dp).height(36.dp).clip(CircleShape).background(Dot.look.text.copy(alpha = 0.35f)))
+                    Box(Modifier.width(3.dp).height(36.dp).clip(CircleShape).background(Dot.look.text.copy(alpha = OverlayPrefs.EDGE_SHOW.asState().value)))
                 }
             }
         }

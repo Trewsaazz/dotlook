@@ -30,10 +30,14 @@ fun rememberBattery(): State<Battery> {
     }
 }
 
-/** Current minute. Waits for Android's own minute signal instead of polling. */
+/** Current minute. Waits for Android's own minute signal instead of polling, unless [seconds] are shown. */
 @Composable
-fun rememberNow(): State<LocalDateTime> {
+fun rememberNow(seconds: Boolean = false): State<LocalDateTime> {
     val c = LocalContext.current.applicationContext
+    if (seconds) return produceState(LocalDateTime.now()) {
+        val power = c.getSystemService(android.os.PowerManager::class.java)
+        while (true) { if (power.isInteractive) value = LocalDateTime.now(); delay(1_000 - System.currentTimeMillis() % 1_000) }
+    }
     return produceState(LocalDateTime.now()) {
         val r = object : BroadcastReceiver() { override fun onReceive(x: Context, i: Intent) { value = LocalDateTime.now() } }
         c.registerReceiver(r, IntentFilter(Intent.ACTION_TIME_TICK).apply { addAction(Intent.ACTION_TIME_CHANGED); addAction(Intent.ACTION_TIMEZONE_CHANGED); addAction(Intent.ACTION_SCREEN_ON) })

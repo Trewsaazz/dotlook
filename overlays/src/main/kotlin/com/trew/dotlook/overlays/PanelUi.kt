@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,21 +66,21 @@ fun PanelScreen(panel: Panel) {
             }
         }
     }
-    Box(Modifier.fillMaxSize().background(look.background.copy(alpha = progress * (0.72f + 0.26f * look.opacity))).quietClick { panel.close() }) {
+    Box(Modifier.fillMaxSize().background(look.background.copy(alpha = progress * (look.glass?.veil ?: (0.72f + 0.26f * look.opacity)))).quietClick { panel.close() }) {
         Column(
             Modifier.fillMaxSize().graphicsLayer { translationY = (progress - 1) * size.height * 0.25f; alpha = (progress * 1.6f - 0.4f).coerceIn(0f, 1f) }
                 .safeDrawingPadding().padding(horizontal = 14.dp),
         ) {
             Header(panel, editing) { editing = !editing }
             val wide = LocalConfiguration.current.run { screenWidthDp > screenHeightDp }
-            val history by OverlayPrefs.PANEL_HISTORY.asState()
+            val history by OverlayPrefs.PANEL_HISTORY.asState(); val sliders by OverlayPrefs.PANEL_SLIDERS.asState(); val media by OverlayPrefs.PANEL_MEDIA.asState()
             if (wide) Row(Modifier.weight(1f), Arrangement.spacedBy(14.dp)) {
-                LazyColumn(Modifier.weight(1f).nestedScroll(push), verticalArrangement = Arrangement.spacedBy(10.dp)) { item { TileGrid(panel, editing) }; item { Sliders() }; item { MediaCard() } }
+                LazyColumn(Modifier.weight(1f).nestedScroll(push), verticalArrangement = Arrangement.spacedBy(10.dp)) { item { TileGrid(panel, editing) }; if (sliders) item { Sliders() }; if (media) item { MediaCard() } }
                 LazyColumn(Modifier.weight(1f).nestedScroll(push), verticalArrangement = Arrangement.spacedBy(8.dp)) { notices(panel, history) }
             } else LazyColumn(Modifier.weight(1f).nestedScroll(push), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
                 item(key = "tiles") { TileGrid(panel, editing) }
-                item(key = "sliders") { Sliders() }
-                item(key = "media") { MediaCard() }
+                if (sliders) item(key = "sliders") { Sliders() }
+                if (media) item(key = "media") { MediaCard() }
                 notices(panel, history)
             }
             // Large, always visible way to the original panel and out of ours.
@@ -98,8 +99,8 @@ private fun Header(panel: Panel, editing: Boolean, edit: () -> Unit) {
     val now by rememberNow()
     Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            MatrixText(now.format(context.timeFormat()), 30.dp)
-            Spacer(Modifier.height(6.dp))
+            val clock by OverlayPrefs.PANEL_CLOCK.asState()
+            if (clock != 2) { MatrixText(now.format(context.timeFormat()), if (clock == 1) 46.dp else 30.dp); Spacer(Modifier.height(6.dp)) }
             DotText(now.format(day("EEEEdMMMM")).cap(), style = Type.small, color = Dot.look.dim)
         }
         DotIconButton(if (editing) "check" else "edit", stringResource(if (editing) Core.string.done else Core.string.edit), active = editing, size = 44.dp, onClick = edit)
@@ -125,12 +126,13 @@ private fun TileGrid(panel: Panel, editing: Boolean) {
     val current by rememberUpdatedState(tiles)
     fun save(list: List<Placed>) = store.put(OverlayPrefs.TILES, TileLayout.text(list))
 
-    BoxWithConstraints { val unit = (maxWidth - 8.dp * (columns - 1)) / columns
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val gap = OverlayPrefs.TILE_GAP.asState().value.dp
+    BoxWithConstraints { val unit = (maxWidth - gap * (columns - 1)) / columns
+    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
         TileLayout.rows(tiles, columns).forEach { row ->
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(gap)) {
                 row.forEach { p -> key(p.tile) {
-                    val m = Modifier.width(unit * p.span + 8.dp * (p.span - 1)).onGloballyPositioned { places[p.tile] = it.boundsInWindow() }.alpha(if (dragged == p.tile) 0.4f else 1f)
+                    val m = Modifier.width(unit * p.span + gap * (p.span - 1)).onGloballyPositioned { places[p.tile] = it.boundsInWindow() }.alpha(if (dragged == p.tile) 0.4f else 1f)
                     if (editing) EditTile(p, columns, m.pointerInput(p.tile) {
                         // Hold and drag over another tile to swap places.
                         detectDragGesturesAfterLongPress(onDragStart = { dragged = p.tile }, onDragEnd = { dragged = null }, onDragCancel = { dragged = null }) { change, _ ->
@@ -153,7 +155,7 @@ private fun TileGrid(panel: Panel, editing: Boolean) {
         if (editing) {
             DotText(stringResource(Core.string.tiles_how), style = Type.small, color = Dot.look.dim)
             Tile.entries.filter { t -> tiles.none { it.tile == t } }.chunked(4).forEach { row -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-                row.forEach { t -> val name = stringResource(t.title); Column(Modifier.weight(1f).press { save(tiles + Placed(t, 1)) }.semantics { contentDescription = name }.clip(Dot.look.shape(0.8f)).background(Dot.look.surface).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                row.forEach { t -> val name = stringResource(t.title); Column(Modifier.weight(1f).press { save(tiles + Placed(t, 1)) }.semantics { contentDescription = name }.sheet(scale = 0.8f).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     GlyphIcon(t.glyph, size = 20.dp, color = Dot.look.dim); Spacer(Modifier.height(4.dp)); DotText(name, style = Type.small, color = Dot.look.dim, maxLines = 1) } }
                 repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
             } }
@@ -164,12 +166,19 @@ private fun TileGrid(panel: Panel, editing: Boolean) {
 @Composable
 private fun TileButton(p: Placed, s: TileState, modifier: Modifier, onLong: () -> Unit, onClick: () -> Unit) {
     val look = Dot.look
-    val back by animateColorAsState(if (s.on) look.text else look.surface, look.move(160), label = "tile")
-    val front = if (s.on) look.background else look.text
+    val accent by OverlayPrefs.TILE_ACCENT.asState(); val shape by OverlayPrefs.TILE_SHAPE.asState(); val height by OverlayPrefs.TILE_HEIGHT.asState()
+    val names by OverlayPrefs.TILE_NAMES.asState(); val dots by OverlayPrefs.TILE_DOTS.asState()
+    val lit = if (accent) look.accent else look.text
+    val back by animateColorAsState(if (s.on) lit else look.surface, look.move(160), label = "tile")
+    val front = if (!s.on) look.text else if (accent) onColor(lit) else look.background
+    val outer = if (shape == 1) CircleShape else look.shape(if (shape == 2) 0.15f else 1f)
     val name = stringResource(p.tile.title)
-    Row(modifier.height(62.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)).press(onLongClick = onLong, longLabel = stringResource(Core.string.settings), onClick = onClick).semantics(mergeDescendants = true) { contentDescription = name; stateDescription = s.detail }
-        .clip(look.shape()).background(back).padding(horizontal = if (p.span > 1) 16.dp else 4.dp), Arrangement.spacedBy(12.dp, if (p.span > 1) Alignment.Start else Alignment.CenterHorizontally), Alignment.CenterVertically) {
-        GlyphIcon(s.glyph ?: p.tile.glyph, size = 24.dp, color = front, dots = false)
+    Row(modifier.height(height.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)).press(onLongClick = onLong, longLabel = stringResource(Core.string.settings), onClick = onClick).semantics(mergeDescendants = true) { contentDescription = name; stateDescription = s.detail }
+        .then(if (s.on) Modifier.clip(outer).background(back) else Modifier.sheet(back, if (shape == 2) 0.15f else 1f, shape == 1)).padding(horizontal = if (p.span > 1) 16.dp else 4.dp), Arrangement.spacedBy(12.dp, if (p.span > 1) Alignment.Start else Alignment.CenterHorizontally), Alignment.CenterVertically) {
+        if (p.span == 1 && names) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            GlyphIcon(s.glyph ?: p.tile.glyph, size = 22.dp, color = front, dots = dots)
+            DotText(name, Modifier.padding(top = 3.dp), Type.small.copy(fontSize = Type.small.fontSize * 0.8f, lineHeight = Type.small.fontSize), front, 1)
+        } else GlyphIcon(s.glyph ?: p.tile.glyph, size = 24.dp, color = front, dots = dots)
         if (p.span > 1) Column {
             DotText(name, style = Type.strong.copy(fontSize = Type.small.fontSize * 1.1f), color = front, maxLines = 1)
             if (s.detail.isNotEmpty()) DotText(s.detail, style = Type.small, color = if (s.on) front.copy(alpha = 0.7f) else look.dim, maxLines = 1)
@@ -222,7 +231,7 @@ private fun Sliders() {
 
 @Composable
 private fun SliderLine(glyph: String, label: String, value: Float, onChange: (Float) -> Unit) =
-    Row(Modifier.fillMaxWidth().clip(Dot.look.shape()).background(Dot.look.surface).padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().sheet().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         GlyphIcon(glyph, size = 20.dp); Spacer(Modifier.width(12.dp))
         DotSlider(value, onChange, Modifier.weight(1f), label = label)
     }

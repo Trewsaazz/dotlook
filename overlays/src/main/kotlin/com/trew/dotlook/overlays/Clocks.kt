@@ -40,13 +40,16 @@ import com.trew.dotlook.core.R as Core
 
 /** Clock, date and battery on black. The position moves a little every minute so nothing burns in. */
 @Composable
-fun BigClock(weather: Boolean, notices: Boolean, height: Int = 74) {
+fun BigClock(weather: Boolean, notices: Boolean, style: Int, height: Int = 74) {
     val context = LocalContext.current
     val now by rememberNow(); val battery by rememberBattery()
     val shift = now.minute
     Column(Modifier.graphicsLayer { translationX = ((shift % 7) - 3) * 5 * density; translationY = ((shift % 11) - 5) * 5 * density }, Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
-        MatrixText(now.format(context.timeFormat()), height.dp)
-        DotText(now.format(day("EEEEdMMMM")).cap() + "   ${battery.level} %" + if (battery.charging) " +" else "", color = Dot.look.dim)
+        val size by OverlayPrefs.CLOCK_SIZE.asState(); val accent by OverlayPrefs.CLOCK_ACCENT.asState()
+        ClockFace(ClockStyle.entries.getOrElse(style) { ClockStyle.LINE }, now, height.dp * size, accent)
+        val below = listOfNotNull(now.format(day("EEEEdMMMM")).cap().takeIf { OverlayPrefs.CLOCK_DATE.asState().value },
+            ("${battery.level} %" + if (battery.charging) " +" else "").takeIf { OverlayPrefs.CLOCK_BATTERY.asState().value }).joinToString("   ")
+        if (below.isNotEmpty()) DotText(below, color = Dot.look.dim)
         if (weather) {
             val wx by produceState<com.trew.dotlook.core.Weather?>(null, now.hour) { value = runCatching { context.data.weather().now() }.getOrNull() }
             wx?.let { Row(verticalAlignment = Alignment.CenterVertically) { GlyphIcon(it.glyph, size = 30.dp, dots = true); Spacer(Modifier.width(12.dp)); MatrixText("${it.temp}°", 20.dp); Spacer(Modifier.width(12.dp)); DotText(it.place, color = Dot.look.dim) } }
@@ -70,13 +73,14 @@ class Saver : DreamService() {
             owner.attach(this)
             setContent { DotTheme(forceDark = true) {
                 val style by OverlayPrefs.SAVER_STYLE.asState()
-                Box(Modifier.fillMaxSize().background(Color.Black), Alignment.Center) {
+                val strength by OverlayPrefs.SAVER_LIGHT.asState(); val face by OverlayPrefs.SAVER_CLOCK.asState()
+                Box(Modifier.fillMaxSize().background(Color.Black).graphicsLayer { alpha = strength }, Alignment.Center) {
                     if (style == 2) {
                         val time by rememberClock(true); val color = Dot.look.text
                         // One slow turn a minute, drawn a few times a second only.
                         androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(10.dp)) { val t = time / 60_000f; lights(0, 2.4f, color, null) { turn -> val away = (turn - t).mod(1f); if (away > 0.7f) (away - 0.7f) / 0.3f * 0.7f else 0f } }
                     }
-                    BigClock(weather = style == 1, notices = style != 2)
+                    BigClock(weather = style == 1, notices = style != 2, face)
                 }
             } }
         })
@@ -120,7 +124,7 @@ class LockClockActivity : ComponentActivity() {
                 var way = 0f; detectVerticalDragGestures(onDragStart = { way = 0f }, onDragEnd = { if (way < -size.height * 0.12f) unlock() }) { c, dy -> c.consume(); way += dy }
             }.padding(24.dp), Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
                 Spacer(Modifier.height(10.dp))
-                BigClock(weather = true, notices = true)
+                BigClock(OverlayPrefs.LOCK_WEATHER.asState().value, OverlayPrefs.LOCK_NOTICES.asState().value, OverlayPrefs.LOCK_STYLE.asState().value)
                 Column(Modifier.widthIn(max = 480.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
                     if (media) MediaCard()
                     DotChip(stringResource(Core.string.unlock), false, glyph = "up") { unlock() }

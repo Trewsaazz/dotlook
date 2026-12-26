@@ -53,7 +53,7 @@ fun LazyListScope.notices(panel: Panel, showHistory: Boolean) {
         var open by remember { mutableStateOf(false) }
         if (old.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             NavRow(stringResource(Core.string.history), stringResource(Core.string.history_sum), "clock") { open = !open }
-            if (open) old.forEach { n -> Row(Modifier.fillMaxWidth().clip(Dot.look.shape(0.8f)).background(Dot.look.surface.copy(alpha = 0.6f)).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (open) old.forEach { n -> Row(Modifier.fillMaxWidth().sheet(Dot.look.surface.copy(alpha = 0.6f), 0.8f).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(n.pkg, 24.dp); Spacer(Modifier.width(10.dp))
                 Column { DotText(n.title.ifBlank { n.app }, style = Type.small, maxLines = 1); DotText(n.text, style = Type.small, color = Dot.look.dim, maxLines = 2) }
             } }
@@ -88,7 +88,7 @@ fun NoticeCard(n: Notice, onOpen: (android.content.Context) -> Unit) {
             })
             .press { onOpen(context) }
             .semantics { if (n.clearable) customActions = listOf(CustomAccessibilityAction(dismissLabel) { gone(); true }) }
-            .clip(look.shape()).background(look.surface).padding(14.dp),
+            .sheet().padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

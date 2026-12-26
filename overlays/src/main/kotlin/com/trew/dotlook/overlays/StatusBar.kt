@@ -15,8 +15,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.trew.dotlook.core.cap
+import com.trew.dotlook.core.day
 import com.trew.dotlook.core.Feature
 import com.trew.dotlook.core.Overlay
 import com.trew.dotlook.core.Scene
@@ -49,8 +53,8 @@ class StatusBar(private val context: Context) : Overlay {
         val rightStart = (hole?.right ?: (m.widthPixels / 2)) + gap
         val rightEnd = m.widthPixels - reserve
         windows = listOfNotNull(
-            OverlayWindow(context, OverlayWindow.params(leftEnd, height, touchable = false)) { Left() },
-            if (rightEnd - rightStart > 40 * m.density) OverlayWindow(context, OverlayWindow.params(rightEnd - rightStart, height, touchable = false).apply { x = rightStart }) { Right() } else null,
+            OverlayWindow(context, OverlayWindow.params(leftEnd, height, touchable = false), place = GlassPlace.PLAIN) { BarTheme { Left() } },
+            if (rightEnd - rightStart > 40 * m.density) OverlayWindow(context, OverlayWindow.params(rightEnd - rightStart, height, touchable = false).apply { x = rightStart }, place = GlassPlace.PLAIN) { BarTheme { Right() } } else null,
         )
     }
 
@@ -63,37 +67,50 @@ class StatusBar(private val context: Context) : Overlay {
     override fun stop() { windows.forEach { it.hide() }; windows = emptyList() }
 }
 
+@Composable
+private fun BarTheme(content: @Composable () -> Unit) { if (OverlayPrefs.BAR_BLACK.asState().value) DotTheme(forceDark = true, place = GlassPlace.PLAIN, content = content) else content() }
+
+/** Never see-through: Samsung's own clock and icons are right behind it. */
+@Composable
+private fun barColor() = if (OverlayPrefs.BAR_BLACK.asState().value) Color.Black else Dot.look.background
+
 /** The system bar below already speaks for screen readers, so this copy stays silent. */
 @Composable
 private fun Pill(align: Alignment, content: @Composable RowScope.() -> Unit) = Box(Modifier.fillMaxSize().clearAndSetSemantics { }.padding(horizontal = 4.dp), align) {
-    Row(Modifier.fillMaxHeight().clip(CircleShape).background(Dot.look.background).padding(horizontal = 10.dp), Arrangement.spacedBy(7.dp), Alignment.CenterVertically, content)
+    Row(Modifier.fillMaxHeight().clip(if (OverlayPrefs.BAR_STRAIGHT.asState().value) RectangleShape else CircleShape).background(barColor()).padding(horizontal = 10.dp), Arrangement.spacedBy(7.dp), Alignment.CenterVertically, content)
 }
 
 @Composable
 private fun Left() {
     val clock by OverlayPrefs.BAR_CLOCK.asState(); val icons by OverlayPrefs.BAR_ICONS.asState()
-    val now by rememberNow(); val notices by NoticeHub.current.collectAsState()
+    val seconds by OverlayPrefs.BAR_SECONDS.asState(); val date by OverlayPrefs.BAR_DATE.asState(); val accent by OverlayPrefs.BAR_ACCENT.asState()
+    val max by OverlayPrefs.BAR_MAX.asState(); val scale by OverlayPrefs.BAR_SIZE.asState(); val straight by OverlayPrefs.BAR_STRAIGHT.asState()
+    val now by rememberNow(seconds); val notices by NoticeHub.current.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
     // Full width, so Samsung's own clock and icons never show through beside ours.
-    Row(Modifier.fillMaxSize().clearAndSetSemantics { }.clip(RoundedCornerShape(topEndPercent = 50, bottomEndPercent = 50)).background(Dot.look.background).padding(start = 18.dp, end = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        if (clock) MatrixText(now.format(context.timeFormat()), 13.dp)
+    Row(Modifier.fillMaxSize().clearAndSetSemantics { }.clip(if (straight) RectangleShape else RoundedCornerShape(topEndPercent = 50, bottomEndPercent = 50)).background(barColor()).padding(start = 18.dp, end = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        if (clock) MatrixText(now.format(context.timeFormat()) + if (seconds) now.format(SECONDS) else "", 13.dp * scale, color = if (accent) Dot.look.accent else Dot.look.text)
+        if (date) DotText(now.format(day("EEEd")).cap(), style = Type.small.copy(fontSize = 12.sp * scale), maxLines = 1)
         if (icons) {
             val pkgs = notices.filter { it.importance >= NotificationManager.IMPORTANCE_LOW }.sortedByDescending { it.time }.map { it.pkg }.distinct()
-            pkgs.take(4).forEach { p -> GlyphIcon(context.icons.glyphFor(p) ?: "bell", size = 14.dp) }
-            if (pkgs.size > 4) DotText("+${pkgs.size - 4}", style = Type.small.copy(fontSize = 11.sp))
+            pkgs.take(max).forEach { p -> GlyphIcon(context.icons.glyphFor(p) ?: "bell", size = 14.dp * scale) }
+            if (pkgs.size > max) DotText("+${pkgs.size - max}", style = Type.small.copy(fontSize = 11.sp))
         }
     }
 }
 
+private val SECONDS = java.time.format.DateTimeFormatter.ofPattern(":ss")
+
 @Composable
 private fun Right() {
+    val style by OverlayPrefs.BAR_STYLE.asState(); val scale by OverlayPrefs.BAR_SIZE.asState()
     val battery by OverlayPrefs.BAR_BATTERY.asState(); val signal by OverlayPrefs.BAR_SIGNAL.asState(); val wifi by OverlayPrefs.BAR_WIFI.asState(); val speed by OverlayPrefs.BAR_SPEED.asState()
     if (!battery && !signal && !wifi && !speed) return
     Pill(Alignment.CenterStart) {
         if (speed) { val s by rememberSpeed(); DotText(s, style = Type.small.copy(fontSize = 11.sp), maxLines = 1) }
         if (signal) { val s by rememberSignal(); s?.let { Bars(it) } }
         if (wifi) { val w by rememberWifi(); w?.let { GlyphIcon("wifi", size = 14.dp, color = if (it > 1) Dot.look.text else Dot.look.dim) } }
-        if (battery) { val b by rememberBattery(); if (b.charging) GlyphIcon("bolt", size = 12.dp, color = Dot.look.accent); MatrixText("${b.level}", 10.dp, color = if (b.level <= 15) Dot.look.accent else Dot.look.text) }
+        if (battery) { val b by rememberBattery(); if (b.charging) GlyphIcon("bolt", size = 12.dp, color = Dot.look.accent); BatteryMark(b.level, style, 10.dp * scale) }
     }
 }
 
