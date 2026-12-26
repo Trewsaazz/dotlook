@@ -1,5 +1,6 @@
 package com.trew.dotlook.wallpapers
 
+import com.trew.dotlook.design.dot
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -41,7 +42,7 @@ object PhotoDots {
         on.forEachIndexed { i, v ->
             if (mode == DotMode.SHADES) paint.alpha = (v * 255).toInt()
             val r = p / 2 * fill * if (mode == DotMode.HALFTONE) kotlin.math.sqrt(v) else if (v > 0f) 1f else 0f
-            if (r > 0.3f) canvas.drawCircle((i % across + 0.5f) * p, (i / across + 0.5f) * p, r, paint)
+            if (r > 0.3f) canvas.dot((i % across + 0.5f) * p, (i / across + 0.5f) * p, r, paint)
         }
         return out
     }

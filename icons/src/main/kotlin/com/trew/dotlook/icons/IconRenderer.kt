@@ -1,5 +1,6 @@
 package com.trew.dotlook.icons
 
+import com.trew.dotlook.design.dot
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
@@ -195,7 +196,7 @@ class IconRenderer @Inject constructor(@param:ApplicationContext private val con
             if (alpha < 0.25f || dx * dx + dy * dy > cells * cells * 0.14f) continue
             val light = Color.luminance(c).let { if (onLight) 1 - it else it }
             val part = if (solid) 1f else 0.35f + 0.65f * light
-            canvas.drawCircle((x + 0.5f) * pitch, (y + 0.5f) * pitch, pitch / 2 * look.dot * part * alpha, p)
+            canvas.dot((x + 0.5f) * pitch, (y + 0.5f) * pitch, pitch / 2 * look.dot * part * alpha, p)
         }
         small.recycle()
     }

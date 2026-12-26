@@ -82,15 +82,16 @@ fun WallpaperScreen(onBack: () -> Unit) {
     var asking by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val seed by WallPrefs.SEED.asState()
-    val palette = Dot.look.palette
+    val colors by WallPrefs.COLORS.asState(); val grid by WallPrefs.GRID.asState()
+    val base = Dot.look.palette; val palette = remember(base, colors) { WallColors.at(colors).of(base) }
     val dot = Dot.look.dot
 
     fun make(w: Int, h: Int): Bitmap {
         val uri = photo
         return if (uri != null) PhotoDots.convert(PhotoDots.load(context, uri, w, h), mode, across.toInt(), contrast, invert, dot, palette)
-        else createBitmap(w, h).also { Pattern.entries[pattern].paint(Canvas(it), w, h, palette, dot, seed) }
+        else createBitmap(w, h).also { Pattern.entries[pattern].paint(Canvas(it), w, h, palette, dot, seed, scale = grid) }
     }
-    val preview by produceState<Bitmap?>(null, pattern, photo, mode, across, contrast, invert, seed, palette, dot) {
+    val preview by produceState<Bitmap?>(null, pattern, photo, mode, across, contrast, invert, seed, palette, dot, grid, Dots.shape) {
         value = withContext(Dispatchers.Default) { runCatching { make(540, 540 * screen.second / screen.first) }.getOrNull() }
     }
     val applied = stringResource(Core.string.wall_applied); val failed = stringResource(Core.string.wall_failed)
@@ -112,7 +113,9 @@ fun WallpaperScreen(onBack: () -> Unit) {
                 }
             }
         }
+        item { PrefPick(stringResource(Core.string.colors), WallPrefs.COLORS, WallColors.entries.map { it.ordinal to stringResource(it.title) }) }
         if (photo == null) {
+            item { PrefSlider(stringResource(Core.string.wall_grid), WallPrefs.GRID, 0.6f..1.6f) }
             item { PatternStrip(pattern) { pattern = it } }
             item { TwoRow({ m -> DotButton(stringResource(Core.string.wall_shuffle), m, "dice", primary = false) { store.put(WallPrefs.SEED, seed % 997 + 1) } },
                 { m -> DotButton(stringResource(Core.string.wall_photo), m, "photo", primary = false) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }) }
@@ -149,8 +152,8 @@ private fun TwoRow(a: @Composable (Modifier) -> Unit, b: @Composable (Modifier) 
 
 @Composable
 private fun PatternStrip(selected: Int, onSelect: (Int) -> Unit) {
-    val palette = Dot.look.palette; val dot = Dot.look.dot
-    val thumbs by produceState(emptyList<Bitmap>(), palette, dot) {
+    val base = Dot.look.palette; val dot = Dot.look.dot; val colors by WallPrefs.COLORS.asState(); val palette = remember(base, colors) { WallColors.at(colors).of(base) }
+    val thumbs by produceState(emptyList<Bitmap>(), palette, dot, Dots.shape) {
         value = withContext(Dispatchers.Default) { Pattern.entries.map { p -> createBitmap(140, 240).also { p.paint(Canvas(it), 140, 240, palette, dot) } } }
     }
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

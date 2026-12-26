@@ -77,9 +77,9 @@ class DotWallpaperService : WallpaperService() {
 
         private fun drawAll(canvas: Canvas) {
             val context = this@DotWallpaperService
-            val palette = Look.palette(context, store)
+            val palette = WallColors.at(store.now(WallPrefs.COLORS)).of(Look.palette(context, store))
             val pattern = Pattern.entries[store.now(WallPrefs.LIVE_PATTERN).coerceIn(0, Pattern.entries.size - 1)]
-            pattern.paint(canvas, canvas.width, canvas.height, palette, store.now(Look.DOT), store.now(WallPrefs.SEED), elapsed)
+            pattern.paint(canvas, canvas.width, canvas.height, palette, store.now(Look.DOT), store.now(WallPrefs.SEED), elapsed, store.now(WallPrefs.GRID))
             if (!store.now(WallPrefs.LIVE_CLOCK)) return
             val text = LocalTime.now().format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
             val pitch = canvas.width * 0.6f / DotFont.width("00:00")

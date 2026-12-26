@@ -78,7 +78,7 @@ fun AppIcon(id: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0
     val style by IconPrefs.STYLE.asState(); val back by IconPrefs.BACK.asState(); val round by IconPrefs.ROUND.asState()
     val overrides by IconPrefs.OVERRIDES.asState()
     // Only the clock and calendar icons depend on the time.
-    val key = listOf(pkg, px, style, back, round, Dot.look.dot, IconPrefs.overrides(overrides)[pkg], Dot.look.palette, if (renderer.isDynamic(pkg)) minute else 0)
+    val key = listOf(pkg, px, style, back, round, Dot.look.dot, Dots.shape, IconPrefs.overrides(overrides)[pkg], Dot.look.palette, if (renderer.isDynamic(pkg)) minute else 0)
     val bmp by produceState(cache[key], key) {
         if (cache[key] != null) { value = cache[key]; return@produceState }
         value = withContext(Dispatchers.Default) {

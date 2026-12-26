@@ -34,6 +34,8 @@ object WallPrefs {
     val DAY_FROM = pref("wall_day_from", 7)
     val NIGHT_FROM = pref("wall_night_from", 20)
     internal val SLOT = pref("wall_slot", "")
+    /** See [WallColors]. Used for new pictures and for the live wallpaper. */
+    val COLORS = pref("wall_colors", 0); val GRID = pref("wall_grid", 1f)
     val LIVE_PATTERN = pref("wall_live_pattern", 0)
     val LIVE_CLOCK = pref("wall_live_clock", true)
     val LIVE_MOVE = pref("wall_live_move", true)
