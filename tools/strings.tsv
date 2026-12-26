@@ -129,3 +129,75 @@ m_listener | Turn off notification access | Desactiva el acceso a notificaciones
 m_listener_how | Switch DotLook off in the list. | Desactiva DotLook en la lista.
 m_screen_saver | Choose another screen saver | Elige otro salvapantallas
 m_screen_saver_how | Select a different one, or none. | Selecciona otro, o ninguno.
+# app shell
+copy | Copy | Copiar
+look | Appearance | Apariencia
+look_sum | Theme, accent, dots, corners and motion | Tema, acento, puntos, esquinas y movimiento
+look_theme | Theme | Tema
+theme_auto | Auto | Auto
+theme_light | Light | Claro
+theme_dark | Dark | Oscuro
+theme_oled | Black | Negro
+look_accent | Accent colour | Color de acento
+c_red | Red | Rojo
+c_orange | Orange | Naranja
+c_yellow | Yellow | Amarillo
+c_green | Green | Verde
+c_blue | Blue | Azul
+c_mono | No colour | Sin color
+look_dot | Dot size | Tamaño de los puntos
+look_density | Spacing | Espaciado
+look_radius | Corner roundness | Redondez de las esquinas
+look_opacity | Panel opacity | Opacidad de los paneles
+look_motion | Motion speed | Velocidad del movimiento
+look_contrast | High contrast | Alto contraste
+look_contrast_sum | Stronger lines and secondary text | Líneas y texto secundario más marcados
+permissions | Permissions | Permisos
+permissions_sum | What each one is for | Para qué sirve cada uno
+permissions_intro | Every permission is optional. Without it, only the features that need it stay off. | Todos los permisos son opcionales. Sin ellos, solo dejan de funcionar las funciones que los necesitan.
+restricted_how | If the switch is greyed out: open App info, tap the menu at the top right and choose Allow restricted settings. | Si el interruptor aparece en gris: abre Información de la aplicación, toca el menú de arriba a la derecha y elige Permitir ajustes restringidos.
+open_app_info | App info | Información de la aplicación
+shizuku_ready | Ready to use. | Listo para usar.
+shizuku_no_permission | Shizuku is running, but has not allowed DotLook yet. | Shizuku está en marcha, pero aún no ha dado permiso a DotLook.
+shizuku_stopped | Shizuku is installed but not running. It has to be started again after every reboot. | Shizuku está instalado pero parado. Hay que iniciarlo después de cada reinicio.
+shizuku_missing | Shizuku is not installed. | Shizuku no está instalado.
+shizuku_open | Open Shizuku | Abrir Shizuku
+shizuku_guide | Open setup guide | Abrir la guía de instalación
+adb_alternative | Or run this once from a computer. It keeps working after reboots, but does not cover Wi-Fi, data and Bluetooth switches. | O ejecuta esto una vez desde un ordenador. Sigue funcionando tras reiniciar, pero no cubre los interruptores de Wi-Fi, datos y Bluetooth.
+waiting_for | Waiting for: %1$s | Falta: %1$s
+fix_permission | Allow what is missing | Permitir lo que falta
+customise | %1$s settings | Ajustes: %1$s
+n_of_m_on | %1$d of %2$d on | %1$d de %2$d activados
+safe_mode | Safe mode is on | El modo seguro está activado
+safe_mode_crashes | DotLook closed unexpectedly several times, so everything drawn over other apps was turned off. | DotLook se cerró varias veces de forma inesperada, así que se desactivó todo lo que se dibuja sobre otras apps.
+safe_mode_manual | You used the emergency exit. Everything drawn over other apps is off. | Has usado la salida de emergencia. Todo lo que se dibuja sobre otras apps está desactivado.
+safe_mode_leave | Turn everything back on | Volver a activarlo todo
+revert | Undo changes | Deshacer cambios
+revert_nothing | Nothing outside the app is changed | No hay nada cambiado fuera de la app
+revert_open_n | System values changed: %1$d | Valores del sistema cambiados: %1$d
+revert_intro | DotLook saves every original value before changing it. Restoring reads each value back to check it. | DotLook guarda cada valor original antes de cambiarlo. Al restaurar, vuelve a leer cada valor para comprobarlo.
+revert_all | Restore everything | Restaurar todo
+revert_result | Restored: %1$d. Failed: %2$d | Restaurados: %1$d. Con error: %2$d
+revert_failed_help | A failed value stays in the list. Allow the missing permission or start Shizuku, then restore again, or use the script below. | Un valor con error sigue en la lista. Concede el permiso que falta o inicia Shizuku y restaura de nuevo, o usa el script de abajo.
+revert_changed | Changed now | Cambiado ahora
+revert_category | Restore: %1$s | Restaurar: %1$s
+manual_steps | Only you can do these | Esto solo puedes hacerlo tú
+backup | Rescue script | Script de rescate
+backup_how | If DotLook ever fails to open, run dotlook-restore.ps1 on your computer with the phone connected. A copy is always kept in Documents/DotLook on this phone. | Si DotLook no se abre, ejecuta dotlook-restore.ps1 en tu ordenador con el teléfono conectado. Siempre hay una copia en Documents/DotLook en este teléfono.
+backup_share | Send script to my computer | Enviar el script a mi ordenador
+uninstall | Prepare to uninstall | Preparar la desinstalación
+uninstall_sum | Restore and check everything first | Restaura y comprueba todo antes
+uninstall_intro | An uninstalled app cannot clean up after itself. Do these steps first. | Una app desinstalada no puede limpiar lo que dejó. Haz antes estos pasos.
+uninstall_step1 | Turn off and restore everything | Desactivar y restaurar todo
+uninstall_ready | Everything is restored and checked. You can uninstall now. | Todo está restaurado y comprobado. Ya puedes desinstalar.
+uninstall_not_ready | Some values are not restored yet. Try again or use the rescue script before uninstalling. | Algunos valores aún no se han restaurado. Reinténtalo o usa el script de rescate antes de desinstalar.
+uninstall_do | Uninstall DotLook | Desinstalar DotLook
+t_ringtone | Ringtone | Tono de llamada
+t_notification | Notification sound | Sonido de notificación
+t_alarm | Alarm sound | Sonido de alarma
+t_wall_home | Home wallpaper | Fondo de inicio
+t_wall_lock | Lock screen wallpaper | Fondo de bloqueo
+st_restored | Restored and checked | Restaurado y comprobado
+st_default | Restored to the system default | Restaurado al valor predeterminado del sistema
+st_failed | Not restored | No restaurado
+st_changed | Changed %1$s | Cambiado el %1$s

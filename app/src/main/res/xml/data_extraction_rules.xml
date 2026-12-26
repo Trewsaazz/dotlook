@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The journal describes this phone only; restoring it on another phone would write wrong values. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="database" path="." /></cloud-backup>
+    <device-transfer><exclude domain="database" path="journal.db" /></device-transfer>
+</data-extraction-rules>

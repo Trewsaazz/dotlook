@@ -9,25 +9,25 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 |---|---|---|---|---|---|---|---|
 | [x] | P0.1 | Research One UI 9 / Android 17 | FEASIBILITY.md has a class and reason per feature | - | - | low | built |
 | [x] | P0.2 | Project documents | Five documents exist and are linked | - | - | low | built |
-| [ ] | P0.3 | Multi-module Gradle project | Debug APK builds | - | - | low | in progress |
+| [x] | P0.3 | Multi-module Gradle project | Debug APK builds | - | - | low | built (emulator) |
 | [x] | P0.4 | Clean git attribution | git log shows no co-author line | - | - | low | built |
 
 ## Phase 1: Design system, app shell, revert engine, safe mode
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | D1 | Theme: light, dark, OLED, auto; accent, dot size, density, radius, transparency, motion | Changing a value updates every screen | P0 | - | low | todo |
-| [ ] | D2 | Dot-matrix renderer and glyph set | Numbers, letters, Spanish characters render at any dot size | D1 | - | low | todo |
-| [ ] | D3 | Components and hidden gallery | Gallery shows every component | D1 | - | low | todo |
-| [ ] | D4 | Haptics and interface sounds | Switchable, respect system silent state | D1 | - | low | todo |
-| [ ] | D5 | Reduced motion, TalkBack, large text, contrast | Font scale 2.0 usable, labels present | D1 | - | med | todo |
-| [ ] | R1 | Change journal | No change happens without a stored original | P0 | - | high | todo |
-| [ ] | R2 | Revert one, category, all; read back | Result screen lists restored and failed | R1 | - | high | todo |
-| [ ] | R3 | Backup export and PowerShell ADB script | Script restores with app removed | R1 | - | high | todo |
-| [ ] | R4 | Prepare to uninstall | Reverts, verifies, then offers uninstall | R2 | - | med | todo |
-| [ ] | R5 | Safe mode after repeated crashes | 3 crashes in 2 min turn overlays off | P0 | - | high | todo |
-| [ ] | R6 | Emergency exit: notification, gesture, ADB | Each one removes all overlays | R5 | Notifications | high | todo |
-| [ ] | M1 | App shell, settings, feature switches | Every feature reachable and switchable | D3 | - | low | todo |
+| [x] | D1 | Theme: light, dark, OLED, auto; accent, dot size, density, radius, transparency, motion | Changing a value updates every screen | P0 | - | low | built (emulator) |
+| [x] | D2 | Dot-matrix renderer and glyph set | Numbers, letters, Spanish characters render at any dot size | D1 | - | low | built (emulator) |
+| [x] | D3 | Components and hidden gallery | Gallery shows every component | D1 | - | low | built (emulator) |
+| [x] | D4 | Haptics and interface sounds | Switchable, respect system silent state | D1 | - | low | built (emulator) |
+| [ ] | D5 | Reduced motion, TalkBack, large text, contrast | Font scale 2.0 usable, labels present | D1 | - | med | in progress |
+| [x] | R1 | Change journal | No change happens without a stored original | P0 | - | high | built (emulator) |
+| [x] | R2 | Revert one, category, all; read back | Result screen lists restored and failed | R1 | - | high | built (emulator) |
+| [x] | R3 | Backup export and PowerShell ADB script | Script restores with app removed | R1 | - | high | built (emulator) |
+| [x] | R4 | Prepare to uninstall | Reverts, verifies, then offers uninstall | R2 | - | med | built (emulator) |
+| [x] | R5 | Safe mode after repeated crashes | 3 crashes in 2 min turn overlays off | P0 | - | high | built (emulator) |
+| [x] | R6 | Emergency exit: notification, gesture, ADB | Each one removes all overlays | R5 | Notifications | high | built (emulator) |
+| [x] | M1 | App shell, settings, feature switches | Every feature reachable and switchable | D3 | - | low | built (emulator) |
 
 ## Phase 2: Icons, wallpapers, sounds
 

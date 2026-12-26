@@ -14,3 +14,4 @@
 12. **Sounds are synthesised in code** at run time. Original by construction, tiny APK.
 13. **Weather is Open-Meteo**: no key, no account.
 14. **Compose BOM 2026.09.00, not 2026.12.00**. Compose 1.13 needs SDK platform 37.1, and installing SDK packages is outside the project folder. To move up: install platform 37.2 in Android Studio, set `compileSdk` to 37.2 in `build-logic`, then raise `composeBom`.
+15. **Kotlin 2.4.21, not 2.5**: Hilt 2.61 stops with "maximum supported version is 2.4.0".
