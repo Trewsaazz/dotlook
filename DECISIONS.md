@@ -1,0 +1,15 @@
+# Decisions
+
+1. **Git identity**: taken from the existing global config and set for this repo only, because the owner was away and asked for no questions.
+2. **Settings are `Pref<T>` values in one DataStore**. One place to read, observe, export and import; presets are just sets of them.
+3. **One string table** (`tools/strings.tsv`) generates both languages, so English and Spanish cannot drift apart.
+4. **Glyphs are vector paths in one text file**. The same source draws line icons, dot-matrix icons, UI icons and the icon pack.
+5. **Own dot-matrix renderer** for clocks, widgets, wallpapers and status bar, because dot size must be adjustable. Doto is used for headings, Geist for text (both SIL OFL).
+6. **Widgets are bitmaps in `RemoteViews`; Glance is used for the interactive list widgets**. RemoteViews cannot load app fonts, and a bitmap a minute is cheaper than a Glance session a minute.
+7. **Minute updates use a non-waking alarm** (`AlarmManager.RTC`), so nothing runs while the phone sleeps.
+8. **All overlays use `TYPE_ACCESSIBILITY_OVERLAY`** from one service. One permission instead of two, and they all vanish if the service stops.
+9. **Shizuku access is a fixed list of operations**, not a free shell. A bug elsewhere cannot run arbitrary commands.
+10. **`WRITE_SECURE_SETTINGS` is accepted as an alternative to Shizuku**. It survives reboots, Shizuku does not.
+11. **Separate small databases per module**, so a broken one cannot take down the others.
+12. **Sounds are synthesised in code** at run time. Original by construction, tiny APK.
+13. **Weather is Open-Meteo**: no key, no account.

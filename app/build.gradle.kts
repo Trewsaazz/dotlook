@@ -1,0 +1,72 @@
+import java.util.Properties
+
+plugins { id("dotlook.application") }
+
+// Your private signing key is described in keystore.properties (git-ignored). See docs/RELEASE.md.
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
+android {
+    namespace = "com.trew.dotlook"
+    compileSdk = 37
+    buildToolsVersion = "36.0.0"
+    defaultConfig {
+        applicationId = "com.trew.dotlook"
+        minSdk = 31
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    signingConfigs {
+        if (keystoreProps.isNotEmpty()) create("release") {
+            storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+            storePassword = keystoreProps.getProperty("storePassword")
+            keyAlias = keystoreProps.getProperty("keyAlias")
+            keyPassword = keystoreProps.getProperty("keyPassword")
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures { compose = true; buildConfig = true }
+    testOptions { unitTests.isIncludeAndroidResources = true }
+    lint { checkDependencies = true; abortOnError = true }
+}
+
+dependencies {
+    listOf(
+        "core", "design", "revert", "icons", "wallpapers", "sounds", "widgets", "launcher",
+        "overlays", "glyph", "systemlook", "automation", "companion", "keyboard",
+    ).forEach { implementation(project(":$it")) }
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.foundation)
+    implementation(libs.activity.compose)
+    implementation(libs.core.ktx)
+    implementation(libs.lifecycle.compose)
+    implementation(libs.navigation.compose)
+    implementation(libs.shizuku.provider)
+    implementation(libs.hilt)
+    ksp(libs.hilt.compiler)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.test.ext)
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.test.junit4)
+    androidTestImplementation(libs.test.ext)
+    androidTestImplementation(libs.test.runner)
+    androidTestImplementation(libs.espresso)
+    debugImplementation(libs.compose.test.manifest)
+}

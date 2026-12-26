@@ -1,0 +1,15 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+captures/
+.cxx/
+# never commit signing material
+*.jks
+*.keystore
+keystore.properties
+# built APKs live here locally, not in git
+/apk/
+.claude/settings.local.json
