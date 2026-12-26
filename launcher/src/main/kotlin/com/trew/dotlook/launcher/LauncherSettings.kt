@@ -65,7 +65,7 @@ fun LauncherSettings(onBack: () -> Unit) {
         } }
         val gone = all.filter { it.id in hidden.asSet() }
         if (gone.isNotEmpty()) item { SectionTitle(stringResource(Core.string.hidden_apps)) }
-        gone.forEach { a -> item(key = a.id) { DotRow(a.label) { AppIcon(a.pkg, 36.dp); DotIconButton("eye", stringResource(Core.string.show), size = 44.dp) { context.apps.hide(a.id, false) } } } }
+        gone.forEach { a -> item(key = a.id) { DotRow(a.label) { AppIcon(a.id, 36.dp); DotIconButton("eye", stringResource(Core.string.show), size = 44.dp) { context.apps.hide(a.id, false) } } } }
         item { SectionTitle(stringResource(Core.string.good_to_know)) }
         item { DotText(stringResource(Core.string.secure_folder_note), color = Dot.look.dim) }
     }

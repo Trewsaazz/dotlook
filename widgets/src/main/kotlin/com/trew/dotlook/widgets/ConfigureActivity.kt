@@ -38,7 +38,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.LocalDate
-import java.time.ZoneId
 import com.trew.dotlook.core.R as Core
 
 /** Opened when a widget is added, or later from the launcher's edit button. */
@@ -76,7 +75,7 @@ private fun Editor(kind: WidgetKind, config: WidgetConfig, onBack: () -> Unit, c
     DotScreen(stringResource(kind.title), onBack, footer = { DotButton(stringResource(Core.string.save), Modifier.fillMaxWidth(), "check", onClick = save) }) {
         item { Box(Modifier.fillMaxWidth().heightIn(min = 160.dp), Alignment.Center) { preview?.let { Image(it.bitmap.asImageBitmap(), it.spoken) } } }
         when (kind.option) {
-            Option.ZONE -> { item { ZonePicker(config, change) }; item { TitleField(config, change) } }
+            Option.ZONE -> { item { ZoneSearch { change(config.copy(option = it, title = "")) } }; item { TitleField(config, change) } }
             Option.DATE -> { item { DatePart(config, change) }; item { TitleField(config, change) } }
             Option.PHOTO -> item { PhotoPart(config, change) }
             Option.CONTACTS -> item { ContactPart(config, change) }
@@ -97,18 +96,6 @@ private fun Choice(title: Int, options: List<Int>, value: Int, onChange: (Int) -
 
 @Composable
 private fun TitleField(config: WidgetConfig, change: (WidgetConfig) -> Unit) = DotField(config.title, { change(config.copy(title = it.take(30))) }, stringResource(Core.string.name))
-
-@Composable
-private fun ZonePicker(config: WidgetConfig, change: (WidgetConfig) -> Unit) {
-    var query by remember { mutableStateOf("") }
-    val zones = remember { ZoneId.getAvailableZoneIds().filter { '/' in it && !it.startsWith("Etc") && !it.startsWith("SystemV") }.sorted() }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        DotField(query, { query = it }, stringResource(Core.string.wi_search_city), glyph = "search")
-        if (query.length > 1) zones.filter { it.substringAfter('/').replace('_', ' ').contains(query, true) }.take(5).forEach { z ->
-            NavRow(z.substringAfterLast('/').replace('_', ' '), z.substringBefore('/')) { change(config.copy(option = z, title = "")); query = "" }
-        }
-    }
-}
 
 @Composable
 private fun DatePart(config: WidgetConfig, change: (WidgetConfig) -> Unit) {

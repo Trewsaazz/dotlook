@@ -659,3 +659,112 @@ t_volume | Volume | Volumen
 t_colour | Colour correction | Corrección de color
 shizuku_connect | Shizuku is running: connect | Shizuku está en marcha: conectar
 shizuku_connect_how | Restarts DotLook for a second. Shizuku only connects to apps that start after it, so this is also needed after each phone restart. | Reinicia DotLook un segundo. Shizuku solo se conecta a apps que se inician después, así que también hace falta tras reiniciar el teléfono.
+# phase 10
+wi_clock_app | Clock | Reloj
+t_calculator | Calculator | Calculadora
+t_recorder | Voice recorder | Grabadora
+t_gallery | Gallery | Galería
+tools | Tools | Herramientas
+tools_separate | Show tools as separate apps | Mostrar las herramientas como apps
+tools_separate_sum | Each tool gets its own icon in the app list. The side button can then open Quick capture. | Cada herramienta tiene su icono en la lista de apps. Así el botón lateral puede abrir Captura rápida.
+alarms | Alarms | Alarmas
+alarm | Alarm | Alarma
+world_short | World | Mundo
+alarm_gentle | Rising volume | Volumen gradual
+alarm_gentle_sum | The alarm gets louder over 20 seconds | La alarma sube de volumen durante 20 segundos
+alarm_reboot_note | After a restart, unlock the phone once. Until then, Android keeps the alarms of this app locked. Keep a second alarm in the Samsung clock for important days. | Después de reiniciar, desbloquea el teléfono una vez. Hasta entonces, Android mantiene bloqueadas las alarmas de esta app. Para días importantes, pon otra alarma en el reloj de Samsung.
+alarm_missed | Missed alarm | Alarma perdida
+timer_done | Timer finished | Temporizador terminado
+reminders | Reminders | Recordatorios
+reminder | Reminder | Recordatorio
+ring_channel | Ringing alarms | Alarmas sonando
+snooze | Snooze | Posponer
+snooze_n | Snooze for %1$d min | Posponer %1$d min
+stop | Stop | Parar
+start | Start | Iniciar
+pause | Pause | Pausar
+resume | Resume | Reanudar
+play | Play | Reproducir
+once | Once | Una vez
+every_day | Every day | Todos los días
+weekdays | Monday to Friday | De lunes a viernes
+in_time | in %1$s | en %1$s
+minute_less | One minute less | Un minuto menos
+minute_more | One minute more | Un minuto más
+hour | Hour | Hora
+minute | Minute | Minuto
+minutes | Minutes | Minutos
+seconds | Seconds | Segundos
+here | Here | Aquí
+lap | Lap | Vuelta
+phone_default | Phone default | Predeterminado del teléfono
+refresh | Refresh | Actualizar
+loading | Loading | Cargando
+wx_privacy | Weather is the only part of DotLook that uses the internet. It sends the place you choose, or your location rounded to about one kilometre, to Open-Meteo. No account and no other data. | El tiempo es la única parte de DotLook que usa internet. Envía a Open-Meteo el lugar que elijas, o tu ubicación redondeada a un kilómetro. Sin cuenta ni otros datos.
+wx_details | Feels like %1$d° · Wind %2$d km/h · Humidity %3$d %% | Sensación %1$d° · Viento %2$d km/h · Humedad %3$d %%
+wx_updated | Updated at %1$s | Actualizado a las %1$s
+wx_unit | Unit | Unidad
+wx_here_sum | Rounded to about one kilometre | Redondeada a un kilómetro
+no_internet | No internet connection | Sin conexión a internet
+nothing_found | Nothing found | No se encontró nada
+todo_none | Nothing to do. | Nada pendiente.
+clear_done | Delete finished tasks | Eliminar tareas hechas
+new_task | New task | Nueva tarea
+note | Note | Nota
+task | Task | Tarea
+pin | Pin | Fijar
+note_hint | Write here. It saves by itself. | Escribe aquí. Se guarda solo.
+note_delete | This note will be deleted. | Se eliminará esta nota.
+record | Record | Grabar
+recording | Recording | Grabando
+rec_empty | No recordings yet. | Aún no hay grabaciones.
+rec_folder | Saved in %1$s on this phone. Uninstalling DotLook does not delete them. | Se guardan en %1$s en este teléfono. Desinstalar DotLook no las borra.
+music_none | No music files on this phone. Copy songs to the Music folder. | No hay archivos de música en este teléfono. Copia canciones a la carpeta Music.
+position | Position | Posición
+shuffle | Shuffle | Aleatorio
+repeat_off | Repeat: off | Repetir: no
+repeat_all | Repeat: all | Repetir: todo
+repeat_one | Repeat: one song | Repetir: una canción
+compass_none | This phone has no compass sensor. | Este teléfono no tiene sensor de brújula.
+compass_points | N NE E SE S SW W NW | N NE E SE S SO O NO
+compass_calibrate | Low accuracy. Move the phone in a figure of eight. | Poca precisión. Mueve el teléfono en forma de ocho.
+compass_note | Shows magnetic north. Magnets, cases and metal change the reading. | Muestra el norte magnético. Imanes, fundas y metal alteran la lectura.
+gallery_none | No photos on this phone. | No hay fotos en este teléfono.
+gallery_mono | Show in black and white | Mostrar en blanco y negro
+capture_hint | What do you want to keep? | ¿Qué quieres guardar?
+capture_shot | Closes this page first | Antes cierra esta página
+camera | Camera | Cámara
+tonight | Tonight, 20:00 | Esta noche, 20:00
+tomorrow_9 | Tomorrow, 9:00 | Mañana, 9:00
+share | Share | Compartir
+keyboard | DotLook keyboard | Teclado DotLook
+kb_about | A plain dot-matrix keyboard for Spanish and English. It works without internet and never saves or logs what you type. It has no word suggestions or autocorrect: for those, keep the Samsung keyboard. | Un teclado sencillo de puntos para español e inglés. Funciona sin internet y nunca guarda ni registra lo que escribes. No sugiere palabras ni corrige: para eso, sigue con el teclado de Samsung.
+kb_step1 | 1. Switch it on in the keyboard list | 1. Actívalo en la lista de teclados
+kb_step1_sum | Android warns that a keyboard could read what you type. It says this for every keyboard. | Android avisa de que un teclado podría leer lo que escribes. Lo dice con todos los teclados.
+kb_step2 | 2. Choose it | 2. Elígelo
+kb_step2_sum | You can go back to your keyboard in the same place | Desde el mismo sitio puedes volver a tu teclado
+kb_try | Try it here | Pruébalo aquí
+kb_leave | To go back, press the keyboard icon on the top row and choose the Samsung keyboard. On the lock screen the phone always uses its own keyboard. | Para volver, pulsa el icono de teclado de la fila de arriba y elige el de Samsung. En la pantalla de bloqueo el teléfono usa siempre su propio teclado.
+kb_numbers | Number row | Fila de números
+kb_caps | Capital letter at the start of a sentence | Mayúscula al empezar una frase
+kb_period | Double space types a full stop | Doble espacio escribe un punto
+kb_dots | Dot-matrix letters | Letras de puntos
+kb_height | Key height | Altura de las teclas
+kb_haptics | Vibration and sound follow "Touch feedback" and "Interface sounds". | La vibración y el sonido siguen "Respuesta táctil" y "Sonidos de interfaz".
+kb_emoji | Emoji | Emojis
+kb_left | Move cursor left | Mover el cursor a la izquierda
+kb_right | Move cursor right | Mover el cursor a la derecha
+kb_paste | Paste | Pegar
+kb_change | Change keyboard | Cambiar de teclado
+kb_hide | Hide keyboard | Ocultar el teclado
+kb_shift | Shift | Mayúsculas
+kb_shift_on | Shift, on | Mayúsculas, activado
+kb_shift_lock | Capital letters locked | Mayúsculas fijas
+kb_letters | Letters | Letras
+kb_symbols | Symbols | Símbolos
+kb_language | Change language | Cambiar de idioma
+kb_space | Space | Espacio
+kb_enter | New line | Nueva línea
+kb_send | Send | Enviar
+kb_done | Done | Listo
+kb_next | Next | Siguiente

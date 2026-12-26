@@ -17,6 +17,8 @@ class Signal(val occasion: Occasion, val pkg: String = "", val people: List<Stri
 object Signals {
     val events = MutableSharedFlow<Signal>(extraBufferCapacity = 8)
     val ringing = MutableStateFlow<Signal?>(null)
+    /** True while a DotLook alarm or timer rings. */
+    val alarm = MutableStateFlow(false)
 
     fun send(s: Signal) { events.tryEmit(s) }
     fun notification(pkg: String, category: String?, people: List<String>) {

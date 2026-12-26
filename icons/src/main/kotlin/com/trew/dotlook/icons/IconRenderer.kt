@@ -53,8 +53,9 @@ data class IconLook(val style: IconStyle, val back: IconBack, val round: Float, 
 class IconRenderer @Inject constructor(@param:ApplicationContext private val context: Context, private val store: SettingsStore) {
     /** package -> glyph name, from assets/iconmap.tsv */
     private val known: Map<String, String> by lazy {
-        context.assets.open("iconmap.tsv").bufferedReader().useLines { l -> l.map { it.split('\t') }.filter { it.size == 2 }.associate { it[0] to it[1] } }
+        context.assets.open("iconmap.tsv").bufferedReader().useLines { l -> l.map { it.split('\t') }.filter { it.size == 2 }.associate { it[0] to it[1] } } + TOOLS
     }
+
 
     fun look() = IconLook(
         IconStyle.entries[store.now(IconPrefs.STYLE).coerceIn(0, 2)], IconBack.entries[store.now(IconPrefs.BACK).coerceIn(0, 3)],
@@ -200,6 +201,9 @@ class IconRenderer @Inject constructor(@param:ApplicationContext private val con
     }
 
     private companion object {
+        /** Our own entries, by activity name. */
+        val TOOLS = mapOf("MainActivity" to "glyph", "companion.Clock" to "clock", "companion.Weather" to "cloud", "companion.Calculator" to "calculator", "companion.Notes" to "note", "companion.Recorder" to "wave",
+            "companion.Music" to "music", "companion.Compass" to "compass", "companion.Gallery" to "photo", "companion.Capture" to "sparkle").mapKeys { "com.trew.dotlook#com.trew.dotlook.${it.key}" } + ("com.trew.dotlook" to "glyph")
         const val DARK = 0xFF121212.toInt()
         const val LIGHT = 0xFFF4F4F4.toInt()
     }

@@ -182,7 +182,7 @@ class DotService : AccessibilityService() {
         manager.createNotificationChannel(NotificationChannel("exit", getString(Core.string.exit_channel), NotificationManager.IMPORTANCE_LOW))
         val stop = PendingIntent.getBroadcast(this, 0, Intent(this, EmergencyReceiver::class.java), PendingIntent.FLAG_IMMUTABLE)
         val open = PendingIntent.getActivity(this, 0, Intent().setClassName(this, "com.trew.dotlook.MainActivity"), PendingIntent.FLAG_IMMUTABLE)
-        manager.notify(EXIT, NotificationCompat.Builder(this, "exit").setSmallIcon(R.drawable.ic_dots).setContentTitle(getString(Core.string.exit_title))
+        manager.notify(EXIT, NotificationCompat.Builder(this, "exit").setSmallIcon(Core.drawable.ic_dots).setContentTitle(getString(Core.string.exit_title))
             .setContentText(getString(Core.string.exit_text)).setOngoing(true).setSilent(true).setShowWhen(false).setContentIntent(open)
             .addAction(0, getString(Core.string.exit_do), stop).build())
     }

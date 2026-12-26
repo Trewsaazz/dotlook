@@ -67,10 +67,12 @@ private val cache = object : android.util.LruCache<List<Any?>, android.graphics.
     override fun sizeOf(key: List<Any?>, value: android.graphics.Bitmap) = value.byteCount
 }
 
-/** App icon in the current DotLook style, drawn off the main thread. [minute] redraws the clock icon. */
+/** App icon in the current DotLook style, drawn off the main thread. [id] is a package or a launcher id. [minute] redraws the clock icon. */
 @Composable
-fun AppIcon(pkg: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0) {
+fun AppIcon(id: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0) {
     val context = LocalContext.current
+    // DotLook itself has several entries: "package#class". All other apps have one icon per package.
+    val pkg = if (id.startsWith(context.packageName + "#")) id.split('#').take(2).joinToString("#") else id.substringBefore('#')
     val renderer = remember { context.icons }
     val px = (size.value * LocalResources.current.displayMetrics.density).toInt()
     val style by IconPrefs.STYLE.asState(); val back by IconPrefs.BACK.asState(); val round by IconPrefs.ROUND.asState()
@@ -80,7 +82,7 @@ fun AppIcon(pkg: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 
     val bmp by produceState(cache[key], key) {
         if (cache[key] != null) { value = cache[key]; return@produceState }
         value = withContext(Dispatchers.Default) {
-            renderer.render(pkg, px) { runCatching { context.packageManager.getApplicationIcon(pkg) }.getOrNull() }.also { cache.put(key, it) }
+            renderer.render(pkg, px) { runCatching { context.packageManager.getApplicationIcon(pkg.substringBefore('#')) }.getOrNull() }.also { cache.put(key, it) }
         }
     }
     Box(modifier.size(size)) { bmp?.let { Image(it.asImageBitmap(), null, Modifier.size(size)) } }

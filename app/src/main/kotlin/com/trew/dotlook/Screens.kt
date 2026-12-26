@@ -1,5 +1,6 @@
 package com.trew.dotlook
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.trew.dotlook.companion.Tool
+import com.trew.dotlook.core.Act
 import com.trew.dotlook.core.Category
 import com.trew.dotlook.core.Feature
 import com.trew.dotlook.core.Permission
@@ -29,11 +32,14 @@ import com.trew.dotlook.design.DotText
 import com.trew.dotlook.design.FeatureRow
 import com.trew.dotlook.design.NavRow
 import com.trew.dotlook.design.PermissionDialog
+import com.trew.dotlook.design.SectionTitle
+import com.trew.dotlook.design.SwitchRow
 import com.trew.dotlook.design.Type
 import com.trew.dotlook.design.onEachResume
 import com.trew.dotlook.revert.Status
 import com.trew.dotlook.icons.IconScreen
 import com.trew.dotlook.glyph.GlyphSettings
+import com.trew.dotlook.keyboard.KeyboardActivity
 import com.trew.dotlook.launcher.LauncherSettings
 import com.trew.dotlook.overlays.OVERLAY_SETTINGS
 import com.trew.dotlook.overlays.OverlaySettings
@@ -102,6 +108,12 @@ private fun CategoryScreen(category: Category, nav: Nav) = DotScreen(stringResou
     Feature.entries.filter { it.category == category }.forEach { f -> item(key = f.name) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { FeatureRow(f, if (f in WITH_SETTINGS) ({ nav.go("feature/${f.name}") }) else null) }
     } }
+    if (category == Category.TOOLS) {
+        item { SectionTitle(stringResource(Core.string.tools)) }
+        Tool.entries.forEach { t -> item(key = "tool_${t.name}") { val c = LocalContext.current; NavRow(stringResource(t.title), glyph = t.glyph) { c.startActivity(Act.companion(c, t.link)) } } }
+        item { val c = LocalContext.current; NavRow(stringResource(Core.string.keyboard), glyph = "keyboard") { c.startActivity(Intent(c, KeyboardActivity::class.java)) } }
+        item { val c = LocalContext.current; var on by remember { mutableStateOf(Tool.isSeparate(c)) }; SwitchRow(stringResource(Core.string.tools_separate), on, stringResource(Core.string.tools_separate_sum), "grid") { on = it; Tool.separate(c, it) } }
+    }
     if (category == Category.SYSTEM) item { NavRow(stringResource(Core.string.saver), glyph = "moon") { nav.go("saver") } }
 }
 

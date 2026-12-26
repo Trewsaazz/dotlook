@@ -10,8 +10,9 @@
     <issue id="PluralsCandidate" severity="ignore" />
     <!-- Feedback keeps the application context only, which lives as long as the process. -->
     <issue id="StaticFieldLeak"><ignore path="design/src/main/kotlin/com/trew/dotlook/design/Feedback.kt" /></issue>
-    <!-- USE_EXACT_ALARM is granted at install and covers both places; canScheduleExactAlarms is still checked. -->
+    <!-- USE_EXACT_ALARM is granted at install and covers every place (clock faces, timer, alarms). -->
     <issue id="ScheduleExactAlarm" severity="ignore" />
+    <issue id="MissingPermission"><ignore regexp="Setting Exact alarms" /></issue>
     <!-- Written by Android Studio, not part of the repository. -->
     <issue id="PropertyEscape" severity="ignore" />
 </lint>

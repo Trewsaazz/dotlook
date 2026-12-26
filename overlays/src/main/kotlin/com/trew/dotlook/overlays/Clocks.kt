@@ -92,7 +92,7 @@ class LockClock(private val context: Context) : Overlay {
     override val feature = Feature.LOCK_CLOCK
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
-            if (Scenes.now.value.call || Signals.ringing.value != null) return
+            if (Scenes.now.value.call || Signals.ringing.value != null || Signals.alarm.value) return
             context.startActivity(Intent(context, LockClockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_NO_USER_ACTION))
         }
     }

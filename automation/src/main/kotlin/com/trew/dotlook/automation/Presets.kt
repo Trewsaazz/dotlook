@@ -52,9 +52,10 @@ data class Preset(val id: String, val name: String, val title: Int = 0, val glyp
 
 object Presets {
     private val CUSTOM = pref("preset_custom", "[]")
-    private val UNDO = pref("preset_undo", "")
-    /** Id of the preset applied last, empty after undo. */
-    val ACTIVE = pref("preset_active", "")
+    /** Which preset is on and what it replaced. A rule's preset lies on top of the owner's, so when the rule ends only its own changes go away. */
+    class Layer(name: String) { val active = pref("preset_${name}active", ""); internal val undo = pref("preset_${name}undo", "") }
+    val OWNER = Layer("")
+    val RULE = Layer("rule_")
     private val lock = Mutex()
     val custom get() = CUSTOM
 
@@ -71,29 +72,35 @@ object Presets {
     suspend fun delete(c: Context, id: String) = store(c, parse(c.settings.now(CUSTOM)).filter { it.id != id })
 
     /** Applies [p] and remembers what it replaced. Applying another one keeps the first memory, so undo goes back to before both. */
-    suspend fun apply(c: Context, p: Preset) = lock.withLock {
+    suspend fun apply(c: Context, p: Preset, layer: Layer = OWNER) = lock.withLock {
         val s = c.settings
-        val undo = if (s.now(ACTIVE).isEmpty() || s.now(UNDO).isEmpty()) JSONObject() else JSONObject(s.now(UNDO))
+        if (layer === OWNER) takeOff(c, RULE) // the owner's choice ends a rule's preset
+        val undo = if (s.now(layer.active).isEmpty() || s.now(layer.undo).isEmpty()) JSONObject() else JSONObject(s.now(layer.undo))
         val old = s.export(p.values.keys)
         for (k in old.keys()) if (!undo.has(k)) undo.put(k, old.getString(k))
         if (p.dnd != null && !undo.has("#dnd") && Permission.DND.granted(c)) undo.put("#dnd", c.getSystemService(NotificationManager::class.java).currentInterruptionFilter)
         if (p.dark != null && !undo.has("#dark")) undo.put("#dark", c.resources.configuration.isNightModeActive)
-        s.set(UNDO, undo.toString()); s.set(ACTIVE, p.id) // first, so an interruption can still be undone
+        s.set(layer.undo, undo.toString()); s.set(layer.active, p.id) // first, so an interruption can still be undone
         s.import(JSONObject(p.values))
         system(c, p.dnd?.let { if (it) NotificationManager.INTERRUPTION_FILTER_PRIORITY else NotificationManager.INTERRUPTION_FILTER_ALL }, p.dark)
     }
 
-    suspend fun undo(c: Context) = lock.withLock {
+    /** Takes the top preset off: the rule's if there is one, else the owner's. */
+    suspend fun undo(c: Context) = lock.withLock { takeOff(c, if (c.settings.now(RULE.active).isNotEmpty()) RULE else OWNER) }
+    suspend fun endRule(c: Context) = lock.withLock { takeOff(c, RULE) }
+
+    private suspend fun takeOff(c: Context, layer: Layer) {
         val s = c.settings
-        val undo = runCatching { JSONObject(s.now(UNDO)) }.getOrNull() ?: return@withLock
+        val undo = runCatching { JSONObject(s.now(layer.undo)) }.getOrNull() ?: return
         val dnd = if (undo.has("#dnd")) undo.getInt("#dnd") else null; val dark = if (undo.has("#dark")) undo.getBoolean("#dark") else null
         undo.remove("#dnd"); undo.remove("#dark")
-        s.import(undo); s.set(ACTIVE, ""); s.set(UNDO, "")
+        s.import(undo); clear(c, layer)
         system(c, dnd, dark)
     }
 
     /** After "restore everything" nothing may switch features back on. */
-    suspend fun forget(c: Context) = lock.withLock { c.settings.set(ACTIVE, ""); c.settings.set(UNDO, "") }
+    suspend fun forget(c: Context) = lock.withLock { clear(c, RULE); clear(c, OWNER) }
+    private suspend fun clear(c: Context, layer: Layer) { c.settings.set(layer.active, ""); c.settings.set(layer.undo, "") }
 
     /** Skips what is not permitted; the preset page lists those permissions beforehand. */
     private suspend fun system(c: Context, dnd: Int?, dark: Boolean?) {

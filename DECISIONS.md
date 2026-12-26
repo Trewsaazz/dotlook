@@ -32,3 +32,11 @@
 30. **A mode stores what it replaced before it changes anything.** Switching from one mode to another keeps the first memory, so "Go back to before" always returns to the owner's own setup.
 31. **Modes and setup files never switch on the rear flash or automation**, and never contain notes, places, running timers or safe mode state.
 32. **"Restore everything" also switches every feature off.** Otherwise a schedule, a rule or monochrome mode could change the phone again a minute later.
+
+33. **Rules and modes undo in layers.** A rule's mode lies on top of the mode the owner chose. When the rule ends, only its own
+    changes are taken back. Found by testing: one shared memory wiped the owner's setup when a rule ended.
+34. **The keyboard has no suggestions or autocorrect.** They need a word list and, to be good, a memory of what was typed. The
+    spec asks for a keyboard that stores nothing, so the honest answer is a plain one, and the page says to keep Samsung's for that.
+35. **Tools are one activity with aliases.** "Show tools as separate apps" only switches the aliases on, so there is no second app to
+    install, update or remove.
+36. **A note gets its number when it is opened, not when it is saved**, so rotating the phone in the middle cannot save it twice.

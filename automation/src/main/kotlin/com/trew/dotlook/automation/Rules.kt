@@ -97,9 +97,9 @@ object Rules {
         val before = c.settings.now(CURRENT)
         val key = rule?.let { "${it.id}:${it.preset}" }.orEmpty()
         if (key != before) {
-            if (before.isNotEmpty() && c.settings.now(Presets.ACTIVE) == before.substringAfter(':')) Presets.undo(c) // unless the owner chose something else meanwhile
+            Presets.endRule(c) // does nothing when the owner chose something else meanwhile
             c.settings.set(CURRENT, key)
-            rule?.let { r -> Presets.all(c).find { it.id == r.preset }?.let { Presets.apply(c, it) } }
+            rule?.let { r -> Presets.all(c).find { it.id == r.preset }?.let { Presets.apply(c, it, Presets.RULE) } }
         }
         alarm(c, rules, now)
     }

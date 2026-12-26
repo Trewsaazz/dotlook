@@ -226,7 +226,7 @@ fun HomeRoot(activity: LauncherActivity) {
             }
             Box(Modifier.offset { IntOffset((d.pos.x - 40.dp.toPx()).toInt(), (d.pos.y - 48.dp.toPx()).toInt()) }.size(80.dp).alpha(0.92f), Alignment.Center) {
                 when (d.item.kind) {
-                    Kind.APP -> AppIcon(d.item.key.substringBefore('#'), 64.dp)
+                    Kind.APP -> AppIcon(d.item.key, 64.dp)
                     Kind.FOLDER -> FolderPlate(d.item, 64.dp)
                     else -> Box(Modifier.size(72.dp).clip(look.shape(0.7f)).background(look.surface), Alignment.Center) { GlyphIcon("widget", size = 32.dp) }
                 }
@@ -387,7 +387,7 @@ private fun Placed(activity: LauncherActivity, item: Item, all: List<App>, w: Dp
     when (item.kind) {
         Kind.APP -> {
             val app = all.find { it.id == item.key }
-            IconCell(m, item.label.ifBlank { app?.label ?: "" }, showLabel, textColor, { if (app != null) activity.apps.launch(app, state.areas[hit]?.toScreen()) }) { AppFace(item.key.substringBefore('#'), app?.work == true, icon, activity.refresh) }
+            IconCell(m, item.label.ifBlank { app?.label ?: "" }, showLabel, textColor, { if (app != null) activity.apps.launch(app, state.areas[hit]?.toScreen()) }) { AppFace(item.key, app?.work == true, icon, activity.refresh) }
         }
         Kind.FOLDER -> IconCell(m, item.label, showLabel && item.label.isNotBlank(), textColor, { if (!item.big) state.folder = item.id }, stringResource(Core.string.folder)) {
             if (item.big) BigFolder(activity, item, all, icon) else FolderPlate(item, icon)
@@ -419,12 +419,12 @@ fun IconCell(modifier: Modifier, label: String, showLabel: Boolean, color: Color
 
 /** Icon plus notification dot and work badge. */
 @Composable
-fun AppFace(pkg: String, work: Boolean, size: Dp, refresh: Int = 0) {
+fun AppFace(id: String, work: Boolean, size: Dp, refresh: Int = 0) {
     val dots by HomePrefs.DOTS.asState()
     val waiting by Notices.packages.collectAsState()
     Box(Modifier.size(size)) {
-        AppIcon(pkg, size, minute = refresh)
-        if (dots && pkg in waiting) Box(Modifier.align(Alignment.TopEnd).size(size * 0.2f).clip(CircleShape).background(Dot.look.accent))
+        AppIcon(id, size, minute = refresh)
+        if (dots && id.substringBefore('#') in waiting) Box(Modifier.align(Alignment.TopEnd).size(size * 0.2f).clip(CircleShape).background(Dot.look.accent))
         if (work) Box(Modifier.align(Alignment.BottomEnd).size(size * 0.36f).clip(CircleShape).background(Dot.look.text), Alignment.Center) { GlyphIcon("suitcase", size = size * 0.24f, color = Dot.look.background) }
     }
 }
@@ -432,7 +432,7 @@ fun AppFace(pkg: String, work: Boolean, size: Dp, refresh: Int = 0) {
 @Composable
 fun FolderPlate(item: Item, size: Dp) {
     Column(Modifier.size(size).clip(Dot.look.shape(0.7f)).background(Dot.look.surface.copy(alpha = 0.92f)).padding(size * 0.12f), Arrangement.SpaceEvenly) {
-        item.apps.take(4).chunked(2).forEach { row -> Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) { row.forEach { AppIcon(it.substringBefore('#'), size * 0.33f) }; if (row.size == 1) Spacer(Modifier.size(size * 0.33f)) } }
+        item.apps.take(4).chunked(2).forEach { row -> Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) { row.forEach { AppIcon(it, size * 0.33f) }; if (row.size == 1) Spacer(Modifier.size(size * 0.33f)) } }
     }
 }
 
@@ -447,7 +447,7 @@ private fun BigFolder(activity: LauncherActivity, item: Item, all: List<App>, si
             row.forEach { id ->
                 val app = all.find { it.id == id }
                 if (id == "") DotIconButton("more", stringResource(Core.string.folder), size = cell) { activity.home.folder = item.id }
-                else Box(Modifier.press { app?.let { activity.apps.launch(it) } }.semantics { contentDescription = app?.label.orEmpty() }) { AppFace(id.substringBefore('#'), app?.work == true, cell) }
+                else Box(Modifier.press { app?.let { activity.apps.launch(it) } }.semantics { contentDescription = app?.label.orEmpty() }) { AppFace(id, app?.work == true, cell) }
             }
             repeat(3 - row.size) { Spacer(Modifier.size(cell)) }
         } }

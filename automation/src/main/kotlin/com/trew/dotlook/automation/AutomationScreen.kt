@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.trew.dotlook.core.AppScope
@@ -33,7 +34,9 @@ fun AutomationScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val customText by Presets.custom.asState()
     val presets = remember(customText) { Preset.BUILT_IN + Presets.parse(customText) }
-    val active by Presets.ACTIVE.asState()
+    val resources = LocalResources.current
+    val chosenMode by Presets.OWNER.active.asState(); val ruleMode by Presets.RULE.active.asState()
+    val active = ruleMode.ifEmpty { chosenMode }
     val rulesText by Rules.LIST.asState()
     val rules = remember(rulesText) { Rules.parse(rulesText) }
     var chosen by remember { mutableStateOf<Preset?>(null) }
@@ -89,7 +92,7 @@ fun AutomationScreen(onBack: () -> Unit) {
     editing?.let { r -> RuleDialog(r, presets, rules, { editing = null }) { list -> AppScope.launch { Rules.store(context, list) }; editing = null } }
     incoming?.let { text -> ConfirmDialog(stringResource(Core.string.setup_import), stringResource(Core.string.setup_warn), stringResource(Core.string.setup_import), onDismiss = { incoming = null }) {
         incoming = null
-        scope.launch { message = Presets.import(context, text)?.let { context.getString(Core.string.setup_done, it) } ?: failed }
+        scope.launch { message = Presets.import(context, text)?.let { resources.getString(Core.string.setup_done, it) } ?: failed }
     } }
 }
 

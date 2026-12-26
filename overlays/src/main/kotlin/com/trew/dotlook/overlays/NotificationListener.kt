@@ -125,6 +125,8 @@ class NotificationListener : NotificationListenerService() {
         val list = runCatching { activeNotifications }.getOrNull().orEmpty().mapNotNull { n ->
             // The group header only repeats what its children say.
             if (n.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0 || n.id == 1 && n.packageName == packageName) return@mapNotNull null
+            // The song already has its own card above the list.
+            if (n.notification.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return@mapNotNull null
             order.getRanking(n.key, r)
             describe(n, r.importance)
         }

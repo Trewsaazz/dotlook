@@ -153,7 +153,7 @@ private fun DrawerApp(activity: LauncherActivity, app: App, size: Dp, onClick: (
     ForgetArea(activity.home, hit)
     val options = stringResource(Core.string.options)
     IconCell(Modifier.area(activity.home, hit).semantics { customActions = listOf(CustomAccessibilityAction(options) { activity.home.menu = hit; true }) },
-        app.label, true, Dot.look.text, onClick) { AppFace(app.pkg, app.work, size, activity.refresh) }
+        app.label, true, Dot.look.text, onClick) { AppFace(app.id, app.work, size, activity.refresh) }
 }
 
 /** Letter strip for fast scrolling. TalkBack users have search, so it is hidden from them. */

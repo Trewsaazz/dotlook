@@ -52,6 +52,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.layout.aspectRatio
+import com.trew.dotlook.core.R
+import java.time.ZoneId
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -383,13 +392,15 @@ fun DotField(
     trailing: @Composable () -> Unit = {},
 ) {
     val look = Dot.look
+    // Keeps the cursor through rotation and theme changes. Text set from outside puts it at the end.
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     BasicTextField(
-        value, onChange, modifier.fillMaxWidth(), textStyle = Type.body.copy(color = look.text), singleLine = singleLine,
+        if (field.text == value) field else TextFieldValue(value, TextRange(value.length)), { field = it; if (it.text != value) onChange(it.text) }, modifier.fillMaxWidth(), textStyle = Type.body.copy(color = look.text), singleLine = singleLine,
         cursorBrush = SolidColor(look.accent), keyboardOptions = keyboard, keyboardActions = actions,
         decorationBox = { field ->
             Row(
                 Modifier.clip(look.shape()).background(look.raised).heightIn(min = 52.dp).padding(horizontal = 18.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = if (singleLine) Alignment.CenterVertically else Alignment.Top,
             ) {
                 if (glyph != null) { GlyphIcon(glyph, size = 20.dp, color = look.dim); Spacer(Modifier.width(12.dp)) }
                 Box(Modifier.weight(1f)) {
@@ -536,3 +547,28 @@ internal val Dp.px: Float @Composable get() = with(LocalDensity.current) { toPx(
 @Composable
 fun Modifier.quietClick(onClick: () -> Unit): Modifier =
     clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+
+/** Search field for the world clock; [onPick] gets a zone id such as "Asia/Tokyo". */
+@Composable
+fun ZoneSearch(onPick: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    val zones = remember { ZoneId.getAvailableZoneIds().filter { '/' in it && !it.startsWith("Etc") && !it.startsWith("SystemV") }.sorted() }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        DotField(query, { query = it }, stringResource(R.string.wi_search_city), glyph = "search")
+        if (query.length > 1) zones.filter { it.substringAfter('/').replace('_', ' ').contains(query, true) }.take(5).forEach { z ->
+            NavRow(z.substringAfterLast('/').replace('_', ' '), z.substringBefore('/')) { onPick(z); query = "" }
+        }
+    }
+}
+
+/** Round toggle for one weekday. */
+@Composable
+fun RowScope.DayDot(short: String, full: String, on: Boolean, onClick: () -> Unit) {
+    val look = Dot.look
+    Box(Modifier.weight(1f).aspectRatio(1f).clip(CircleShape).background(if (on) look.text else look.raised).toggleable(on, role = Role.Checkbox) { onClick() }.semantics { contentDescription = full }, Alignment.Center) {
+        DotText(short, Modifier.clearAndSetSemantics { }, Type.strong, if (on) look.background else look.text)
+    }
+}
+
+/** Gives a drawn switch inside a larger card its own name for TalkBack. */
+fun Modifier.semanticsLabel(label: String, on: Boolean): Modifier = semantics { contentDescription = label; toggleableState = ToggleableState(on) }

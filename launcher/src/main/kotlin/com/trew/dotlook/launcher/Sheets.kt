@@ -51,7 +51,7 @@ fun FolderView(activity: LauncherActivity, folder: Item, all: List<App>) {
                     val app = all.find { it.id == id }
                     val hit = Hit.InFolder(folder.id, id)
                     ForgetArea(state, hit)
-                    IconCell(Modifier.area(state, hit), app?.label.orEmpty(), true, Dot.look.text, { app?.let { activity.apps.launch(it) }; close() }) { AppFace(id.substringBefore('#'), app?.work == true, 52.dp) }
+                    IconCell(Modifier.area(state, hit), app?.label.orEmpty(), true, Dot.look.text, { app?.let { activity.apps.launch(it) }; close() }) { AppFace(id, app?.work == true, 52.dp) }
                 }
             }
         }

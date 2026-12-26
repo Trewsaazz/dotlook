@@ -131,16 +131,16 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | K1 | Clock with alarms, timer, stopwatch, world | Alarm rings with screen off | D3 | Exact alarm | high | todo |
-| [ ] | K2 | Weather | Search a city, 7 days | W3 | Internet | low | todo |
-| [ ] | K3 | Calculator | Correct precedence | D3 | - | low | todo |
-| [ ] | K4 | Notes and to-do | Persist, share with widgets | D3 | - | low | todo |
-| [ ] | K5 | Voice recorder | Record, play, delete | D3 | Microphone | low | todo |
-| [ ] | K6 | Music player | Local files, background playback | D3 | Audio files | med | todo |
-| [ ] | K7 | Compass | Uses rotation sensor | D3 | - | low | todo |
-| [ ] | K8 | Gallery | Local photos | D3 | Photos | low | todo |
-| [ ] | K9 | Quick capture hub | Notes, voice, reminders, screenshot | K4 | - | low | todo |
-| [ ] | K10 | Keyboard, Spanish and English | Offline, nothing stored | D3 | - | med | todo |
+| [x] | K1 | Clock with alarms, timer, stopwatch, world | Alarm rings with screen off | D3 | Exact alarm | high | built (emulator) |
+| [x] | K2 | Weather | Search a city, 7 days | W3 | Internet | low | built (emulator) |
+| [x] | K3 | Calculator | Correct precedence | D3 | - | low | built (emulator) |
+| [x] | K4 | Notes and to-do | Persist, share with widgets | D3 | - | low | built (emulator) |
+| [x] | K5 | Voice recorder | Record, play, delete | D3 | Microphone | low | built (emulator) |
+| [x] | K6 | Music player | Local files, background playback | D3 | Audio files | med | built (emulator) |
+| [x] | K7 | Compass | Uses rotation sensor | D3 | - | low | built (emulator) |
+| [x] | K8 | Gallery | Local photos | D3 | Photos | low | built (emulator) |
+| [x] | K9 | Quick capture hub | Notes, voice, reminders, screenshot | K4 | - | low | built (emulator) |
+| [x] | K10 | Keyboard, Spanish and English | Offline, nothing stored | D3 | - | med | built (emulator) |
 
 ## Phase 11: Quality and release
 
