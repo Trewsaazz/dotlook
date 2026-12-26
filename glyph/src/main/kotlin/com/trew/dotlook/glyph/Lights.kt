@@ -40,6 +40,7 @@ import com.trew.dotlook.core.Torch
 import com.trew.dotlook.core.dotCore
 import com.trew.dotlook.core.settings
 import com.trew.dotlook.core.asState
+import com.trew.dotlook.design.dot
 import com.trew.dotlook.design.Dot
 import com.trew.dotlook.design.Look
 import com.trew.dotlook.design.OverlayWindow
@@ -79,16 +80,20 @@ private fun Size.edge(turn: Float, inset: Float): Offset {
 }
 
 /** Draws the light: [light] gives the brightness for a position on the outline, 0..1. */
-fun DrawScope.lights(place: Int, dot: Float, color: Color, hole: Rect?, light: (Float) -> Float) {
+fun DrawScope.lights(place: Int, dot: Float, color: Color, hole: Rect?, light: (Float) -> Float) = lights(place, dot, { color }, false, hole, light)
+
+/** [color] may differ along the outline. [halo] adds a faint wide dot under each one. */
+fun DrawScope.lights(place: Int, dot: Float, color: (Float) -> Color, halo: Boolean, hole: Rect?, light: (Float) -> Float) {
+    fun lamp(turn: Float, a: Float, r: Float, at: Offset) { if (halo) drawCircle(color(turn).copy(alpha = a * 0.16f), r * 2.6f, at); dot(color(turn).copy(alpha = a), r, at) }
     if (place != 1 || hole == null) {
         val r = dot * density; val step = r * 3.4f
         val n = (2 * (size.width + size.height) / step).toInt()
-        for (i in 0 until n) { val a = light(i / n.toFloat()); if (a > 0.02f) drawCircle(color.copy(alpha = a), r, size.edge(i / n.toFloat(), r * 1.8f)) }
+        for (i in 0 until n) { val a = light(i / n.toFloat()); if (a > 0.02f) lamp(i / n.toFloat(), a, r, size.edge(i / n.toFloat(), r * 1.8f)) }
     }
     if (place != 0 && hole != null) {
         val r = min(hole.width(), hole.height()) / 2f + 9 * density
         val c = Offset(hole.exactCenterX(), hole.exactCenterY())
-        for (i in 0 until 28) { val t = i / 28f; val a = light(t); if (a > 0.02f) drawCircle(color.copy(alpha = a), 2.2f * density * dot / 3f, c + Offset((r * sin(t * 2 * PI)).toFloat(), (-r * cos(t * 2 * PI)).toFloat())) }
+        for (i in 0 until 28) { val t = i / 28f; val a = light(t); if (a > 0.02f) lamp(t, a, 2.2f * density * dot / 3f, c + Offset((r * sin(t * 2 * PI)).toFloat(), (-r * cos(t * 2 * PI)).toFloat())) }
     }
 }
 
@@ -115,18 +120,21 @@ class EdgeLight(private val context: Context, private val scope: CoroutineScope)
             val s = show ?: return@OverlayWindow
             val place by GlyphPrefs.PLACE.asState(); val size by GlyphPrefs.SIZE.asState()
             val hole = remember { context.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)?.cutout?.boundingRectTop }
-            val color = Dot.look.accent.takeIf { s.signal.occasion != Occasion.CHARGING } ?: Color.White
+            val accent = Dot.look.accent
+            val choice by GlyphPrefs.COLOR.asState(); val own by GlyphPrefs.OWN.asState(); val halo by GlyphPrefs.HALO.asState(); val pace by GlyphPrefs.PACE.asState()
+            val spectrum = remember { List(49) { Color(Look.hue(it * 7.5f, 1f)) } }
+            val color: (Float) -> Color = { turn -> when (choice) { 1 -> Color.White; 2 -> Color(own); 3 -> spectrum[(turn.mod(1f) * 48).toInt()]; else -> if (s.signal.occasion == Occasion.CHARGING) Color.White else accent } }
             key(s) {
                 val time by rememberClock(remember { Look.reducedMotion(context) })
                 Canvas(Modifier.fillMaxSize()) {
-                    val t = time
+                    val t = time; val slow = (t * pace.coerceIn(0.4f, 1f)).toLong()
                     // Nothing is drawn in the top right corner: Android shows camera, microphone and location use there.
-                    clipRect(this.size.width - 110.dp.toPx(), 0f, this.size.width, 40.dp.toPx(), ClipOp.Difference) { lights(place, 3f * size, color, hole) { turn ->
+                    clipRect(this.size.width - 110.dp.toPx(), 0f, this.size.width, 40.dp.toPx(), ClipOp.Difference) { lights(place, 3f * size, color, halo, hole) { turn ->
                         when (s.signal.occasion) {
                             // Fills up clockwise to the level, then fades.
                             Occasion.CHARGING, Occasion.VOLUME -> if (turn <= s.signal.level * min(1f, t / 500f)) min(1f, (FILL_MS - t) / 400f).coerceAtLeast(0f) else 0f
-                            Occasion.MUSIC -> 0.15f + 0.45f * s.pattern.light(zone(turn), t / 2)
-                            else -> s.pattern.light(zone(turn), t)
+                            Occasion.MUSIC -> 0.15f + 0.45f * s.pattern.light(zone(turn), slow / 2)
+                            else -> s.pattern.light(zone(turn), slow)
                         }
                     } }
                 }
@@ -154,7 +162,10 @@ class EdgeLight(private val context: Context, private val scope: CoroutineScope)
                 Occasion.CALL -> delay(60_000)
                 Occasion.MUSIC -> delay(20_000)
                 Occasion.CHARGING, Occasion.VOLUME -> delay(FILL_MS)
-                else -> delay((pattern.length * if (pattern.length < 1_200) 3L else 2L).coerceAtMost(6_000))
+                else -> {
+                    val times = context.settings.now(GlyphPrefs.TIMES).let { if (it > 0) it else if (pattern.length < 1_200) 3 else 2 }
+                    delay((pattern.length * times / context.settings.now(GlyphPrefs.PACE).coerceIn(0.4f, 1f)).toLong().coerceAtMost(12_000))
+                }
             }
             hide()
         }

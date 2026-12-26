@@ -57,6 +57,10 @@ private fun KeyboardScreen(onBack: () -> Unit) {
         item { PrefSwitch(stringResource(Core.string.kb_period), KeyboardPrefs.PERIOD) }
         item { PrefSwitch(stringResource(Core.string.kb_dots), KeyboardPrefs.DOTS) }
         item { DotCard { DotText(stringResource(Core.string.kb_height), style = Type.strong); DotSegmented(listOf(44 to "S", 50 to "M", 58 to "L"), height) { scope.launch { store.set(KeyboardPrefs.HEIGHT, it) } } } }
+        item { PrefChoice(stringResource(Core.string.kb_style), KeyboardPrefs.STYLE, listOf(0 to stringResource(Core.string.kb_filled), 1 to stringResource(Core.string.icon_outline), 2 to stringResource(Core.string.kb_flat), 3 to stringResource(Core.string.glass))) }
+        item { PrefIntSlider(stringResource(Core.string.icon_round), KeyboardPrefs.ROUND, 0..26) { "$it dp" } }
+        item { PrefSlider(stringResource(Core.string.gap), KeyboardPrefs.GAP, 0.4f..1.6f) }
+        item { PrefSwitch(stringResource(Core.string.kb_accent), KeyboardPrefs.ACCENT) }
         item { DotText(stringResource(Core.string.kb_haptics), style = Type.small, color = Dot.look.dim) }
     }
 }

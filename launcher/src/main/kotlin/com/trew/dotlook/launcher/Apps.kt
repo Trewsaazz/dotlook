@@ -44,6 +44,10 @@ object HomePrefs {
     val DRAWER_COLS = pref("drawer_cols", 4); val DRAWER_CATEGORIES = pref("drawer_categories", true)
     val UP = pref("gesture_up", "DRAWER"); val DOWN = pref("gesture_down", "PANEL")
     val DOUBLE = pref("gesture_double", "LOCK"); val TWO_DOWN = pref("gesture_two_down", "SYSTEM_PANEL")
+    /** 0 dots, 1 line, 2 numbers, 3 none */
+    val INDICATOR = pref("home_indicator", 0); val DOCK_PLATE = pref("home_dock_plate", false); val LATTICE = pref("home_lattice", false)
+    val DIM = pref("home_dim", 0f); val LABEL_SIZE = pref("home_label_size", 1f); val LABEL_DOTS = pref("home_label_dots", false); val MARGIN = pref("home_margin", 6)
+    val DRAWER_BACK = pref("drawer_back", 0.97f); val FOLDER_COLS = pref("folder_cols", 4); val FOLDER_ROUND = pref("folder_round", false)
     val WEB = pref("search_web", "https://duckduckgo.com/?q=")
     /** "app id=launches" per line, only used for suggestions and never leaves the phone. */
     val COUNTS = pref("home_counts", "")

@@ -1,5 +1,10 @@
 package com.trew.dotlook.launcher
 
+import android.view.WindowManager
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.text.TextStyle
 import android.os.Bundle
 import android.util.SizeF
 import android.view.View
@@ -201,7 +206,11 @@ fun HomeRoot(activity: LauncherActivity) {
         val textColor = if (activity.darkText) Color(0xFF111111) else Color.White
         val landscape = LocalConfiguration.current.run { screenWidthDp > screenHeightDp && screenHeightDp < 600 }
         val progress = state.drawer.value
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = (1 - progress * 1.6f).coerceIn(0f, 1f); scaleX = 1 - progress * 0.05f; scaleY = scaleX }) {
+        val dim by HomePrefs.DIM.asState()
+        if (dim > 0f) Box(Modifier.fillMaxSize().background((if (activity.darkText) Color.White else Color.Black).copy(alpha = dim)))
+        HomeBlur(activity, progress > 0.02f || state.folder != null)
+        val sharp by animateDpAsState(if (state.folder != null && look.glass != null) 14.dp else 0.dp, look.move(), label = "blur")
+        Box(Modifier.fillMaxSize().graphicsLayer { alpha = (1 - progress * 1.6f).coerceIn(0f, 1f); scaleX = 1 - progress * 0.05f; scaleY = scaleX }.then(if (sharp > 0.dp) Modifier.blur(sharp) else Modifier)) {
             val pages: @Composable (Modifier) -> Unit = { m -> Pages(m, activity, l, all, pager, textColor, landscape) }
             if (landscape) Row(Modifier.fillMaxSize().safeDrawingPadding()) { pages(Modifier.weight(1f).fillMaxHeight()); Dock(activity, l, all, textColor, vertical = true) }
             else Column(Modifier.fillMaxSize().safeDrawingPadding()) { pages(Modifier.weight(1f).fillMaxWidth()); Dock(activity, l, all, textColor, vertical = false) }
@@ -329,9 +338,9 @@ class GestureHost(
 @Composable
 private fun Pages(modifier: Modifier, activity: LauncherActivity, l: Layout, all: List<App>, pager: PagerState, textColor: Color, landscape: Boolean) {
     val state = activity.home
-    val transition by HomePrefs.TRANSITION.asState()
+    val transition by HomePrefs.TRANSITION.asState(); val margin by HomePrefs.MARGIN.asState(); val indicator by HomePrefs.INDICATOR.asState(); val lattice by HomePrefs.LATTICE.asState()
     Column(modifier) {
-        HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 6.dp).onGloballyPositioned { state.grid = it.boundsInRoot() }, userScrollEnabled = state.drag == null && state.resizing == null, beyondViewportPageCount = 1) { page ->
+        HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth().padding(horizontal = margin.dp).onGloballyPositioned { state.grid = it.boundsInRoot() }, userScrollEnabled = state.drag == null && state.resizing == null, beyondViewportPageCount = 1) { page ->
             BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer {
                 val away = (pager.currentPage - page) + pager.currentPageOffsetFraction
                 when (transition) {
@@ -342,6 +351,9 @@ private fun Pages(modifier: Modifier, activity: LauncherActivity, l: Layout, all
             }) {
                 val seen by remember(page) { derivedStateOf { pager.currentPage == page || pager.isScrollInProgress } }
                 val cw = maxWidth / l.cols; val ch = maxHeight / l.rows
+                if (lattice) Canvas(Modifier.fillMaxSize()) {
+                    for (x in 0..l.cols) for (y in 0..l.rows) dot(textColor.copy(alpha = 0.35f), 1.4.dp.toPx(), Offset(size.width * x / l.cols, size.height * y / l.rows))
+                }
                 l.items.filter { it.page == page }.forEach { item ->
                     key(item.id) {
                         Box(Modifier.offset(cw * item.x, ch * item.y).size(cw * item.w, ch * item.h), Alignment.Center) { Placed(activity, item, all, cw * item.w, ch * item.h, textColor, !landscape, seen) }
@@ -352,8 +364,13 @@ private fun Pages(modifier: Modifier, activity: LauncherActivity, l: Layout, all
         }
         val label = stringResource(Core.string.page_n_of_m, pager.currentPage + 1, pager.pageCount)
         Row(Modifier.fillMaxWidth().height(18.dp).semantics { contentDescription = label }, Arrangement.Center, Alignment.CenterVertically) {
-            if (pager.pageCount > 1) repeat(pager.pageCount) { i ->
+            if (pager.pageCount > 1) when (indicator) {
+                1 -> repeat(pager.pageCount) { i -> Box(Modifier.padding(horizontal = 2.dp).size(if (i == pager.currentPage) 26.dp else 14.dp, 3.dp).clip(CircleShape).background(if (i == pager.currentPage) Dot.look.accent else textColor.copy(alpha = 0.4f))) }
+                2 -> MatrixText("${pager.currentPage + 1}/${pager.pageCount}", 11.dp, color = textColor, showOff = false, label = label)
+                3 -> Unit
+                else -> repeat(pager.pageCount) { i ->
                 Box(Modifier.padding(3.dp).size(if (i == pager.currentPage) 7.dp else 5.dp).clip(CircleShape).background(textColor.copy(alpha = if (i == pager.currentPage) 1f else 0.4f)))
+                }
             }
         }
     }
@@ -362,8 +379,10 @@ private fun Pages(modifier: Modifier, activity: LauncherActivity, l: Layout, all
 @Composable
 private fun Dock(activity: LauncherActivity, l: Layout, all: List<App>, textColor: Color, vertical: Boolean) {
     val m = Modifier.onGloballyPositioned { activity.home.dock = it.boundsInRoot() }
+    val margin by HomePrefs.MARGIN.asState(); val plate by HomePrefs.DOCK_PLATE.asState()
     // In landscape the dock stands on the right; its cells still count from the first one.
-    BoxWithConstraints(if (vertical) m.fillMaxHeight().width(76.dp) else m.fillMaxWidth().padding(horizontal = 6.dp).height(84.dp)) {
+    BoxWithConstraints(if (vertical) m.fillMaxHeight().width(76.dp) else m.fillMaxWidth().padding(horizontal = margin.dp).height(84.dp)) {
+        if (plate) Box(Modifier.matchParentSize().padding(if (vertical) 4.dp else 3.dp).sheet(Dot.look.surface.copy(alpha = if (Dot.look.glass == null) 0.75f else 1f)))
         val cell = (if (vertical) maxHeight else maxWidth) / l.dock
         l.items.filter { it.inDock }.forEach { item -> key(item.id) {
             Box(if (vertical) Modifier.offset(y = cell * item.x).size(maxWidth, cell) else Modifier.offset(x = cell * item.x).size(cell, maxHeight), Alignment.Center) {
@@ -415,7 +434,30 @@ fun Rect.toScreen() = android.graphics.Rect(left.toInt(), top.toInt(), right.toI
 fun IconCell(modifier: Modifier, label: String, showLabel: Boolean, color: Color, onClick: () -> Unit, spoken: String = label, icon: @Composable () -> Unit) {
     Column(modifier.press(onClick = onClick).semantics(mergeDescendants = true) { contentDescription = label.ifBlank { spoken } }.padding(vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         icon()
-        if (showLabel) DotText(label, Modifier.padding(top = 5.dp, start = 2.dp, end = 2.dp), Type.small.copy(fontSize = 12.sp, lineHeight = 14.sp), color, 1, TextAlign.Center)
+        if (showLabel) DotText(label, Modifier.padding(top = 5.dp, start = 2.dp, end = 2.dp), labelStyle(), color, 1, TextAlign.Center)
+    }
+}
+
+@Composable
+private fun labelStyle(): TextStyle {
+    val size by HomePrefs.LABEL_SIZE.asState(); val dots by HomePrefs.LABEL_DOTS.asState()
+    return (if (dots) Type.title else Type.small).copy(fontSize = 12.sp * size, lineHeight = 14.sp * size)
+}
+
+/** Blurs the wallpaper behind the drawer and open folders. It is a window setting, so it changes only when they open or close. */
+@Composable
+private fun HomeBlur(activity: LauncherActivity, open: Boolean) {
+    val glass = Dot.look.glass
+    LaunchedEffect(open, glass) {
+        val radius = if (open && glass != null && glass.blurs) glass.blur else 0
+        val p = activity.window.attributes
+        if (p.blurBehindRadius == radius) return@LaunchedEffect
+        p.blurBehindRadius = radius
+        // Android skips the blur of an activity whose dimming is zero, so a little dimming goes with it.
+        p.dimAmount = 0.12f
+        val both = WindowManager.LayoutParams.FLAG_BLUR_BEHIND or WindowManager.LayoutParams.FLAG_DIM_BEHIND
+        p.flags = if (radius > 0) p.flags or both else p.flags and both.inv()
+        activity.window.attributes = p
     }
 }
 
@@ -433,8 +475,9 @@ fun AppFace(id: String, work: Boolean, size: Dp, refresh: Int = 0) {
 
 @Composable
 fun FolderPlate(item: Item, size: Dp) {
-    Column(Modifier.size(size).clip(Dot.look.shape(0.7f)).background(Dot.look.surface.copy(alpha = 0.92f)).padding(size * 0.12f), Arrangement.SpaceEvenly) {
-        item.apps.take(4).chunked(2).forEach { row -> Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) { row.forEach { AppIcon(it, size * 0.33f) }; if (row.size == 1) Spacer(Modifier.size(size * 0.33f)) } }
+    val round by HomePrefs.FOLDER_ROUND.asState()
+    Column(Modifier.size(size).sheet(Dot.look.surface.copy(alpha = 0.92f), 0.7f, round).padding(size * if (round) 0.17f else 0.12f), Arrangement.SpaceEvenly) {
+        item.apps.take(4).chunked(2).forEach { row -> Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) { row.forEach { AppIcon(it, size * if (round) 0.29f else 0.33f) }; if (row.size == 1) Spacer(Modifier.size(size * if (round) 0.29f else 0.33f)) } }
     }
 }
 
@@ -442,7 +485,7 @@ fun FolderPlate(item: Item, size: Dp) {
 @Composable
 private fun BigFolder(activity: LauncherActivity, item: Item, all: List<App>, size: Dp) {
     val cell = size * 0.27f
-    Column(Modifier.size(size).clip(Dot.look.shape()).background(Dot.look.surface.copy(alpha = 0.92f)).padding(size * 0.05f), Arrangement.SpaceEvenly) {
+    Column(Modifier.size(size).sheet(Dot.look.surface.copy(alpha = 0.92f)).padding(size * 0.05f), Arrangement.SpaceEvenly) {
         val direct = if (item.apps.size > 9) 8 else 9
         val cells = item.apps.take(direct) + if (item.apps.size > 9) listOf("") else emptyList()
         cells.chunked(3).forEach { row -> Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {

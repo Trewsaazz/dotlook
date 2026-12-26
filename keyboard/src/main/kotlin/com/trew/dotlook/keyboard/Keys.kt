@@ -19,6 +19,8 @@ object KeyboardPrefs {
     val PERIOD = pref("kb_period", true)
     val DOTS = pref("kb_dots", true)
     val HEIGHT = pref("kb_height", 50)
+    /** 0 filled, 1 outline, 2 flat, 3 glass */
+    val STYLE = pref("kb_style", 0); val ROUND = pref("kb_round", 12); val GAP = pref("kb_gap", 1f); val ACCENT = pref("kb_accent", true)
 }
 
 /** Which keys are where. No Android classes, so it can be tested alone. */

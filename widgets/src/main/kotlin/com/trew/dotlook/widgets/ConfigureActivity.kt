@@ -1,5 +1,6 @@
 package com.trew.dotlook.widgets
 
+import androidx.compose.ui.graphics.Color
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
@@ -82,8 +83,16 @@ private fun Editor(kind: WidgetKind, config: WidgetConfig, onBack: () -> Unit, c
             Option.NONE -> Unit
         }
         item { Choice(Core.string.wi_style, listOf(Core.string.icon_dots, Core.string.wi_display, Core.string.wi_plain), config.style) { change(config.copy(style = it)) } }
-        item { Choice(Core.string.icon_back, listOf(Core.string.theme_auto, Core.string.theme_dark, Core.string.theme_light, Core.string.none), config.back) { change(config.copy(back = it)) } }
+        item { Choice(Core.string.icon_back, listOf(Core.string.theme_auto, Core.string.theme_dark, Core.string.theme_light, Core.string.none, Core.string.glass), config.back) { change(config.copy(back = it)) } }
+        if (config.back != WidgetConfig.CLEAR) item { SliderCard(stringResource(Core.string.look_opacity), config.alpha, 0.2f..1f, { "${(it * 100).toInt()} %" }) { change(config.copy(alpha = it)) } }
+        item { SwitchRow(stringResource(Core.string.icon_outline), config.line) { change(config.copy(line = it)) } }
         item { SwitchRow(stringResource(Core.string.look_accent), config.accent) { change(config.copy(accent = it)) } }
+        if (config.accent) item { DotCard {
+            DotText(stringResource(Core.string.color), style = Type.strong)
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                (listOf(0) + Look.ACCENTS).forEachIndexed { i, c -> Swatch(if (c == 0) Dot.look.accent else Color(c), if (i == 0) stringResource(Core.string.icon_auto) else accentName(i - 1), config.color == c) { change(config.copy(color = c)) } }
+            }
+        } }
         item { SliderCard(stringResource(Core.string.look_radius), config.round, 0f..3f, { "${(it * 100).toInt()} %" }) { change(config.copy(round = it)) } }
     }
 }

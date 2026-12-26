@@ -36,6 +36,8 @@ class PatternTest {
         fun pick(pkg: String, vararg who: String) = GlyphPrefs.choose(Signal(Occasion.NOTIFICATION, pkg, who.toList()), rules, "").name
         assertEquals("Sides", pick("com.whatsapp", "Ana")); assertEquals("Chase", pick("com.whatsapp", "Leo")); assertEquals("Rise", pick("x"))
         assertEquals("Pulse", GlyphPrefs.choose(Signal(Occasion.NOTIFICATION), mapOf("NOTIFICATION" to "Deleted"), "").name)
+        assertEquals("own pattern wins over a built-in one of the same name", 333, GlyphPrefs.choose(Signal(Occasion.NOTIFICATION), mapOf("NOTIFICATION" to "Scan"), "Scan|333|1.0").ms)
+        assertEquals(Pattern.BUILT_IN.size, Pattern.BUILT_IN_TITLES.size)
         assertEquals("app:a=B", GlyphPrefs.with("app:a=A\nCALL=C", "CALL", null).let { GlyphPrefs.with(it, "app:a", "B") })
     }
 

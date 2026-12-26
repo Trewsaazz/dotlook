@@ -40,8 +40,12 @@ data class Pattern(val name: String, val ms: Int, val frames: List<Int>) {
         val BUILT_IN = listOf(
             Pattern("Pulse", 420, listOf(0xFF, 0)), Pattern("Chase", 170, List(ZONES) { 1 shl it }), Pattern("Sides", 300, listOf(0b00001110, 0b11100000)),
             Pattern("Rise", 200, listOf(0b00010000, 0b00101000, 0b01000100, 0b10000010, 0b00000001, 0)), Pattern("Double", 180, listOf(0xFF, 0, 0xFF, 0, 0, 0)), Pattern("Corners", 260, listOf(0b10101010, 0b01010101)),
+            Pattern("Scan", 220, listOf(0b00000001, 0b10000010, 0b01000100, 0b00101000, 0b00010000, 0b00101000, 0b01000100, 0b10000010)), Pattern("Orbit", 200, List(ZONES) { (1 shl it) or (1 shl (it + 4) % ZONES) }),
+            Pattern("Fill", 180, List(ZONES) { (1 shl it + 1) - 1 } + listOf(0xFF, 0)), Pattern("Cross", 320, listOf(0b00010001, 0b01000100)),
+            Pattern("Breathe", 1_100, listOf(0xFF, 0)), Pattern("Comet", 170, List(ZONES) { i -> (0..2).fold(0) { a, k -> a or (1 shl (i + k) % ZONES) } }),
         )
-        val BUILT_IN_TITLES = listOf(R.string.pt_pulse, R.string.pt_chase, R.string.pt_sides, R.string.pt_rise, R.string.pt_double, R.string.pt_corners)
+        val BUILT_IN_TITLES = listOf(R.string.pt_pulse, R.string.pt_chase, R.string.pt_sides, R.string.pt_rise, R.string.pt_double, R.string.pt_corners,
+            R.string.pt_scan, R.string.pt_orbit, R.string.pt_fill, R.string.pt_cross, R.string.pt_breathe, R.string.pt_comet)
     }
 }
 
@@ -56,6 +60,10 @@ object GlyphPrefs {
     val MIN_BATTERY = pref("glyph_battery", 15)
     val QUIET = pref("glyph_quiet", false); val QUIET_FROM = pref("glyph_quiet_from", 23); val QUIET_TO = pref("glyph_quiet_to", 7)
     val TORCH_DOWN = pref("glyph_torch_down", true); val TORCH_PATTERN = pref("glyph_torch_pattern", 0); val TORCH_LEVEL = pref("glyph_torch_level", 0.4f)
+    /** 0 accent, 1 white, 2 own colour, 3 spectrum */
+    val COLOR = pref("glyph_color", 0); val OWN = pref("glyph_own_color", 0xFF00C2D1.toInt())
+    /** Only slower than the pattern itself, never faster: the flash limit must hold. */
+    val PACE = pref("glyph_pace", 1f); val HALO = pref("glyph_halo", false); val TIMES = pref("glyph_times", 0)
     const val MAX_CELSIUS = 41f
 
     fun rules(text: String): Map<String, String> = text.lines().mapNotNull { l -> l.lastIndexOf('=').takeIf { it > 0 }?.let { l.take(it) to l.drop(it + 1) } }.toMap()
@@ -66,7 +74,8 @@ object GlyphPrefs {
     /** A rule for the person wins over one for the app, and that over the one for the occasion. */
     fun choose(s: Signal, rules: Map<String, String>, custom: String): Pattern {
         val name = s.people.firstNotNullOfOrNull { rules["person:$it"] } ?: rules["app:${s.pkg}"] ?: rules[s.occasion.name]
-        return all(custom).find { it.name == name } ?: Pattern.BUILT_IN[if (s.occasion == Occasion.CALL) 1 else if (s.occasion == Occasion.TIMER) 4 else 0]
+        // The last one wins: an own pattern stays itself when a later version brings one with the same name.
+        return all(custom).findLast { it.name == name } ?: Pattern.BUILT_IN[if (s.occasion == Occasion.CALL) 1 else if (s.occasion == Occasion.TIMER) 4 else 0]
     }
 
     /** Quiet from 23 to 7 passes midnight. Equal hours mean never. */

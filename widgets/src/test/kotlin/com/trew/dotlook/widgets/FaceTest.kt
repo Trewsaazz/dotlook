@@ -11,8 +11,10 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35], application = android.app.Application::class)
 class FaceTest {
     @Test fun configRoundTripAndDamagedText() {
-        val c = WidgetConfig(2, 3, false, 0.5f, "Europe/Madrid", "Casa \"1\"")
+        val c = WidgetConfig(2, 3, false, 0.5f, "Europe/Madrid", "Casa \"1\"", 0xFF00C2D1.toInt(), true, 0.5f)
         assertEquals(c, WidgetConfig.parse(c.json()))
+        // Saved before the newer options existed.
+        assertEquals(WidgetConfig(1, 2, false, 1f, "x", "y"), WidgetConfig.parse("""{"s":1,"b":2,"a":false,"r":1,"o":"x","t":"y"}"""))
         assertEquals(WidgetConfig(), WidgetConfig.parse("")); assertEquals(WidgetConfig(), WidgetConfig.parse("{broken"))
     }
 

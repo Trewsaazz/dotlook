@@ -48,7 +48,18 @@ fun LauncherSettings(onBack: () -> Unit) {
         item { PrefSwitch(stringResource(Core.string.notification_dots), HomePrefs.DOTS, stringResource(Core.string.notification_dots_sum)) }
         item { PrefSwitch(stringResource(Core.string.home_lock), HomePrefs.LOCKED, stringResource(Core.string.home_lock_sum)) }
         item { PrefChoice(stringResource(Core.string.transition), HomePrefs.TRANSITION, listOf(0 to stringResource(Core.string.tr_slide), 1 to stringResource(Core.string.tr_fade), 2 to stringResource(Core.string.tr_scale), 3 to stringResource(Core.string.tr_turn))) }
+        item { SectionTitle(stringResource(Core.string.look)) }
+        item { PrefChoice(stringResource(Core.string.indicator), HomePrefs.INDICATOR, listOf(0 to stringResource(Core.string.icon_dots), 1 to stringResource(Core.string.pill_line), 2 to stringResource(Core.string.bat_number), 3 to stringResource(Core.string.none))) }
+        item { PrefSwitch(stringResource(Core.string.dock_plate), HomePrefs.DOCK_PLATE) }
+        item { PrefSwitch(stringResource(Core.string.lattice), HomePrefs.LATTICE) }
+        item { PrefSlider(stringResource(Core.string.home_dim), HomePrefs.DIM, 0f..0.7f) }
+        item { PrefIntSlider(stringResource(Core.string.home_margin), HomePrefs.MARGIN, 0..28) { "$it dp" } }
+        item { PrefSlider(stringResource(Core.string.label_size), HomePrefs.LABEL_SIZE, 0.8f..1.4f) }
+        item { PrefSwitch(stringResource(Core.string.label_dots), HomePrefs.LABEL_DOTS) }
+        item { PrefSwitch(stringResource(Core.string.folder_round), HomePrefs.FOLDER_ROUND) }
+        item { PrefIntSlider(stringResource(Core.string.folder_cols), HomePrefs.FOLDER_COLS, 3..5) }
         item { SectionTitle(stringResource(Core.string.a_drawer)) }
+        item { PrefSlider(stringResource(Core.string.look_opacity), HomePrefs.DRAWER_BACK, 0.6f..1f) }
         item { PrefIntSlider(stringResource(Core.string.columns), HomePrefs.DRAWER_COLS, 3..6) }
         item { PrefSwitch(stringResource(Core.string.categories), HomePrefs.DRAWER_CATEGORIES) }
         item { PrefSwitch(stringResource(Core.string.suggestions), HomePrefs.SUGGEST, stringResource(Core.string.suggestions_sum)) }

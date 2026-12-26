@@ -52,7 +52,7 @@ class LauncherActivity : ComponentActivity() {
         host = AppWidgetHost(applicationContext, HomeStore.HOST)
         wallpaper.addOnColorsChangedListener(colors, Handler(Looper.getMainLooper()))
         readColors(wallpaper.getWallpaperColors(WallpaperManager.FLAG_SYSTEM))
-        setContent { DotTheme { HomeRoot(this) } }
+        setContent { DotTheme(place = com.trew.dotlook.design.GlassPlace.HOME) { HomeRoot(this) } }
         act(intent)
     }
 

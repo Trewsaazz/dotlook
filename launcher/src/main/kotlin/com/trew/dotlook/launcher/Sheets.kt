@@ -43,10 +43,10 @@ fun FolderView(activity: LauncherActivity, folder: Item, all: List<App>) {
     fun close() { if (name != folder.label) activity.homeStore.edit { l -> l.find(folder.id)?.let { l.update(it.copy(label = name.trim())) } ?: l }; state.folder = null }
     BackHandler { close() }
     val closeLabel = stringResource(Core.string.close)
-    Box(Modifier.fillMaxSize().background(Dot.look.background.copy(alpha = 0.72f)).quietClick(::close), Alignment.Center) {
-        Column(Modifier.padding(24.dp).widthIn(max = 420.dp).fillMaxWidth().clip(Dot.look.shape()).background(Dot.look.surface).quietClick { }.padding(18.dp)) {
+    Box(Modifier.fillMaxSize().background(Dot.look.background.copy(alpha = if (Dot.look.glass == null) 0.72f else 0.35f)).quietClick(::close), Alignment.Center) {
+        Column(Modifier.padding(24.dp).widthIn(max = 420.dp).fillMaxWidth().sheet().quietClick { }.padding(18.dp)) {
             DotField(name, { name = it.take(24) }, stringResource(Core.string.folder_name)) { DotIconButton("close", closeLabel, size = 36.dp) { close() } }
-            LazyVerticalGrid(GridCells.Fixed(4), Modifier.heightIn(max = 380.dp).padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            LazyVerticalGrid(GridCells.Fixed(HomePrefs.FOLDER_COLS.asState().value), Modifier.heightIn(max = 380.dp).padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(folder.apps, { it }) { id ->
                     val app = all.find { it.id == id }
                     val hit = Hit.InFolder(folder.id, id)

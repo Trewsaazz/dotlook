@@ -56,6 +56,7 @@ fun GlyphSettings(feature: Feature, onBack: () -> Unit) {
     var addApp by remember { mutableStateOf(false) }; var addPerson by remember { mutableStateOf(false) }
     fun rule(key: String, name: String?) = store.update(GlyphPrefs.RULES) { GlyphPrefs.with(it, key, name) }
 
+    val choice by GlyphPrefs.COLOR.asState(); val auto = stringResource(Core.string.icon_auto)
     DotScreen(stringResource(feature.title), onBack) {
         item { FeatureRow(feature) }
         if (feature == Feature.GLYPH_TORCH) {
@@ -67,6 +68,11 @@ fun GlyphSettings(feature: Feature, onBack: () -> Unit) {
         } else {
             item { PrefChoice(stringResource(Core.string.place), GlyphPrefs.PLACE, listOf(0 to stringResource(Core.string.place_edge), 1 to stringResource(Core.string.place_camera), 2 to stringResource(Core.string.place_both))) }
             item { PrefSlider(stringResource(Core.string.look_dot), GlyphPrefs.SIZE, 0.6f..2f) }
+            item { PrefChoice(stringResource(Core.string.color), GlyphPrefs.COLOR, listOf(0 to stringResource(Core.string.accent), 1 to stringResource(Core.string.white), 2 to stringResource(Core.string.own), 3 to stringResource(Core.string.spectrum))) }
+            if (choice == 2) item { HueCard(stringResource(Core.string.color), store.now(GlyphPrefs.OWN)) { store.put(GlyphPrefs.OWN, it) } }
+            item { PrefSlider(stringResource(Core.string.speed), GlyphPrefs.PACE, 0.4f..1f) }
+            item { PrefIntSlider(stringResource(Core.string.repeats), GlyphPrefs.TIMES, 0..5) { if (it == 0) auto else "$it" } }
+            item { PrefSwitch(stringResource(Core.string.halo), GlyphPrefs.HALO) }
             item { SectionTitle(stringResource(Core.string.when_)) }
             Occasion.entries.forEach { o -> item(key = o.name) {
                 val on = o.name !in off
@@ -82,7 +88,7 @@ fun GlyphSettings(feature: Feature, onBack: () -> Unit) {
             rules.filterKeys { ':' in it }.forEach { (key, name) -> item(key = key) {
                 val app = key.startsWith("app:")
                 val label = if (app) remember(key) { runCatching { context.packageManager.run { getApplicationLabel(getApplicationInfo(key.drop(4), 0)) }.toString() }.getOrDefault(key.drop(4)) } else key.drop(7)
-                DotRow(label, Modifier.press { choosing = key }, GlyphPrefs.all(custom).find { it.name == name }?.let { title(it) }, if (app) null else "person") {
+                DotRow(label, Modifier.press { choosing = key }, GlyphPrefs.all(custom).findLast { it.name == name }?.let { title(it) }, if (app) null else "person") {
                     if (app) AppIcon(key.drop(4), 32.dp); DotIconButton("close", stringResource(Core.string.remove), size = 40.dp) { rule(key, null) }
                 }
             } }

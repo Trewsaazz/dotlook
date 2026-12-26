@@ -109,7 +109,7 @@ fun Drawer(activity: LauncherActivity, all: List<App>, modifier: Modifier, place
     }
     fun open(app: App) { activity.apps.launch(app); scope.launch { delay(400); state.drawer.snapTo(0f) } }
 
-    Column(modifier.background(look.background.copy(alpha = 0.97f)).safeDrawingPadding().imePadding().padding(horizontal = 14.dp)) {
+    Column(modifier.background(look.background.copy(alpha = look.glass?.veil ?: HomePrefs.DRAWER_BACK.asState().value)).safeDrawingPadding().imePadding().padding(horizontal = 14.dp)) {
         Spacer(Modifier.height(8.dp))
         var first: (() -> Unit)? = null
         DotField(query, { query = it }, stringResource(Core.string.search_all), Modifier.focusRequester(focus), "search",

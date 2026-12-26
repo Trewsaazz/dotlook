@@ -1,5 +1,7 @@
 package com.trew.dotlook.keyboard
 
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -85,6 +87,7 @@ private fun RowScope.Tool(glyph: String, name: Int, onClick: () -> Unit) {
 @Composable
 private fun RowScope.KeyView(ime: DotKeyboard, key: Key, spanish: Boolean, numbers: Boolean, height: Float, onOffer: (Offer?) -> Unit) {
     val look = Dot.look; val feedback = rememberFeedback()
+    val gap by KeyboardPrefs.GAP.asState()
     var pressed by remember { mutableStateOf(false) }
     val upper = ime.shift != Shift.OFF && ime.page == Page.LETTERS
     val label = Keys.shown(key.text, upper)
@@ -141,13 +144,22 @@ private fun RowScope.KeyView(ime: DotKeyboard, key: Key, spanish: Boolean, numbe
                     }
                 } finally { pressed = false; if (choice >= 0) onOffer(null) }
             }
-        }.padding(horizontal = 2.5.dp, vertical = 3.5.dp),
+        }.padding(horizontal = 2.5.dp * gap, vertical = 3.5.dp * gap),
         Alignment.Center,
     ) {
-        val strong = key.act == Act.ENTER; val locked = key.act == Act.SHIFT && ime.shift != Shift.OFF
+        val strong = key.act == Act.ENTER && KeyboardPrefs.ACCENT.asState().value; val locked = key.act == Act.SHIFT && ime.shift != Shift.OFF
         val back = when { pressed -> look.line; strong -> look.accent; locked -> look.text; key.act != null && key.act != Act.SPACE -> look.raised; else -> look.surface }
         val front = when { pressed -> look.text; strong -> onColor(look.accent); locked -> look.background; else -> look.text }
-        Box(Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).background(back), Alignment.Center) {
+        val shape = RoundedCornerShape(KeyboardPrefs.ROUND.asState().value.dp); val style by KeyboardPrefs.STYLE.asState()
+        val filled = pressed || strong || locked
+        val face = when {
+            filled || style == 0 -> Modifier.background(back)
+            style == 1 -> Modifier.border(1.dp, look.line, shape)
+            // Glass keys: light from the top, a bright rim. Plain gradients, because thirty shaders would slow typing down.
+            style == 3 -> Modifier.background(Brush.verticalGradient(listOf(back.copy(alpha = 0.95f), back.copy(alpha = 0.45f)))).border(1.dp, Brush.verticalGradient(listOf(look.text.copy(alpha = 0.45f), look.text.copy(alpha = 0.06f))), shape)
+            else -> Modifier
+        }
+        Box(Modifier.fillMaxSize().clip(shape).then(face), Alignment.Center) {
             val glyph = when (key.act) { Act.SHIFT -> "shift"; Act.DELETE -> "backspace"; Act.ENTER -> ime.enter; Act.EMOJI -> "smile"; else -> null }
             // Key size, not the font size setting, decides how large a letter may be.
             val size = with(LocalDensity.current) { (height * if (key.act == null) 0.46f else 0.28f).dp.toSp() }
