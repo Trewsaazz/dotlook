@@ -5,10 +5,14 @@ import android.os.SystemClock
 import android.view.WindowManager.LayoutParams
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import com.trew.dotlook.core.Act
 import com.trew.dotlook.core.Feature
@@ -42,6 +46,14 @@ class Panel(private val context: Context, private val scope: CoroutineScope) : O
                     onDragEnd = { if (way > size.height * 1.5f) settle(true) else settle(false) },
                     onDragCancel = { settle(way > 0) }, // some systems take the finger over after a few pixels; the swipe was clear by then
                 ) { change, dy -> change.consume(); way += dy; scope.launch { progress.snapTo((way / (m.heightPixels * 0.4f)).coerceIn(0f, 1f)) } }
+            }.pointerInput(Unit) {
+                // Right after a start the system can take the finger over before the first movement gets here.
+                // It only does that for a swipe. A tap ends with a normal release, which arrives unconsumed.
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    val next = awaitPointerEvent(PointerEventPass.Initial).changes.first()
+                    if (next.changedToUpIgnoreConsumed() && next.isConsumed && trigger?.isShown == true) open()
+                }
             })
         }
     }
@@ -65,9 +77,9 @@ class Panel(private val context: Context, private val scope: CoroutineScope) : O
         val params = OverlayWindow.params(height = LayoutParams.MATCH_PARENT, focusable = true).apply {
             flags = flags or HANDS_OFF
             softInputMode = LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-            if (context.getSystemService(android.view.WindowManager::class.java).isCrossWindowBlurEnabled) { flags = flags or LayoutParams.FLAG_BLUR_BEHIND; blurBehindRadius = 60 }
+            blur(context, 60)
         }
-        window = OverlayWindow(context, params, onBack = ::close) { PanelScreen(this) }.also { it.show() }
+        window = OverlayWindow(context, params, onBack = ::close, place = com.trew.dotlook.design.GlassPlace.PANEL) { PanelScreen(this) }.also { it.show() }
     }
 
     fun open() { show(); settle(true) }

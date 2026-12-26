@@ -49,6 +49,7 @@ class OverlayWindow(
     private val context: Context,
     val params: LayoutParams,
     private val onBack: (() -> Unit)? = null, // only for focusable windows
+    private val place: GlassPlace = GlassPlace.POPUP,
     private val content: @Composable () -> Unit,
 ) {
     private val manager = context.getSystemService(WindowManager::class.java)
@@ -61,7 +62,7 @@ class OverlayWindow(
         val newOwner = ComposeOwner()
         val newView = ComposeView(context).apply {
             newOwner.attach(this)
-            setContent { DotTheme(content = content) }
+            setContent { DotTheme(place = place, content = content) }
         }
         manager.addView(newView, params)
         onBack?.let { back ->
@@ -81,12 +82,11 @@ class OverlayWindow(
     }
 
     fun hide() {
-        view?.let { v ->
-            owner?.destroy()
-            manager.removeViewImmediate(v)
-        }
-        view = null
+        val v = view ?: return
+        view = null // first, because removing the window cancels a touch and its handler asks isShown
+        owner?.destroy()
         owner = null
+        manager.removeViewImmediate(v)
     }
 
     companion object {
