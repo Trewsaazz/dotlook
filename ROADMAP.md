@@ -79,36 +79,36 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | E1 | Panel with resizable, reorderable tiles | Opens by swipe, edits persist | R5 | Accessibility | high | todo |
-| [ ] | E2 | Brightness, volume, media, battery, device | Real control | E1 | Modify settings | med | todo |
-| [ ] | E3 | Notification list: group, act, reply, dismiss, snooze, history | All work on test notifications | E1 | Notification access | high | todo |
-| [ ] | E4 | Heads-up | Hidden over sensitive apps | E3 | Accessibility | med | todo |
-| [ ] | E5 | Radio toggles | Panel by default, direct with Shizuku | E1 | Shizuku optional | med | todo |
-| [ ] | E6 | Shortcut to Samsung panel | Always one tap away | E1 | - | low | todo |
-| [ ] | E7 | Sensitive screen protection | Overlays vanish on password, permission, bank | R5 | Accessibility | high | todo |
+| [x] | E1 | Panel with resizable, reorderable tiles | Opens by swipe, edits persist | R5 | Accessibility | high | built (emulator) |
+| [x] | E2 | Brightness, volume, media, battery, device | Real control | E1 | Modify settings | med | built (emulator) |
+| [x] | E3 | Notification list: group, act, reply, dismiss, snooze, history | All work on test notifications | E1 | Notification access | high | built |
+| [x] | E4 | Heads-up | Hidden over sensitive apps | E3 | Accessibility | med | built (emulator) |
+| [x] | E5 | Radio toggles | Panel by default, direct with Shizuku | E1 | Shizuku optional | med | built |
+| [x] | E6 | Shortcut to Samsung panel | Always one tap away | E1 | - | low | built (emulator) |
+| [x] | E7 | Sensitive screen protection | Overlays vanish on password, permission, bank | R5 | Accessibility | high | built (emulator) |
 
 ## Phase 6: Status bar and other surfaces
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | F1 | Status bar: clock, battery, signal, Wi-Fi, speed, icons | Correct values | E1 | Accessibility | high | todo |
-| [ ] | F2 | Cutout, rotation, fullscreen, light/dark, per app | Never covers indicators | F1 | - | high | todo |
-| [ ] | G1 | Volume panel | Never in calls, alarms, lock screen | E1 | Accessibility | med | todo |
-| [ ] | G2 | Power menu | Real actions only | E1 | Accessibility | low | todo |
-| [ ] | G3 | Charging animation, low battery, screenshot | Works, switchable | E1 | Accessibility | low | todo |
-| [ ] | G4 | Navigation pill and edge gestures | Back, Home, Recents | E1 | Accessibility | med | todo |
-| [ ] | G5 | Screen saver | Clock, weather, glyph styles | D2 | - | low | todo |
-| [ ] | G6 | Lock screen clock and media view | Never unlocks | D2 | Full-screen notifications | med | todo |
+| [x] | F1 | Status bar: clock, battery, signal, Wi-Fi, speed, icons | Correct values | E1 | Accessibility | high | built (emulator) |
+| [x] | F2 | Cutout, rotation, fullscreen, light/dark, per app | Never covers indicators | F1 | - | high | built (emulator) |
+| [x] | G1 | Volume panel | Never in calls, alarms, lock screen | E1 | Accessibility | med | built (emulator) |
+| [x] | G2 | Power menu | Real actions only | E1 | Accessibility | low | built (emulator) |
+| [x] | G3 | Charging animation, low battery, screenshot | Works, switchable | E1 | Accessibility | low | built (emulator) |
+| [x] | G4 | Navigation pill and edge gestures | Back, Home, Recents | E1 | Accessibility | med | built (emulator) |
+| [x] | G5 | Screen saver | Clock, weather, glyph styles | D2 | - | low | built (emulator) |
+| [x] | G6 | Lock screen clock and media view | Never unlocks | D2 | Full-screen notifications | med | built (emulator) |
 
 ## Phase 7: Glyph effects
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | H1 | Edge and cutout light patterns | Notification, call, charging, timer, volume, music | E1 | Accessibility | med | todo |
-| [ ] | H2 | Rear flash patterns | Max 3 Hz, warning first | H1 | - | med | todo |
-| [ ] | H3 | Per-app and per-contact patterns, editor | Saved and used | H1 | - | low | todo |
-| [ ] | H4 | Flip to silence | Restores previous state | H1 | Do not disturb access | med | todo |
-| [ ] | H5 | Battery, heat, quiet hours limits | Effects stop at limits | H1 | - | low | todo |
+| [x] | H1 | Edge and cutout light patterns | Notification, call, charging, timer, volume, music | E1 | Accessibility | med | built (emulator) |
+| [x] | H2 | Rear flash patterns | Max 3 Hz, warning first | H1 | - | med | built |
+| [x] | H3 | Per-app and per-contact patterns, editor | Saved and used | H1 | - | low | built |
+| [x] | H4 | Flip to silence | Restores previous state | H1 | Do not disturb access | med | built (emulator) |
+| [x] | H5 | Battery, heat, quiet hours limits | Effects stop at limits | H1 | - | low | built |
 
 ## Phase 8: Shizuku and system-wide options
 

@@ -20,3 +20,10 @@
 18. **The home layout is an immutable value in one JSON file**, not a database. A move is applied completely or not at all, the backup file is the same text, and the rules are tested with thousands of random moves.
 19. **The launcher draws DotLook's own widgets itself**, so a new home screen works without the "allow widgets" dialog. Widgets of other apps use Android's normal widget system.
 20. **The home activity is disabled while the launcher switch is off.** Switching it off hands the home screen back to One UI Home without a visit to settings.
+21. **Minimum Android version is 15 (API 35)**, the version the S25 Ultra shipped with. This removed all branches for older versions.
+22. **Every overlay has its own coroutine scope** whose errors go to `FeatureGuard`, so one failing overlay cannot end the app.
+23. **Samsung's popups are never switched off for the whole phone**, because that could swallow the incoming call popup. DotLook's cards show for apps whose Samsung popup is off; the owner decides per app.
+24. **The right end of the status bar is never covered**: Android shows camera, microphone and location use there.
+25. **A swipe that the system takes over finishes opening the panel.** Android may grab a finger that starts on the status bar after a few pixels, so following the finger all the way cannot be relied on.
+26. **Crashes in the first seconds after an update do not count for safe mode.** Android may start the process before the new files are ready.
+27. **Light patterns change at most every 170 ms**, which is never more than three flashes a second. A unit test checks every pattern, the worst possible one and the torch.

@@ -5,5 +5,5 @@ dependencies {
     implementation(project(":design"))
     implementation(project(":revert"))
     implementation(project(":icons"))
-    ksp(libs.room.compiler)
+    implementation(project(":glyph"))
 }
