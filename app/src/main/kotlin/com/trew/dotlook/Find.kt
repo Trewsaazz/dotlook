@@ -30,7 +30,7 @@ private class Page(val title: Int, val summary: Int?, val glyph: String, val rou
 private val PAGES = listOf(
     Page(Core.string.transform, Core.string.transform_sum, "sparkle", "transform"), Page(Core.string.widgets, null, "widget", "widgets"),
     Page(Core.string.wallpapers, null, "wallpaper", "wallpapers"), Page(Core.string.icons, null, "grid", "icons"),
-    Page(Core.string.look, Core.string.look_sum, "brush", "look"), Page(Core.string.saver, null, "moon", "saver"),
+    Page(Core.string.look, Core.string.look_sum, "brush", "look"), Page(Core.string.glass, Core.string.glass_sum, "photo", "glass"), Page(Core.string.styles, Core.string.styles_sum, "star", "styles"), Page(Core.string.saver, null, "moon", "saver"),
     Page(Core.string.presets, null, "sparkle", "automation"), Page(Core.string.health, Core.string.health_sum, "health", "health"),
     Page(Core.string.battery_page, Core.string.battery_page_sum, "battery", "battery"), Page(Core.string.compat, Core.string.compat_sum, "phone", "compat"),
     Page(Core.string.permissions, Core.string.permissions_sum, "key", "permissions"), Page(Core.string.revert, Core.string.revert_intro, "undo", "revert"),

@@ -74,6 +74,8 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
         "goodlock" -> GoodLockScreen(nav.back)
         "automation" -> AutomationScreen(nav.back)
         "look" -> LookScreen(nav)
+        "glass" -> GlassScreen(nav)
+        "styles" -> StyleScreen(nav)
         "icons" -> IconScreen(nav.back)
         "widgets" -> WidgetScreen(nav.back)
         "wallpapers" -> WallpaperScreen(nav.back)
@@ -111,6 +113,7 @@ private fun HomeScreen(nav: Nav, deps: Deps) {
         item { NavRow(stringResource(Core.string.wallpapers), glyph = "wallpaper") { nav.go("wallpapers") } }
         item { NavRow(stringResource(Core.string.icons), glyph = "grid") { nav.go("icons") } }
         item { NavRow(stringResource(Core.string.look), stringResource(Core.string.look_sum), "brush") { nav.go("look") } }
+        item { NavRow(stringResource(Core.string.styles), stringResource(Core.string.styles_sum), "star") { nav.go("styles") } }
         item { NavRow(stringResource(Core.string.health), stringResource(Core.string.health_sum), "health") { nav.go("health") } }
         item { NavRow(stringResource(Core.string.battery_page), stringResource(Core.string.battery_page_sum), "battery") { nav.go("battery") } }
         item { NavRow(stringResource(Core.string.compat), stringResource(Core.string.compat_sum), "phone") { nav.go("compat") } }

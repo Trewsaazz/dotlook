@@ -1,5 +1,12 @@
 package com.trew.dotlook
 
+import com.trew.dotlook.design.Dots
+import com.trew.dotlook.design.Look
+import com.trew.dotlook.widgets.refreshAllWidgets
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import android.app.Application
 import android.content.ComponentName
 import android.content.pm.PackageManager
@@ -40,6 +47,11 @@ class DotApp : Application(), Configuration.Provider {
         super.onCreate()
         DotFont.load(this)
         Glyphs.load(this)
+        // Drawing code all over the app reads the dot shape from one place.
+        AppScope.launch { settings.flow(Look.SHAPE).collect { Dots.shape = it } }
+        AppScope.launch { settings.flow(Look.GLOW).collect { Dots.glow = it } }
+        // Widgets are pictures, so they need a new one when the look changes. Wait until a slider rests.
+        AppScope.launch { combine<Any, List<Any>>(settings.flow(Look.SHAPE), settings.flow(Look.GLOW), settings.flow(Look.ACCENT), settings.flow(Look.THEME), settings.flow(Look.DOT)) { it.toList() }.drop(1).collectLatest { delay(700); refreshAllWidgets(this@DotApp) } }
         // The home screen exists for Android only while the launcher is switched on. Off means One UI Home comes back.
         AppScope.launch {
             settings.flow(Feature.LAUNCHER.switch).collect { on ->

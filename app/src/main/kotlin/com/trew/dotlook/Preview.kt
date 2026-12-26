@@ -44,7 +44,7 @@ fun PhonePreview(dotted: Boolean, modifier: Modifier = Modifier) {
     val label = stringResource(if (dotted) Core.string.after else Core.string.before)
     val time = LocalTime.now().format(LocalContext.current.timeFormat())
     val seed by WallPrefs.SEED.asState()
-    val wall = remember(look.palette, look.dot, seed) { createBitmap(360, 760).also { Pattern.SPHERE.paint(Canvas(it), 360, 760, look.palette, look.dot, seed) }.asImageBitmap() }
+    val wall = remember(look.palette, look.dot, seed, Dots.shape) { createBitmap(360, 760).also { Pattern.SPHERE.paint(Canvas(it), 360, 760, look.palette, look.dot, seed) }.asImageBitmap() }
     val front = if (dotted) look.text else Color.White
     Box(modifier.width(190.dp).aspectRatio(0.474f).clip(RoundedCornerShape(26.dp)).border(2.dp, look.line, RoundedCornerShape(26.dp)).clearAndSetSemantics { contentDescription = label }) {
         if (dotted) Image(wall, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
@@ -56,7 +56,7 @@ fun PhonePreview(dotted: Boolean, modifier: Modifier = Modifier) {
             }
             Spacer(Modifier.height(14.dp))
             if (dotted) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val card = Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)).background(look.surface).padding(10.dp)
+                val card = Modifier.weight(1f).aspectRatio(1f).sheet(scale = 0.55f).padding(10.dp)
                 Box(card, Alignment.Center) { MatrixText(time, 17.dp) }
                 Box(card, Alignment.Center) { DotRing(0.8f, Modifier.fillMaxSize(), 24, look.text) { MatrixText("80", 12.dp, color = look.accent) } }
             } else DotText(time, Modifier.fillMaxWidth().padding(vertical = 10.dp), Type.body.copy(fontSize = 34.sp, lineHeight = 40.sp), front)

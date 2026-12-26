@@ -44,7 +44,7 @@ data class Preset(val id: String, val name: String, val title: Int = 0, val glyp
             Preset(o.getString("id"), o.getString("name"), values = v.keys().asSequence().associateWith { v.getString(it) }.filterKeys(::allowed), dnd = if (o.has("dnd")) o.getBoolean("dnd") else null, dark = if (o.has("dark")) o.getBoolean("dark") else null)
         }.getOrNull()
 
-        private val STATE = listOf("safe_mode", "timer_", "watch_", "step_", "compass_", "torch_on", "widget_", "weather_cache", "weather_place", "wall_slot", "preset_", "rules_", "home_counts", "alarms", "onboarded", "dark_mode", "anim_speed", "wall_schedule")
+        private val STATE = listOf("safe_mode", "timer_", "watch_", "step_", "compass_", "torch_on", "widget_", "weather_cache", "weather_place", "wall_slot", "preset_", "rules_", "home_counts", "alarms", "onboarded", "dark_mode", "anim_speed", "wall_schedule", "look_before")
         /** Settings that may travel in presets and setup files. Running state, places and one-time values may not. */
         fun allowed(name: String) = STATE.none { name.startsWith(it) }
     }

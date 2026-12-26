@@ -59,7 +59,7 @@ class MainFlowTest {
     /** Every page opens, and everything that can be touched has a name for TalkBack. */
     @Test fun everyPageOpensAndEveryControlHasAName() {
         val nameless = ArrayList<String>(); var seen = 0
-        val pages = listOf("home", "welcome", "transform", "health", "battery", "compat", "saver", "systemlook", "goodlock", "automation", "look", "icons", "widgets",
+        val pages = listOf("home", "welcome", "transform", "health", "battery", "compat", "saver", "systemlook", "goodlock", "automation", "look", "glass", "styles", "icons", "widgets",
             "wallpapers", "sounds", "permissions", "revert", "uninstall") + Category.entries.map { "category/${it.name}" } + Feature.entries.map { "feature/${it.name}" }
         for (page in pages) open(page) {
             // A page may load for a moment, and lists only create what is visible, so scroll through it.
