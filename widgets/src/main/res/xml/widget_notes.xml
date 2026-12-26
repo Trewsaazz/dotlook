@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/wi_notes"
+    android:initialKeyguardLayout="@layout/widget_face"
+    android:initialLayout="@layout/widget_face"
+    android:minWidth="276dp"
+    android:minHeight="203dp"
+    android:minResizeWidth="57dp"
+    android:minResizeHeight="50dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="3"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen|keyguard" />

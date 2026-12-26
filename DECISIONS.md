@@ -15,3 +15,5 @@
 13. **Weather is Open-Meteo**: no key, no account.
 14. **Compose BOM 2026.09.00, not 2026.12.00**. Compose 1.13 needs SDK platform 37.1, and installing SDK packages is outside the project folder. To move up: install platform 37.2 in Android Studio, set `compileSdk` to 37.2 in `build-logic`, then raise `composeBom`.
 15. **Kotlin 2.4.21, not 2.5**: Hilt 2.61 stops with "maximum supported version is 2.4.0".
+16. **Switches and sliders use the journal too** (`Controls` in `revert`): rotation, Do not disturb, brightness, volume, ringer and radios. Returning to the original value closes the entry. "Restore everything" therefore also puts back volume and switches.
+17. **The torch is not in the journal**. Android ties it to the app that switched it on and turns it off when that app stops, so there is no saved value to restore.

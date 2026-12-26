@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original lines written for DotLook. Keep the same order and number as values-es. -->
+<resources>
+    <string-array name="quotes">
+        <item>Small steps still leave footprints.</item>
+        <item>Finish one thing before you count the rest.</item>
+        <item>Quiet work travels far.</item>
+        <item>Leave some space on the page.</item>
+        <item>What you repeat becomes easy.</item>
+        <item>A clear desk is a kind of rest.</item>
+        <item>Ask the simple question first.</item>
+        <item>The first draft only has to exist.</item>
+        <item>Look up. The sky is free today.</item>
+        <item>Slow is fine. Stopped is not.</item>
+        <item>Fix the step that made you trip.</item>
+        <item>Keep the part that made you smile.</item>
+        <item>Tomorrow will thank you for tonight\'s sleep.</item>
+        <item>Less noise, more signal.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="quotes">
+        <item>Los pasos pequeños también dejan huella.</item>
+        <item>Termina una cosa antes de contar las demás.</item>
+        <item>El trabajo silencioso llega lejos.</item>
+        <item>Deja algo de espacio en la página.</item>
+        <item>Lo que repites se vuelve fácil.</item>
+        <item>Una mesa despejada es una forma de descanso.</item>
+        <item>Haz primero la pregunta sencilla.</item>
+        <item>El primer borrador solo tiene que existir.</item>
+        <item>Mira arriba. Hoy el cielo es gratis.</item>
+        <item>Ir despacio está bien. Pararse, no.</item>
+        <item>Arregla el escalón que te hizo tropezar.</item>
+        <item>Quédate con la parte que te hizo sonreír.</item>
+        <item>Mañana agradecerás haber dormido bien hoy.</item>
+        <item>Menos ruido, más señal.</item>
+    </string-array>
+</resources>

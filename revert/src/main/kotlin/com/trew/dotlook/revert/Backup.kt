@@ -62,7 +62,7 @@ object RestoreScript {
 
     fun json(open: List<Change>): String = JSONArray(open.map {
         JSONObject().put("owner", it.owner.name).put("target", it.target).put("original", it.original ?: JSONObject.NULL)
-            .put("exact", it.exact).put("applied", it.applied ?: JSONObject.NULL).put("time", it.time)
+            .put("exact", it.exact)
     }).toString(2)
 }
 

@@ -287,3 +287,83 @@ h_heart | Heartbeat | Latido
 h_rise | Rising | Creciente
 h_morse | Morse | Morse
 h_engine | Motor | Motor
+# weather
+wx_clear | Clear | Despejado
+wx_partly | Partly cloudy | Parcialmente nublado
+wx_cloudy | Cloudy | Nublado
+wx_fog | Fog | Niebla
+wx_drizzle | Drizzle | Llovizna
+wx_rain | Rain | Lluvia
+wx_snow | Snow | Nieve
+wx_storm | Storm | Tormenta
+wx_off | Weather is switched off. | El tiempo está desactivado.
+wx_no_place | Choose a city or allow location. | Elige una ciudad o permite la ubicación.
+wx_offline | No connection. Showing the last data. | Sin conexión. Se muestran los últimos datos.
+wx_here | My location | Mi ubicación
+# widgets
+widgets | Widgets | Widgets
+widgets_how | Press + to place one. Touch and hold a placed widget to resize or edit it. | Pulsa + para colocar uno. Mantén pulsado un widget colocado para cambiar su tamaño o editarlo.
+widgets_how_hold | Touch and hold the home screen, choose Widgets and look for DotLook. | Mantén pulsada la pantalla de inicio, elige Widgets y busca DotLook.
+wi_digital | Digital clock | Reloj digital
+wi_analogue | Analogue clock | Reloj analógico
+wi_world | World clock | Reloj mundial
+wi_date | Date | Fecha
+wi_month | Calendar | Calendario
+wi_event | Next event | Próximo evento
+wi_alarm | Next alarm | Próxima alarma
+wi_weather | Weather | El tiempo
+wi_battery | Battery | Batería
+wi_devices | Device batteries | Baterías de dispositivos
+wi_music | Music | Música
+wi_steps | Steps | Pasos
+wi_screen | Screen time | Tiempo de pantalla
+wi_storage | Storage and RAM | Almacenamiento y RAM
+wi_countdown | Countdown | Cuenta atrás
+wi_timer | Timer | Temporizador
+wi_stopwatch | Stopwatch | Cronómetro
+wi_photo | Photo | Foto
+wi_compass | Compass | Brújula
+wi_contacts | Contacts | Contactos
+wi_toggles | Quick toggles | Accesos rápidos
+wi_quote | Daily line | Frase del día
+wi_notes | Notes | Notas
+wi_todo | To-do | Tareas
+wi_need_calendar | Tap to allow calendar access. | Toca para permitir el acceso al calendario.
+wi_no_events | No events in the next two weeks. | No hay eventos en las próximas dos semanas.
+wi_no_alarm | No alarm set | No hay alarmas
+wi_need_nearby | Tap to allow Nearby devices. | Toca para permitir Dispositivos cercanos.
+wi_need_steps | Tap to allow Physical activity. | Toca para permitir Actividad física.
+wi_no_sensor | No step sensor reading yet. | Aún no hay lectura del sensor de pasos.
+wi_need_usage | Tap to allow usage access. | Toca para permitir el acceso al uso.
+wi_need_listener | Allow notification access in DotLook. | Permite el acceso a notificaciones en DotLook.
+wi_pick_date | Choose a date | Elegir una fecha
+wi_pick_photo | Choose a photo | Elegir una foto
+wi_pick_contacts | Add a contact | Añadir un contacto
+wi_search_city | Search a city | Buscar una ciudad
+wi_style | Style | Estilo
+wi_display | Display | Pantalla
+wi_plain | Plain | Liso
+today | Today | Hoy
+tomorrow | Tomorrow | Mañana
+all_day | All day | Todo el día
+battery_n | Battery %1$d percent | Batería al %1$d por ciento
+this_phone | This phone | Este teléfono
+steps_n | %1$d steps | %1$d pasos
+storage | Storage | Almacenamiento
+days_left | days to go | días para llegar
+days_ago | days ago | días desde entonces
+tap_update | Tap to update | Toca para actualizar
+nothing_playing | Nothing playing | Nada en reproducción
+previous | Previous | Anterior
+next | Next | Siguiente
+play_pause | Play or pause | Reproducir o pausar
+start_pause | Start or pause | Iniciar o pausar
+torch | Torch | Linterna
+rotation | Auto-rotate | Giro automático
+dnd | Do not disturb | No molestar
+internet | Internet | Internet
+notes_empty | No notes yet. Press + to write one. | Aún no hay notas. Pulsa + para escribir una.
+todo_empty | Nothing to do. Press + to add a task. | Nada pendiente. Pulsa + para añadir una tarea.
+todo_done | done | hecha
+todo_open | not done | pendiente
+o_controls | Switches and sliders | Interruptores y controles

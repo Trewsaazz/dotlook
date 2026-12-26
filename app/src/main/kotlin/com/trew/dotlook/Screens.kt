@@ -35,6 +35,7 @@ import com.trew.dotlook.revert.Status
 import com.trew.dotlook.icons.IconScreen
 import com.trew.dotlook.sounds.SoundScreen
 import com.trew.dotlook.wallpapers.WallpaperScreen
+import com.trew.dotlook.widgets.WidgetScreen
 import kotlinx.coroutines.launch
 import com.trew.dotlook.core.R as Core
 
@@ -46,6 +47,7 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
         "category" -> CategoryScreen(Category.valueOf(arg), nav)
         "look" -> LookScreen(nav)
         "icons" -> IconScreen(nav.back)
+        "widgets" -> WidgetScreen(nav.back)
         "wallpapers" -> WallpaperScreen(nav.back)
         "sounds" -> SoundScreen(nav.back)
         "gallery" -> GalleryScreen(nav)
@@ -66,6 +68,7 @@ private fun HomeScreen(nav: Nav, deps: Deps) {
             val c = Category.entries[i]
             NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go(if (c == Category.SOUND) "sounds" else "category/${c.name}") }
         }
+        item { NavRow(stringResource(Core.string.widgets), glyph = "widget") { nav.go("widgets") } }
         item { NavRow(stringResource(Core.string.wallpapers), glyph = "wallpaper") { nav.go("wallpapers") } }
         item { NavRow(stringResource(Core.string.icons), glyph = "grid") { nav.go("icons") } }
         item { NavRow(stringResource(Core.string.look), stringResource(Core.string.look_sum), "brush") { nav.go("look") } }

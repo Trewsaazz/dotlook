@@ -49,16 +49,16 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | W1 | Digital, analogue, world clock, date | Correct each minute | D2 | Exact alarm | med | todo |
-| [ ] | W2 | Calendar, next event, alarm | Real data or a clear prompt | W1 | Calendar | low | todo |
-| [ ] | W3 | Weather | Open-Meteo, cached, offline state | W1 | Internet, location optional | low | todo |
-| [ ] | W4 | Battery, connected device batteries | Real values | W1 | Nearby devices | med | todo |
-| [ ] | W5 | Music | Shows media, controls work | W1 | Notification access | med | todo |
-| [ ] | W6 | Steps, screen time, storage and RAM | Real values | W1 | Activity, usage access | med | todo |
-| [ ] | W7 | Countdown, timer, stopwatch | Interactive | W1 | - | low | todo |
-| [ ] | W8 | Notes, to-do, photo, compass, contacts, toggles, quote | Interactive where useful | W1 | Contacts | med | todo |
-| [ ] | W9 | Styles and per-widget configuration | Style, background, accent per widget | W1 | - | low | todo |
-| [ ] | W10 | Lock screen widgets | Eligible; check on phone | W1 | - | med | todo |
+| [x] | W1 | Digital, analogue, world clock, date | Correct each minute | D2 | Exact alarm | med | built (emulator) |
+| [x] | W2 | Calendar, next event, alarm | Real data or a clear prompt | W1 | Calendar | low | built |
+| [x] | W3 | Weather | Open-Meteo, cached, offline state | W1 | Internet, location optional | low | built |
+| [x] | W4 | Battery, connected device batteries | Real values | W1 | Nearby devices | med | built |
+| [x] | W5 | Music | Shows media, controls work | W1 | Notification access | med | built |
+| [x] | W6 | Steps, screen time, storage and RAM | Real values | W1 | Activity, usage access | med | built |
+| [x] | W7 | Countdown, timer, stopwatch | Interactive | W1 | - | low | built (emulator) |
+| [x] | W8 | Notes, to-do, photo, compass, contacts, toggles, quote | Interactive where useful | W1 | Contacts | med | built |
+| [x] | W9 | Styles and per-widget configuration | Style, background, accent per widget | W1 | - | low | built (emulator) |
+| [x] | W10 | Lock screen widgets | Eligible; check on phone | W1 | - | med | built |
 
 ## Phase 4: Launcher
 

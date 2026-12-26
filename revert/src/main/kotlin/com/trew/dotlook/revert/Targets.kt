@@ -1,13 +1,16 @@
 package com.trew.dotlook.revert
 
 import android.Manifest
+import android.app.NotificationManager
 import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
+import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
+import android.nfc.NfcAdapter
 import android.provider.Settings
 import androidx.core.content.edit
 import com.trew.dotlook.core.Shell
@@ -15,7 +18,9 @@ import com.trew.dotlook.core.ShellOp
 import com.trew.dotlook.core.ShellState
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -48,6 +53,10 @@ class Targets @Inject constructor(
             "setting" -> setting(Table.valueOf(parts[1].uppercase()), parts[2])
             "sound" -> Sound(parts[1].toInt())
             "night" -> Night()
+            "dnd" -> Dnd()
+            "volume" -> Volume(parts[1].toInt())
+            "ringer" -> Ringer()
+            "radio" -> Radio(parts[1])
             "wallpaper" -> Wallpaper(parts[1].toInt())
             else -> null
         }
@@ -57,6 +66,10 @@ class Targets @Inject constructor(
     fun sound(type: Int): Target = Sound(type)
     fun night(): Target = Night()
     fun wallpaper(which: Int): Target = Wallpaper(which)
+    fun dnd(): Target = Dnd()
+    fun volume(stream: Int): Target = Volume(stream)
+    fun ringer(): Target = Ringer()
+    fun radio(name: String): Target = Radio(name)
 
     /** True when secure and global settings can be changed, through the adb grant or Shizuku. */
     fun canWriteSecure() = hasGrant() || shell.state.value == ShellState.READY
@@ -117,6 +130,50 @@ class Targets @Inject constructor(
         override fun adb(value: String?) =
             if (value == null) "settings delete system $key" else "settings put system $key ${value.shellQuote()}"
     }
+
+    private val audio get() = context.getSystemService(AudioManager::class.java)
+    private val notifications get() = context.getSystemService(NotificationManager::class.java)
+
+    /** Do not disturb, as an interruption filter number. */
+    private inner class Dnd : Target {
+        override val id = "dnd"
+        override suspend fun read() = notifications.currentInterruptionFilter.toString()
+        override suspend fun write(value: String?) { notifications.setInterruptionFilter(value!!.toInt()); settle(value) }
+        override fun adb(value: String?) = "cmd notification set_dnd " + when (value?.toInt()) {
+            NotificationManager.INTERRUPTION_FILTER_PRIORITY -> "priority"; NotificationManager.INTERRUPTION_FILTER_ALARMS -> "alarms"
+            NotificationManager.INTERRUPTION_FILTER_NONE -> "none"; else -> "off"
+        }
+    }
+
+    private inner class Volume(private val stream: Int) : Target {
+        override val id = "volume:$stream"
+        override suspend fun read() = audio.getStreamVolume(stream).toString()
+        override suspend fun write(value: String?) { audio.setStreamVolume(stream, value!!.toInt(), 0); settle(value) }
+        override fun adb(value: String?) = "cmd audio set-volume $stream $value"
+    }
+
+    /** Sound, vibrate or silent. */
+    private inner class Ringer : Target {
+        override val id = "ringer"
+        override suspend fun read() = audio.ringerMode.toString()
+        override suspend fun write(value: String?) { audio.ringerMode = value!!.toInt(); settle(value) }
+        override fun adb(value: String?) = "cmd audio set-ringer-mode " + when (value?.toInt()) {
+            AudioManager.RINGER_MODE_SILENT -> "SILENT"; AudioManager.RINGER_MODE_VIBRATE -> "VIBRATE"; else -> "NORMAL"
+        }
+    }
+
+    /** Wi-Fi, mobile data, Bluetooth and NFC. Only the shell user may switch these. Values "1" and "0". */
+    private inner class Radio(private val name: String) : Target {
+        override val id = "radio:$name"
+        private val key = mapOf("wifi" to "wifi_on", "data" to "mobile_data", "bluetooth" to "bluetooth_on")[name]
+        override suspend fun read() = if (key == null) (if (NfcAdapter.getDefaultAdapter(context)?.isEnabled == true) "1" else "0")
+            else if ((SettingTarget(Table.GLOBAL, key).read() ?: "0") == "0") "0" else "1" // wifi_on is 2 while in flight mode
+        override suspend fun write(value: String?) { shell.run(ShellOp.Radio(name, value == "1")); settle(value) }
+        override fun adb(value: String?) = "svc $name " + if (value == "1") "enable" else "disable"
+    }
+
+    /** These services answer before the change is visible; wait for it, at most two seconds. */
+    private suspend fun Target.settle(value: String?) { withTimeoutOrNull(2_000) { while (read() != value) delay(30) } }
 
     /** Values: "yes", "no", "auto". */
     private inner class Night : Target {

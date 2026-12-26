@@ -30,6 +30,7 @@ enum class Owner(val category: Category, val title: Int) {
     PANEL(Category.SYSTEM, R.string.f_panel),
     HEADS_UP(Category.SYSTEM, R.string.f_heads_up),
     STATUS_BAR(Category.SYSTEM, R.string.f_status_bar),
+    CONTROLS(Category.SYSTEM, R.string.o_controls), // switches and sliders the owner presses: rotation, volume, Wi-Fi...
 }
 
 enum class Status { PENDING, APPLIED, RESTORED, FAILED }

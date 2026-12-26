@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -63,6 +64,8 @@ class SettingsStore(private val data: DataStore<Preferences>, private val scope:
 
     suspend fun <T : Any> set(pref: Pref<T>, value: T) {
         data.edit { it[pref.key] = value }
+        // Return only when now() sees the new value. The limit covers another writer changing it again meanwhile.
+        withTimeoutOrNull(500) { state.first { it[pref.key] == value } }
     }
 
     /** Fire and forget version for click handlers. */

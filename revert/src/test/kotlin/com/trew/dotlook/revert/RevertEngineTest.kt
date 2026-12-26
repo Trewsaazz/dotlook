@@ -51,6 +51,19 @@ class RevertEngineTest {
         assertTrue(engine.open().isEmpty())
     }
 
+    @Test fun goingBackToTheOriginalClosesTheRow() = runTest {
+        engine.apply(Owner.CONTROLS, a, "0"); engine.apply(Owner.CONTROLS, a, "1")
+        assertTrue(engine.open().isEmpty())
+        a.value = "5" // changed elsewhere afterwards
+        engine.apply(Owner.CONTROLS, a, "7"); engine.revertAll()
+        assertEquals("5", a.value)
+    }
+
+    @Test fun slidersDoNotRewriteTheBackupFiles() = runTest {
+        for (i in 2..9) engine.apply(Owner.CONTROLS, a, "$i")
+        assertEquals(1, backups)
+    }
+
     @Test fun restoresSettingsThatDidNotExist() = runTest {
         engine.apply(Owner.MONOCHROME, b, "on")
         engine.revertAll()

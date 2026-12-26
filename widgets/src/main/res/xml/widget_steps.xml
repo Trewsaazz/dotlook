@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.trew.dotlook.widgets.ConfigureActivity"
+    android:description="@string/wi_steps"
+    android:initialKeyguardLayout="@layout/widget_face"
+    android:initialLayout="@layout/widget_face"
+    android:minWidth="130dp"
+    android:minHeight="130dp"
+    android:minResizeWidth="57dp"
+    android:minResizeHeight="50dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen|keyguard"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

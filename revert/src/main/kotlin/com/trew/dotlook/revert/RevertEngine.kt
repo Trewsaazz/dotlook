@@ -55,14 +55,16 @@ class RevertEngine @Inject constructor(
             try {
                 target.write(value)
                 check(target.matches(value)) { "The system did not keep the new value" }
-                dao.update(row.copy(id = id, status = Status.APPLIED))
+                // Back at the original value: nothing is left to undo, and a later change starts from what is true then.
+                val home = existing != null && row.exact && value == row.original
+                dao.update(row.copy(id = id, status = if (home) Status.RESTORED else Status.APPLIED))
+                if (existing == null || home) notifyListener() // the backup holds originals, so other changes do not affect it
             } catch (e: Exception) {
                 // Nothing changed and nothing was changed before: forget the row. Otherwise keep the way back.
                 val untouched = existing == null && !originalKnown && runCatching { target.matches(before) }.getOrDefault(false)
                 if (untouched) dao.delete(id) else dao.update(row.copy(id = id, status = Status.APPLIED, note = e.message.orEmpty()))
-                throw e
-            } finally {
                 notifyListener()
+                throw e
             }
         }
     }
@@ -103,6 +105,8 @@ class RevertEngine @Inject constructor(
 
     /** Reads every changed value again. Used by the health check to spot changes made by others or by an update. */
     suspend fun drifted(): List<Change> = dao.open().filter { row ->
+        row.owner != Owner.CONTROLS && // volume and switches change all day; that is not drift
+
         runCatching { targets.find(row.target)?.matches(row.applied) }.getOrNull() == false
     }
 
