@@ -585,3 +585,77 @@ from | From | Desde
 until | Until | Hasta
 paused_safe | Paused, because safe mode is on | En pausa, porque el modo seguro está activo
 just_now | now | ahora
+# phase 8
+mono_except | Apps in colour | Apps en color
+mono_except_sum | The screen turns back to colour in these apps | La pantalla vuelve al color en estas apps
+original | Original | Original
+light | Light | Claro
+dark | Dark | Oscuro
+sunset | Sunset to sunrise | Del ocaso al amanecer
+times | At set times | A horas fijas
+dark_note | Runs through Shizuku. If Shizuku is stopped, the last choice stays. | Funciona con Shizuku. Si Shizuku se detiene, se mantiene la última opción.
+dark_needs | Needs Shizuku to be running. Without it, use the phone's own dark mode schedule in Settings, Display. | Necesita Shizuku en marcha. Sin él, usa el horario de modo oscuro del teléfono en Ajustes, Pantalla.
+not_changed | Not changed: %1$s | Sin cambios: %1$s
+lock_guide | Samsung Good Lock guide | Guía de Good Lock de Samsung
+lock_guide_sum | What only Samsung's own tools can change | Lo que solo pueden cambiar las herramientas de Samsung
+gl_intro | These parts of the phone accept changes only from Samsung's own Good Lock app. DotLook does not control or undo them. Module names and menus can differ by One UI version. | Estas partes del teléfono solo aceptan cambios de Good Lock, la app de Samsung. DotLook no las controla ni las deshace. Los nombres y menús pueden variar según la versión de One UI.
+gl_open | Open Good Lock | Abrir Good Lock
+gl_quickstar | QuickStar | QuickStar
+gl_quickstar_how | Hide stock status bar icons, so that the DotLook status bar looks clean. | Oculta iconos de la barra de estado original para que la de DotLook se vea limpia.
+gl_lockstar | LockStar | LockStar
+gl_lockstar_how | Arrange the real lock screen and Always On Display. Choose a black background and one small clock. | Ordena la pantalla de bloqueo real y el Always On Display. Elige fondo negro y un reloj pequeño.
+gl_clockface | ClockFace | ClockFace
+gl_clockface_how | Choose a simple clock for the lock screen and Always On Display. | Elige un reloj sencillo para el bloqueo y el Always On Display.
+gl_themepark | Theme Park | Theme Park
+gl_themepark_how | Colour the stock quick panel and volume panel grey, and use the DotLook icon pack in One UI Home. | Pon en gris el panel rápido y el de volumen originales, y usa los iconos de DotLook en One UI Home.
+gl_homeup | Home Up | Home Up
+gl_homeup_how | Change the recents screen, which belongs to One UI even with another home app. | Cambia la pantalla de recientes, que es de One UI aunque uses otra app de inicio.
+gl_soundassistant | Sound Assistant | Sound Assistant
+gl_soundassistant_how | Volume steps and per app volume. | Pasos de volumen y volumen por app.
+gl_navstar | NavStar | NavStar
+gl_navstar_how | Hide the stock gesture hint when you use the DotLook navigation pill. | Oculta la barra de gestos original si usas la de DotLook.
+gl_palette | Colour palette | Paleta de colores
+gl_palette_how | Not Good Lock: Settings, Wallpaper and style, Colour palette. Choose the grey palette to match. | No es Good Lock: Ajustes, Fondo de pantalla y estilo, Paleta de colores. Elige la gris.
+gl_side | Side button | Botón lateral
+gl_side_how | Not Good Lock: Settings, Advanced features, Side button. Double press can open DotLook. | No es Good Lock: Ajustes, Funciones avanzadas, Botón lateral. La doble pulsación puede abrir DotLook.
+# phase 9
+presets | Modes | Modos
+preset_active | Active now | Activo ahora
+preset_apply | Use this mode | Usar este modo
+preset_undo | Go back to before | Volver a como estaba
+preset_save | Save current setup as a mode | Guardar lo actual como modo
+preset_dnd | Turns on Do not disturb | Activa No molestar
+preset_dark | Turns on dark mode if Shizuku is running | Activa el modo oscuro si Shizuku está en marcha
+preset_missing | These permissions are missing. Without them, the parts that need them stay off. | Faltan estos permisos. Sin ellos, las partes que los necesitan no funcionan.
+pre_full | Full | Completo
+pre_minimal | Minimal | Mínimo
+pre_focus | Focus | Concentración
+pre_saver | Battery saver | Ahorro de batería
+pre_night | Night | Noche
+tr_time | Time | Hora
+tr_charging | Charging | Cargando
+tr_bluetooth | Bluetooth device | Dispositivo Bluetooth
+tr_app | App | App
+tr_battery | Battery | Batería
+rules | Rules | Reglas
+rules_how | A rule uses a mode while its condition is true and then goes back. The first matching rule wins. | Una regla usa un modo mientras se cumple su condición y luego vuelve atrás. Gana la primera que se cumpla.
+rule_add | Rule | Regla
+rule_when | When | Cuando
+rule_then | Use mode | Usar modo
+rule_up | Move up | Subir
+bt_none | No paired devices | No hay dispositivos vinculados
+setup_file | Setup file | Archivo de configuración
+setup_how | Saves settings, modes and rules. Notes, places and permissions are not included. | Guarda ajustes, modos y reglas. No incluye notas, lugares ni permisos.
+setup_export | Save to a file | Guardar en un archivo
+setup_import | Load from a file | Cargar desde un archivo
+setup_warn | Settings in the file replace the current ones. Save your setup first if you want to keep it. | Los ajustes del archivo sustituyen a los actuales. Guarda antes tu configuración si quieres conservarla.
+setup_done | Settings loaded: %1$d | Ajustes cargados: %1$d
+setup_saved | Saved | Guardado
+setup_bad | That file could not be used | No se pudo usar ese archivo
+revert_all_warn | Turns off every DotLook feature and puts every changed value back. Your notes and layouts stay. | Desactiva todas las funciones de DotLook y restaura todos los valores. Tus notas y diseños se conservan.
+shizuku_keep | Keep access when Shizuku stops | Mantener el acceso si Shizuku se detiene
+shizuku_kept | Monochrome mode and animation speeds keep working without Shizuku. Dark mode, Wi-Fi, data and Bluetooth switches still need it to be running. | El modo monocromo y las animaciones siguen funcionando sin Shizuku. El modo oscuro y los interruptores de Wi-Fi, datos y Bluetooth aún necesitan que esté en marcha.
+t_volume | Volume | Volumen
+t_colour | Colour correction | Corrección de color
+shizuku_connect | Shizuku is running: connect | Shizuku está en marcha: conectar
+shizuku_connect_how | Restarts DotLook for a second. Shizuku only connects to apps that start after it, so this is also needed after each phone restart. | Reinicia DotLook un segundo. Shizuku solo se conecta a apps que se inician después, así que también hace falta tras reiniciar el teléfono.

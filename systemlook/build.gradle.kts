@@ -4,4 +4,5 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":design"))
     implementation(project(":revert"))
+    implementation(project(":icons"))
 }

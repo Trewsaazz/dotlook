@@ -39,6 +39,9 @@ import com.trew.dotlook.overlays.OVERLAY_SETTINGS
 import com.trew.dotlook.overlays.OverlaySettings
 import com.trew.dotlook.overlays.SaverScreen
 import com.trew.dotlook.sounds.SoundScreen
+import com.trew.dotlook.automation.AutomationScreen
+import com.trew.dotlook.systemlook.GoodLockScreen
+import com.trew.dotlook.systemlook.SystemLookScreen
 import com.trew.dotlook.wallpapers.WallpaperScreen
 import com.trew.dotlook.widgets.WidgetScreen
 import kotlinx.coroutines.launch
@@ -52,6 +55,9 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
         "category" -> CategoryScreen(Category.valueOf(arg), nav)
         "feature" -> FeatureScreen(Feature.valueOf(arg), nav)
         "saver" -> SaverScreen(nav.back)
+        "systemlook" -> SystemLookScreen({ nav.go("goodlock") }, nav.back)
+        "goodlock" -> GoodLockScreen(nav.back)
+        "automation" -> AutomationScreen(nav.back)
         "look" -> LookScreen(nav)
         "icons" -> IconScreen(nav.back)
         "widgets" -> WidgetScreen(nav.back)
@@ -73,7 +79,7 @@ private fun HomeScreen(nav: Nav, deps: Deps) {
         item { SafeModeCard() }
         items(Category.entries.size) { i ->
             val c = Category.entries[i]
-            NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go(if (c == Category.SOUND) "sounds" else "category/${c.name}") }
+            NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go(when (c) { Category.SOUND -> "sounds"; Category.LOOK -> "systemlook"; else -> "category/${c.name}" }) }
         }
         item { NavRow(stringResource(Core.string.widgets), glyph = "widget") { nav.go("widgets") } }
         item { NavRow(stringResource(Core.string.wallpapers), glyph = "wallpaper") { nav.go("wallpapers") } }
@@ -99,13 +105,14 @@ private fun CategoryScreen(category: Category, nav: Nav) = DotScreen(stringResou
     if (category == Category.SYSTEM) item { NavRow(stringResource(Core.string.saver), glyph = "moon") { nav.go("saver") } }
 }
 
-private val WITH_SETTINGS = OVERLAY_SETTINGS + Feature.LAUNCHER + Feature.GLYPH_EDGE + Feature.GLYPH_TORCH
+private val WITH_SETTINGS = OVERLAY_SETTINGS + Feature.LAUNCHER + Feature.GLYPH_EDGE + Feature.GLYPH_TORCH + Feature.AUTOMATION
 
 /** Own settings page of a feature. */
 @Composable
 private fun FeatureScreen(feature: Feature, nav: Nav) = when (feature) {
     Feature.LAUNCHER -> LauncherSettings(nav.back)
     Feature.GLYPH_EDGE, Feature.GLYPH_TORCH -> GlyphSettings(feature, nav.back)
+    Feature.AUTOMATION -> AutomationScreen(nav.back)
     in OVERLAY_SETTINGS -> OverlaySettings(feature, nav.back)
     else -> CategoryScreen(feature.category, nav)
 }

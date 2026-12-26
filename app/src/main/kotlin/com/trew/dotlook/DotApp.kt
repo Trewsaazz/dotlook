@@ -7,9 +7,11 @@ import com.trew.dotlook.core.AppScope
 import com.trew.dotlook.core.Feature
 import com.trew.dotlook.core.SafeMode
 import com.trew.dotlook.core.settings
+import com.trew.dotlook.automation.Rules
 import com.trew.dotlook.design.DotFont
 import com.trew.dotlook.design.Glyphs
 import com.trew.dotlook.revert.RevertEngine
+import com.trew.dotlook.systemlook.SystemLook
 import com.trew.dotlook.wallpapers.WallpaperApplier
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -48,6 +50,8 @@ class DotApp : Application(), Configuration.Provider {
         AppScope.launch {
             safeMode.checkCrashes()
             engine.recover()
+            SystemLook.start(this@DotApp)
+            Rules.start(this@DotApp)
             Widgets.publishPreviews(this@DotApp, BuildConfig.VERSION_CODE)
         }
     }

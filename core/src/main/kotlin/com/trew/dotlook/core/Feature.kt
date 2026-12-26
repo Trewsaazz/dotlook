@@ -43,7 +43,7 @@ enum class Feature(
     UI_SOUNDS(Category.SOUND, R.string.f_ui_sounds, R.string.f_ui_sounds_sum, "wave"),
     HAPTICS(Category.SOUND, R.string.f_haptics, R.string.f_haptics_sum, "vibrate", onByDefault = true),
     WEATHER(Category.TOOLS, R.string.f_weather, R.string.f_weather_sum, "cloud"),
-    AUTOMATION(Category.TOOLS, R.string.f_automation, R.string.f_automation_sum, "refresh"),
+    AUTOMATION(Category.TOOLS, R.string.f_automation, R.string.f_automation_sum, "refresh", listOf(ACCESSIBILITY)),
     ;
 
     val switch = pref("feature_${name.lowercase()}", onByDefault)

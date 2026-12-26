@@ -4,7 +4,12 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Process
+import com.trew.dotlook.core.ShellOp
+import kotlinx.coroutines.launch
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -17,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -99,16 +105,35 @@ fun SecureAccessGuide() {
     }), style = Type.strong)
     when {
         state == ShellState.NO_PERMISSION -> DotButton(stringResource(Core.string.allow), Modifier.fillMaxWidth()) { shell.requestPermission() }
-        state == ShellState.NOT_RUNNING && installed != null -> DotButton(stringResource(Core.string.shizuku_open), Modifier.fillMaxWidth()) { context.openSafely(installed) }
+        state == ShellState.NOT_RUNNING && installed != null -> {
+            DotButton(stringResource(Core.string.shizuku_open), Modifier.fillMaxWidth()) { context.openSafely(installed) }
+            DotButton(stringResource(Core.string.shizuku_connect), Modifier.fillMaxWidth(), "refresh", primary = false) { context.restartApp() }
+            DotText(stringResource(Core.string.shizuku_connect_how), color = Dot.look.dim, style = Type.small)
+        }
         state == ShellState.NOT_RUNNING -> DotButton(stringResource(Core.string.shizuku_guide), Modifier.fillMaxWidth()) {
             context.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/guide/setup/")))
         }
+    }
+    var kept by remember { mutableStateOf(context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) }
+    if (kept) { DotText(stringResource(Core.string.shizuku_kept), color = Dot.look.dim, style = Type.small); return }
+    val scope = rememberCoroutineScope()
+    if (state == ShellState.READY) DotButton(stringResource(Core.string.shizuku_keep), Modifier.fillMaxWidth()) {
+        scope.launch { kept = runCatching { shell.run(ShellOp.Grant(Manifest.permission.WRITE_SECURE_SETTINGS)) }.isSuccess }
     }
     DotText(stringResource(Core.string.adb_alternative), color = Dot.look.dim, style = Type.small)
     DotText(ADB_GRANT, style = Type.small)
     DotButton(stringResource(Core.string.copy), Modifier.fillMaxWidth(), "copy", primary = false) {
         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("adb", ADB_GRANT))
     }
+}
+
+/**
+ * Shizuku only connects to processes that start after it, and the accessibility service keeps ours alive.
+ * Android starts the process again for this activity and binds the service again.
+ */
+private fun Context.restartApp() {
+    startActivity(Intent.makeRestartActivityTask(packageManager.getLaunchIntentForPackage(packageName)!!.component).putExtra("route", "permissions"))
+    Process.killProcess(Process.myPid())
 }
 
 const val SHIZUKU = "moe.shizuku.privileged.api"

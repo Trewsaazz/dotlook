@@ -1,5 +1,6 @@
 package com.trew.dotlook
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -20,14 +21,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.trew.dotlook.automation.Presets
+import com.trew.dotlook.core.AppScope
 import com.trew.dotlook.core.Category
 import com.trew.dotlook.core.Feature
 import com.trew.dotlook.core.rememberSettings
+import com.trew.dotlook.core.settings
 import com.trew.dotlook.design.*
 import com.trew.dotlook.revert.Backup
 import com.trew.dotlook.revert.Change
 import com.trew.dotlook.revert.ManualStep
 import com.trew.dotlook.revert.Outcome
+import com.trew.dotlook.revert.Owner
+import com.trew.dotlook.systemlook.Dark
+import com.trew.dotlook.systemlook.SystemLook
+import com.trew.dotlook.wallpapers.WallPrefs
 import com.trew.dotlook.revert.Status
 import kotlinx.coroutines.launch
 import java.text.DateFormat
@@ -43,6 +51,16 @@ private fun Change.label(): String = when {
     target == "wallpaper:1" -> stringResource(Core.string.t_wall_home)
     target == "wallpaper:2" -> stringResource(Core.string.t_wall_lock)
     target == "night" -> stringResource(Core.string.o_dark_mode)
+    target == "dnd" -> stringResource(Core.string.dnd)
+    target == "ringer" -> stringResource(Core.string.t_sound)
+    target.startsWith("volume:") -> stringResource(if (target == "volume:3") Core.string.media_volume else Core.string.t_volume)
+    target == "radio:wifi" -> stringResource(Core.string.s_wifi)
+    target == "radio:data" -> stringResource(Core.string.t_data)
+    target == "radio:bluetooth" -> stringResource(Core.string.s_bluetooth)
+    target.endsWith(":accelerometer_rotation") -> stringResource(Core.string.rotation)
+    ":screen_brightness" in target -> stringResource(Core.string.brightness)
+    ":accessibility_display_daltonizer" in target -> stringResource(Core.string.t_colour)
+    target.endsWith("animation_scale") || target.endsWith("animator_duration_scale") -> stringResource(Core.string.o_animations) + ": " + target.substringAfterLast(':').substringBefore('_')
     else -> target.substringAfterLast(':').replace('_', ' ')
 }
 
@@ -71,6 +89,7 @@ private val Change.ok get() = status == Status.RESTORED
 
 @Composable
 fun RevertScreen(nav: Nav, deps: Deps) {
+    val store = rememberSettings()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val journal by deps.engine.journal.collectAsStateWithLifecycle(emptyList())
@@ -78,13 +97,15 @@ fun RevertScreen(nav: Nav, deps: Deps) {
     var started by rememberSaveable { mutableLongStateOf(0L) }
     val results = journal.resultsSince(started)
     var busy by remember { mutableStateOf(false) }
-    fun run(block: suspend () -> List<Outcome>) { busy = true; started = System.currentTimeMillis(); scope.launch { block(); busy = false } }
+    var sure by remember { mutableStateOf(false) }
+    // AppScope: leaving the screen must not stop halfway.
+    fun run(owners: Collection<Owner>, block: suspend () -> List<Outcome>) { busy = true; started = System.currentTimeMillis(); AppScope.launch { context.stopReapplying(owners); block(); busy = false } }
 
     DotScreen(stringResource(Core.string.revert), nav.back) {
         item { DotText(stringResource(Core.string.revert_intro), color = Dot.look.dim) }
         item {
             DotButton(stringResource(Core.string.revert_all), Modifier.fillMaxWidth(), "undo", danger = open.isNotEmpty(), enabled = open.isNotEmpty() && !busy) {
-                run { deps.engine.revertAll() }
+                sure = true
             }
         }
         results?.let { list ->
@@ -95,9 +116,9 @@ fun RevertScreen(nav: Nav, deps: Deps) {
         if (open.isNotEmpty()) {
             item { SectionTitle(stringResource(Core.string.revert_changed)) }
             Category.entries.filter { c -> open.any { it.owner.category == c } }.forEach { c ->
-                item(key = c.name) { NavRow(stringResource(Core.string.revert_category, stringResource(c.title)), glyph = c.glyph) { run { deps.engine.revert(c) } } }
+                item(key = c.name) { NavRow(stringResource(Core.string.revert_category, stringResource(c.title)), glyph = c.glyph) { run(Owner.entries.filter { it.category == c }) { deps.engine.revert(c) } } }
             }
-            open.forEach { c -> item(key = "o${c.id}") { ChangeRow(c) { run { deps.engine.revert(c.id) } } } }
+            open.forEach { c -> item(key = "o${c.id}") { ChangeRow(c) { run(listOf(c.owner)) { deps.engine.revert(c.id) } } } }
         }
         manualSteps()
         item { SectionTitle(stringResource(Core.string.backup)) }
@@ -114,6 +135,18 @@ fun RevertScreen(nav: Nav, deps: Deps) {
         }
         item { NavRow(stringResource(Core.string.uninstall), stringResource(Core.string.uninstall_sum), "trash") { nav.go("uninstall") } }
     }
+    if (sure) ConfirmDialog(stringResource(Core.string.revert_all), stringResource(Core.string.revert_all_warn), stringResource(Core.string.revert_all), danger = true, onDismiss = { sure = false }) {
+        sure = false
+        run(Owner.entries) { Presets.forget(context); Feature.entries.forEach { store.set(it.switch, false) }; deps.engine.revertAll() }
+    }
+}
+
+/** Schedules and switches would otherwise change the value again right after it was restored. */
+internal suspend fun Context.stopReapplying(owners: Collection<Owner>) {
+    if (Owner.MONOCHROME in owners) settings.set(Feature.MONOCHROME.switch, false)
+    if (Owner.DARK_MODE in owners) SystemLook.dark(this, Dark.ORIGINAL)
+    if (Owner.ANIMATIONS in owners) settings.set(SystemLook.SPEED, -1)
+    if (Owner.WALLPAPER in owners) settings.set(WallPrefs.SCHEDULE, 0) // the worker checks this and does nothing
 }
 
 /** Steps Android only lets the owner do. Each one disappears when it is done. */
@@ -141,7 +174,9 @@ fun UninstallScreen(nav: Nav, deps: Deps) {
         item {
             DotButton(stringResource(Core.string.uninstall_step1), Modifier.fillMaxWidth(), "undo", primary = results == null) {
                 val begin = System.currentTimeMillis()
-                scope.launch {
+                AppScope.launch {
+                    context.stopReapplying(Owner.entries)
+                    Presets.forget(context)
                     Feature.entries.forEach { store.set(it.switch, false) }
                     started = begin
                     deps.engine.revertAll()

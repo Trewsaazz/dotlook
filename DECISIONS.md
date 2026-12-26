@@ -27,3 +27,8 @@
 25. **A swipe that the system takes over finishes opening the panel.** Android may grab a finger that starts on the status bar after a few pixels, so following the finger all the way cannot be relied on.
 26. **Crashes in the first seconds after an update do not count for safe mode.** Android may start the process before the new files are ready.
 27. **Light patterns change at most every 170 ms**, which is never more than three flashes a second. A unit test checks every pattern, the worst possible one and the torch.
+28. **DotLook restarts its own process to connect to Shizuku.** Shizuku only contacts apps that start after it, and the accessibility service keeps DotLook running. A button does this in a second; Android then binds the service again.
+29. **`WRITE_SECURE_SETTINGS` can be kept through Shizuku** with one button, so monochrome mode and animation speeds also work after a reboot. It is never requested silently.
+30. **A mode stores what it replaced before it changes anything.** Switching from one mode to another keeps the first memory, so "Go back to before" always returns to the owner's own setup.
+31. **Modes and setup files never switch on the rear flash or automation**, and never contain notes, places, running timers or safe mode state.
+32. **"Restore everything" also switches every feature off.** Otherwise a schedule, a rule or monochrome mode could change the phone again a minute later.

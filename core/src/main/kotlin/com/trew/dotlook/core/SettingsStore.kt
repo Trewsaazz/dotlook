@@ -80,20 +80,21 @@ class SettingsStore(private val data: DataStore<Preferences>, private val scope:
 
     /** Everything stored, as JSON. Whole floats would come back as ints, so each value carries its type. */
     fun export(filter: (String) -> Boolean = { true }): JSONObject = JSONObject().apply {
-        state.value.asMap().filterKeys { filter(it.name) }.forEach { (key, value) ->
-            put(key.name, when (value) {
-                is Boolean -> "b:$value"
-                is Int -> "i:$value"
-                is Float -> "f:$value"
-                else -> "s:$value"
-            })
-        }
+        state.value.asMap().filterKeys { filter(it.name) }.forEach { (key, value) -> put(key.name, value.typed()) }
     }
+
+    /** Exactly these [names]. A setting that was never changed is written as "x:", and importing that removes it again. */
+    fun export(names: Set<String>): JSONObject = JSONObject().apply {
+        val all = state.value.asMap().mapKeys { it.key.name }
+        names.forEach { put(it, all[it]?.typed() ?: "x:") }
+    }
+
+    private fun Any.typed() = when (this) { is Boolean -> "b:$this"; is Int -> "i:$this"; is Float -> "f:$this"; else -> "s:$this" }
 
     /** Applies values from [json]. Unknown or damaged entries are skipped, never fatal. Returns how many were applied. */
     suspend fun import(json: JSONObject, replaceAll: Boolean = false): Int {
         var count = 0
-        data.edit { prefs ->
+        val done = data.edit { prefs ->
             if (replaceAll) prefs.clear()
             for (name in json.keys()) {
                 val raw = json.optString(name)
@@ -102,10 +103,12 @@ class SettingsStore(private val data: DataStore<Preferences>, private val scope:
                     "b:" -> text.toBooleanStrictOrNull()?.let { prefs[booleanPreferencesKey(name)] = it; count++ }
                     "i:" -> text.toIntOrNull()?.let { prefs[intPreferencesKey(name)] = it; count++ }
                     "f:" -> text.toFloatOrNull()?.let { prefs[floatPreferencesKey(name)] = it; count++ }
+                    "x:" -> { prefs.asMap().keys.find { it.name == name }?.let { prefs.remove(it) }; count++ }
                     "s:" -> { prefs[stringPreferencesKey(name)] = text; count++ }
                 }
             }
         }
+        withTimeoutOrNull(500) { state.first { it == done } } // so that now() is up to date
         return count
     }
 }

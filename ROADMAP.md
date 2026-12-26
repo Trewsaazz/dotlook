@@ -114,18 +114,18 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | J1 | Shizuku client with fixed operations | Works, survives Shizuku stopping | R1 | Shizuku | high | todo |
-| [ ] | J2 | Monochrome screen with per-app exceptions | Reversible | J1 | Shizuku or ADB grant | med | todo |
-| [ ] | J3 | Animation speeds, dark mode schedule | Reversible | J1 | Shizuku or ADB grant | low | todo |
-| [ ] | J4 | Good Lock guide | Steps and links | - | - | low | todo |
+| [x] | J1 | Shizuku client with fixed operations | Works, survives Shizuku stopping | R1 | Shizuku | high | built (emulator) |
+| [x] | J2 | Monochrome screen with per-app exceptions | Reversible | J1 | Shizuku or ADB grant | med | built (emulator) |
+| [x] | J3 | Animation speeds, dark mode schedule | Reversible | J1 | Shizuku or ADB grant | low | built (emulator) |
+| [x] | J4 | Good Lock guide | Steps and links | - | - | low | built (emulator) |
 
 ## Phase 9: Modes, automation, backup
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | L1 | Presets: Full, Minimal, Focus, Battery Saver, Night, custom | Apply and undo | M1 | - | med | todo |
-| [ ] | L2 | Triggers: time, charging, Bluetooth, app, battery | Fire once per change | L1 | Nearby devices optional | med | todo |
-| [ ] | L3 | Export and import of setups | Round trip | L1 | - | low | todo |
+| [x] | L1 | Presets: Full, Minimal, Focus, Battery Saver, Night, custom | Apply and undo | M1 | - | med | built (emulator) |
+| [x] | L2 | Triggers: time, charging, Bluetooth, app, battery | Fire once per change | L1 | Nearby devices optional | med | built (emulator) |
+| [x] | L3 | Export and import of setups | Round trip | L1 | - | low | built |
 
 ## Phase 10: Companion apps and keyboard
 
