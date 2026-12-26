@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/wall_live_desc"
+    android:label="@string/wall_live_name"
+    android:showMetadataInPreview="false" />

@@ -59,6 +59,7 @@ dependencies {
     implementation(libs.lifecycle.compose)
     implementation(libs.shizuku.provider)
     implementation(libs.hilt)
+    implementation(libs.hilt.work)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

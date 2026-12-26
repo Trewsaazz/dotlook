@@ -4,5 +4,6 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":design"))
     implementation(project(":revert"))
-    implementation(libs.exif)
+    implementation(libs.hilt.work)
+    ksp(libs.hiltx.compiler)
 }

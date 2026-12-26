@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,11 +47,11 @@ private fun Change.label(): String = when {
 }
 
 @Composable
-private fun ChangeRow(c: Change, message: String? = null, onClick: (() -> Unit)? = null) {
+private fun ChangeRow(c: Change, onClick: (() -> Unit)? = null) {
     val ok = c.status == Status.RESTORED
     val state = when (c.status) {
         Status.RESTORED -> stringResource(if (c.exact) Core.string.st_restored else Core.string.st_default)
-        Status.FAILED -> stringResource(Core.string.st_failed) + ": " + (message ?: c.note)
+        Status.FAILED -> stringResource(Core.string.st_failed) + ": " + c.note
         else -> stringResource(Core.string.st_changed, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(c.time)))
     }
     DotRow(c.label(), if (onClick != null) Modifier.press(onClick = onClick) else Modifier, stringResource(c.owner.title) + ". " + state,
@@ -58,15 +60,25 @@ private fun ChangeRow(c: Change, message: String? = null, onClick: (() -> Unit)?
     }
 }
 
+/**
+ * What the last restore did, read from the journal. Restoring a wallpaper makes Android rebuild the screen,
+ * so results kept only in memory would be lost.
+ */
+private fun List<Change>.resultsSince(time: Long): List<Change>? =
+    if (time == 0L) null else filter { it.time >= time && (it.status == Status.RESTORED || it.status == Status.FAILED) }
+
+private val Change.ok get() = status == Status.RESTORED
+
 @Composable
 fun RevertScreen(nav: Nav, deps: Deps) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val journal by deps.engine.journal.collectAsStateWithLifecycle(emptyList())
     val open = journal.filter { it.status != Status.RESTORED }
-    var results by remember { mutableStateOf<List<Outcome>?>(null) }
+    var started by rememberSaveable { mutableLongStateOf(0L) }
+    val results = journal.resultsSince(started)
     var busy by remember { mutableStateOf(false) }
-    fun run(block: suspend () -> List<Outcome>) { busy = true; scope.launch { results = block(); busy = false } }
+    fun run(block: suspend () -> List<Outcome>) { busy = true; started = System.currentTimeMillis(); scope.launch { block(); busy = false } }
 
     DotScreen(stringResource(Core.string.revert), nav.back) {
         item { DotText(stringResource(Core.string.revert_intro), color = Dot.look.dim) }
@@ -77,7 +89,7 @@ fun RevertScreen(nav: Nav, deps: Deps) {
         }
         results?.let { list ->
             item { SectionTitle(stringResource(Core.string.revert_result, list.count { it.ok }, list.count { !it.ok })) }
-            list.forEach { o -> item(key = "r${o.change.id}") { ChangeRow(o.change, o.message) } }
+            list.forEach { o -> item(key = "r${o.id}") { ChangeRow(o) } }
             if (list.any { !it.ok }) item { DotText(stringResource(Core.string.revert_failed_help), color = Dot.look.dim) }
         }
         if (open.isNotEmpty()) {
@@ -121,21 +133,24 @@ fun UninstallScreen(nav: Nav, deps: Deps) {
     val context = LocalContext.current
     val store = rememberSettings()
     val journal by deps.engine.journal.collectAsStateWithLifecycle(emptyList())
-    var results by remember { mutableStateOf<List<Outcome>?>(null) }
+    var started by rememberSaveable { mutableLongStateOf(0L) }
+    val results = journal.resultsSince(started)
     val remaining = journal.count { it.status != Status.RESTORED }
     DotScreen(stringResource(Core.string.uninstall), nav.back) {
         item { DotText(stringResource(Core.string.uninstall_intro), color = Dot.look.dim) }
         item {
             DotButton(stringResource(Core.string.uninstall_step1), Modifier.fillMaxWidth(), "undo", primary = results == null) {
+                val begin = System.currentTimeMillis()
                 scope.launch {
                     Feature.entries.forEach { store.set(it.switch, false) }
-                    results = deps.engine.revertAll()
+                    started = begin
+                    deps.engine.revertAll()
                 }
             }
         }
         results?.let { list ->
             item { SectionTitle(stringResource(Core.string.revert_result, list.count { it.ok }, list.count { !it.ok })) }
-            list.forEach { o -> item(key = o.change.id) { ChangeRow(o.change, o.message) } }
+            list.forEach { o -> item(key = o.id) { ChangeRow(o) } }
             manualSteps()
             item {
                 Spacer(Modifier.height(8.dp))

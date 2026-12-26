@@ -32,6 +32,9 @@ import com.trew.dotlook.design.PermissionDialog
 import com.trew.dotlook.design.Type
 import com.trew.dotlook.design.onEachResume
 import com.trew.dotlook.revert.Status
+import com.trew.dotlook.icons.IconScreen
+import com.trew.dotlook.sounds.SoundScreen
+import com.trew.dotlook.wallpapers.WallpaperScreen
 import kotlinx.coroutines.launch
 import com.trew.dotlook.core.R as Core
 
@@ -42,6 +45,9 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
     when (route.substringBefore('/')) {
         "category" -> CategoryScreen(Category.valueOf(arg), nav)
         "look" -> LookScreen(nav)
+        "icons" -> IconScreen(nav.back)
+        "wallpapers" -> WallpaperScreen(nav.back)
+        "sounds" -> SoundScreen(nav.back)
         "gallery" -> GalleryScreen(nav)
         "permissions" -> PermissionScreen(nav)
         "revert" -> RevertScreen(nav, deps)
@@ -58,8 +64,10 @@ private fun HomeScreen(nav: Nav, deps: Deps) {
         item { SafeModeCard() }
         items(Category.entries.size) { i ->
             val c = Category.entries[i]
-            NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go("category/${c.name}") }
+            NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go(if (c == Category.SOUND) "sounds" else "category/${c.name}") }
         }
+        item { NavRow(stringResource(Core.string.wallpapers), glyph = "wallpaper") { nav.go("wallpapers") } }
+        item { NavRow(stringResource(Core.string.icons), glyph = "grid") { nav.go("icons") } }
         item { NavRow(stringResource(Core.string.look), stringResource(Core.string.look_sum), "brush") { nav.go("look") } }
         item { NavRow(stringResource(Core.string.permissions), stringResource(Core.string.permissions_sum), "key") { nav.go("permissions") } }
         item { NavRow(stringResource(Core.string.revert), if (open == 0) stringResource(Core.string.revert_nothing) else stringResource(Core.string.revert_open_n, open), "undo") { nav.go("revert") } }

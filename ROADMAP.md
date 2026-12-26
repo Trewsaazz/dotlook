@@ -33,17 +33,17 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | B1 | Icon set for Samsung, Google and popular apps | 100+ original glyphs mapped | D2 | - | low | todo |
-| [ ] | B2 | Themed fallback for all other apps | No app shows a coloured icon | B1 | - | med | todo |
-| [ ] | B3 | Dynamic clock and calendar icons | Show current time and day | B1 | - | low | todo |
-| [ ] | B4 | Styles | Line, dot, solid, inverted, outline | B1 | - | low | todo |
-| [ ] | B5 | Icon pack for other launchers | appfilter.xml + resources | B1 | - | low | todo |
-| [ ] | C1 | Static wallpapers | 10+ original designs | D2 | Set wallpaper | low | todo |
-| [ ] | C2 | Live wallpapers incl. dot clock | Stop drawing when hidden | D2 | - | med | todo |
-| [ ] | C3 | Photo to dots / halftone | Preview, adjust, apply, save | D2 | - | low | todo |
-| [ ] | C4 | Home/lock targets, schedule, light/dark | Applied through the journal | R1 | - | med | todo |
-| [ ] | S1 | Original ringtones, notification, alarm, UI sounds | Preview and assign, reversible | R1 | Modify settings | med | todo |
-| [ ] | S2 | Matching haptic patterns per category | Preview, assign | S1 | - | low | todo |
+| [x] | B1 | Icon set for Samsung, Google and popular apps | 100+ original glyphs mapped | D2 | - | low | built (emulator) |
+| [x] | B2 | Themed fallback for all other apps | No app shows a coloured icon | B1 | - | med | built (emulator) |
+| [x] | B3 | Dynamic clock and calendar icons | Show current time and day | B1 | - | low | built (emulator) |
+| [x] | B4 | Styles | Line, dot, solid, inverted, outline | B1 | - | low | built (emulator) |
+| [x] | B5 | Icon pack for other launchers | appfilter.xml + resources | B1 | - | low | built |
+| [x] | C1 | Static wallpapers | 10+ original designs | D2 | Set wallpaper | low | built (emulator) |
+| [x] | C2 | Live wallpapers incl. dot clock | Stop drawing when hidden | D2 | - | med | built |
+| [x] | C3 | Photo to dots / halftone | Preview, adjust, apply, save | D2 | - | low | built |
+| [x] | C4 | Home/lock targets, schedule, light/dark | Applied through the journal | R1 | - | med | built |
+| [x] | S1 | Original ringtones, notification, alarm, UI sounds | Preview and assign, reversible | R1 | Modify settings | med | built (emulator) |
+| [x] | S2 | Matching haptic patterns per category | Preview, assign | S1 | - | low | built |
 
 ## Phase 3: Widgets
 

@@ -3,6 +3,7 @@ package com.trew.dotlook.revert
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
 import androidx.annotation.StringRes
 import com.trew.dotlook.core.Permission
 import com.trew.dotlook.core.R
@@ -18,13 +19,14 @@ enum class ManualStep(@param:StringRes val title: Int, @param:StringRes val how:
 
     fun needed(c: Context): Boolean = when (this) {
         HOME -> Permission.HOME_ROLE.granted(c)
-        KEYBOARD -> secure(c, Settings.Secure.ENABLED_INPUT_METHODS).contains(c.packageName + "/")
+        KEYBOARD -> c.getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName == c.packageName }
         ACCESSIBILITY -> Permission.ACCESSIBILITY.granted(c)
         LISTENER -> Permission.NOTIFICATION_ACCESS.granted(c)
-        SCREEN_SAVER -> runCatching { secure(c, "screensaver_components").contains(c.packageName + "/") }.getOrDefault(false)
+        SCREEN_SAVER -> runCatching { // not readable on every Android version
+            Settings.Secure.getString(c.contentResolver, "screensaver_components").orEmpty().contains(c.packageName + "/")
+        }.getOrDefault(false)
     }
 
     fun intent() = Intent(action)
 
-    private fun secure(c: Context, key: String) = Settings.Secure.getString(c.contentResolver, key).orEmpty()
 }

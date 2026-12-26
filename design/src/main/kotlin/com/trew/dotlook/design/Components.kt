@@ -155,7 +155,8 @@ fun Modifier.press(
 
 @Composable
 fun DotCard(modifier: Modifier = Modifier, color: Color = Dot.look.surface, padding: Int = 18, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().clip(Dot.look.shape()).background(color).padding(Dot.look.space(padding)), content = content)
+    Column(modifier.fillMaxWidth().clip(Dot.look.shape()).background(color).padding(Dot.look.space(padding)),
+        verticalArrangement = Arrangement.spacedBy(6.dp), content = content)
 }
 
 /** Standard screen: a back button, a dot-type title and a scrolling list, kept clear of bars and cutouts. */

@@ -201,3 +201,89 @@ st_restored | Restored and checked | Restaurado y comprobado
 st_default | Restored to the system default | Restaurado al valor predeterminado del sistema
 st_failed | Not restored | No restaurado
 st_changed | Changed %1$s | Cambiado el %1$s
+# icons
+icons | Icons | Iconos
+icon_style | Drawing | Dibujo
+icon_line | Lines | Líneas
+icon_dots | Dots | Puntos
+icon_bold | Bold | Grueso
+icon_back | Background | Fondo
+icon_outline | Outline | Contorno
+icon_round | Roundness | Redondez
+icon_per_app | Change one app | Cambiar una app
+icon_changed | Changed by you | Cambiado por ti
+icon_auto | Automatic | Automático
+icon_original | Original icon | Icono original
+icon_other | Use in other launchers | Usar en otros launchers
+icon_other_how | Nova, Lawnchair, Niagara and similar launchers list DotLook under their icon pack setting. One UI Home does not accept icon packs; Samsung's Theme Park can import them. | Nova, Lawnchair, Niagara y otros launchers muestran DotLook en su ajuste de paquete de iconos. One UI Home no admite paquetes de iconos; Theme Park, de Samsung, puede importarlos.
+# wallpapers
+wallpapers | Wallpapers | Fondos de pantalla
+preview | Preview | Vista previa
+w_sphere | Sphere | Esfera
+w_field | Field | Campo
+w_orbit | Orbit | Órbita
+w_waves | Waves | Olas
+w_seed | Seed | Semilla
+w_moire | Ripple | Ondas
+w_rain | Rain | Lluvia
+w_grid | Grid | Cuadrícula
+w_blocks | Blocks | Bloques
+w_ridge | Ridge | Cresta
+w_glyphs | Symbols | Símbolos
+w_horizon | Horizon | Horizonte
+wall_shuffle | Shuffle | Variar
+wall_photo | Use photo | Usar foto
+wall_no_photo | Back to patterns | Volver a los patrones
+wall_halftone | Halftone | Semitono
+wall_matrix | On and off | Encendido o apagado
+wall_shades | Shades | Tonos
+wall_dots_across | Dots per row | Puntos por fila
+wall_contrast | Contrast | Contraste
+wall_invert | Invert | Invertir
+wall_home | Home | Inicio
+wall_lock | Lock | Bloqueo
+wall_both | Both | Ambas
+wall_apply | Set wallpaper | Poner de fondo
+wall_applied | Wallpaper set. | Fondo cambiado.
+wall_failed | The wallpaper was not changed. | El fondo no se ha cambiado.
+wall_save | Save as picture | Guardar como imagen
+wall_original | Keep your current wallpaper | Conserva tu fondo actual
+wall_original_why | Android does not let apps read the current wallpaper. Choose the original picture now and DotLook can put it back later. | Android no permite que las apps lean el fondo actual. Elige ahora la imagen original y DotLook podrá volver a ponerla.
+wall_original_home | Choose home picture | Elegir imagen de inicio
+wall_original_lock | Choose lock screen picture | Elegir imagen de bloqueo
+wall_original_skip | Without it, undoing brings back Samsung's default wallpaper, not yours. | Sin ella, al deshacer volverá el fondo predeterminado de Samsung, no el tuyo.
+wall_continue | Continue without it | Continuar sin ella
+wall_live | Live wallpaper | Fondo animado
+wall_live_name | DotLook live | DotLook animado
+wall_live_desc | Moving dot patterns with a clock | Patrones de puntos en movimiento con reloj
+wall_live_clock | Show the time | Mostrar la hora
+wall_live_move | Move after unlocking | Moverse al desbloquear
+wall_live_move_sum | For eight seconds, then it rests to save battery | Durante ocho segundos y luego se detiene para ahorrar batería
+wall_live_note | Android opens its own preview for live wallpapers. To undo it later, choose another wallpaper in the phone's settings. | Android abre su propia vista previa para los fondos animados. Para deshacerlo, elige otro fondo en los ajustes del teléfono.
+wall_live_set | Open live preview | Abrir vista previa
+wall_schedule | Day and night | Día y noche
+wall_schedule_how | Save the wallpaper shown above for day or night, then choose when to switch. | Guarda el fondo de arriba para el día o la noche y elige cuándo cambiar.
+wall_as_day | Save as day | Guardar para el día
+wall_as_night | Save as night | Guardar para la noche
+wall_with_theme | With theme | Con el tema
+wall_by_hour | By hour | Por hora
+wall_day_from | Day starts | Empieza el día
+wall_night_from | Night starts | Empieza la noche
+# sounds
+in_use | In use | En uso
+play_x | Play %1$s | Reproducir %1$s
+use_x | Use %1$s | Usar %1$s
+haptic_patterns | Vibration patterns | Patrones de vibración
+haptic_patterns_sum | Tap to try the next one. They play together with the light effects. | Toca para probar el siguiente. Se reproducen junto con los efectos de luz.
+mo_notification | Notification | Notificación
+mo_call | Incoming call | Llamada entrante
+mo_charging | Charging | Carga
+mo_timer | Timer | Temporizador
+mo_volume | Volume | Volumen
+mo_music | Music | Música
+h_tick | Tick | Toque
+h_double | Double | Doble
+h_heart | Heartbeat | Latido
+h_rise | Rising | Creciente
+h_morse | Morse | Morse
+h_engine | Motor | Motor
