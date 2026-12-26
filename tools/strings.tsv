@@ -1,0 +1,131 @@
+# key | English | Spanish. Run "node tools/strings.mjs" after editing.
+app_name | DotLook | DotLook
+ok | OK | Aceptar
+cancel | Cancel | Cancelar
+back | Back | Atrás
+close | Close | Cerrar
+done | Done | Listo
+save | Save | Guardar
+delete | Delete | Eliminar
+edit | Edit | Editar
+add | Add | Añadir
+remove | Remove | Quitar
+apply | Apply | Aplicar
+search | Search | Buscar
+settings | Settings | Ajustes
+on | On | Activado
+off | Off | Desactivado
+none | None | Ninguno
+default_ | Default | Predeterminado
+more | More | Más
+open | Open | Abrir
+name | Name | Nombre
+start | Start | Iniciar
+stop | Stop | Parar
+pause | Pause | Pausar
+reset | Reset | Reiniciar
+allow | Allow | Permitir
+granted | Allowed | Permitido
+not_now | Not now | Ahora no
+retry | Try again | Reintentar
+minutes_n | %1$d min | %1$d min
+# categories
+cat_home | Home screen | Pantalla de inicio
+cat_system | System surfaces | Superficies del sistema
+cat_light | Light effects | Efectos de luz
+cat_look | System look | Aspecto del sistema
+cat_sound | Sound and touch | Sonido y vibración
+cat_tools | Tools | Herramientas
+# features
+f_launcher | Launcher | Launcher
+f_launcher_sum | Home pages, dock, app drawer and search | Páginas de inicio, dock, cajón de apps y búsqueda
+f_panel | Control panel | Panel de control
+f_panel_sum | Swipe down for tiles and notifications | Desliza hacia abajo para ver controles y notificaciones
+f_heads_up | Notification popups | Avisos emergentes
+f_heads_up_sum | Dot-style cards for new notifications | Tarjetas con estilo de puntos para avisos nuevos
+f_status_bar | Status bar | Barra de estado
+f_status_bar_sum | Clock, signal, speed and battery in dots | Reloj, señal, velocidad y batería en puntos
+f_volume | Volume panel | Panel de volumen
+f_volume_sum | Replaces the panel shown by the volume keys | Sustituye el panel de las teclas de volumen
+f_power | Power menu | Menú de apagado
+f_power_sum | Lock, screenshot, restart and power off | Bloquear, capturar, reiniciar y apagar
+f_charging | Charging animation | Animación de carga
+f_charging_sum | Shows the level when you plug in | Muestra el nivel al enchufar
+f_low_battery | Low battery card | Aviso de batería baja
+f_low_battery_sum | Warns at 15 and 5 percent | Avisa al 15 y al 5 por ciento
+f_nav_pill | Navigation pill | Barra de navegación
+f_nav_pill_sum | Tap, hold and swipe for home, recents and back | Toca, mantén y desliza para inicio, recientes y atrás
+f_edge | Edge gestures | Gestos en los bordes
+f_edge_sum | Swipe in from a side to run an action | Desliza desde un lado para ejecutar una acción
+f_lock_clock | Lock screen clock | Reloj sobre el bloqueo
+f_lock_clock_sum | Clock and music over the lock screen. It never unlocks the phone | Reloj y música sobre la pantalla de bloqueo. Nunca desbloquea el teléfono
+f_glyph_edge | Edge light | Luz en los bordes
+f_glyph_edge_sum | Light patterns around the screen and camera | Patrones de luz alrededor de la pantalla y la cámara
+f_glyph_torch | Rear flash patterns | Patrones con el flash
+f_glyph_torch_sum | Slow flash patterns for calls and notifications | Patrones lentos del flash para llamadas y avisos
+f_flip | Flip to silence | Girar para silenciar
+f_flip_sum | Lay the phone face down to turn on Do not disturb | Pon el teléfono boca abajo para activar No molestar
+f_mono | Monochrome screen | Pantalla monocroma
+f_mono_sum | Grey screen everywhere, with exceptions per app | Pantalla en grises, con excepciones por app
+f_ui_sounds | Interface sounds | Sonidos de interfaz
+f_ui_sounds_sum | Short clicks inside DotLook | Clics cortos dentro de DotLook
+f_haptics | Touch feedback | Respuesta táctil
+f_haptics_sum | Short vibrations on switches and buttons | Vibraciones cortas en interruptores y botones
+f_weather | Weather | El tiempo
+f_weather_sum | The only feature that uses the internet. Data from Open-Meteo | La única función que usa internet. Datos de Open-Meteo
+f_automation | Automation | Automatización
+f_automation_sum | Change mode by time, charger, Bluetooth, app or battery | Cambia de modo por hora, cargador, Bluetooth, app o batería
+# permissions
+p_home | Default home app | App de inicio predeterminada
+p_home_why | Makes DotLook open when you go home. You can switch back to One UI Home at any time. | Hace que DotLook se abra al ir a inicio. Puedes volver a One UI Home cuando quieras.
+p_accessibility | Accessibility service | Servicio de accesibilidad
+p_accessibility_why | Draws the panel, status bar and light effects over other apps, reads which app is open to hide them, and handles the volume keys. Screen content is never stored or sent. | Dibuja el panel, la barra de estado y los efectos de luz sobre otras apps, detecta qué app está abierta para ocultarlos y gestiona las teclas de volumen. El contenido de la pantalla nunca se guarda ni se envía.
+p_listener | Notification access | Acceso a notificaciones
+p_listener_why | Shows notifications in the panel, dots on icons and music controls. Everything stays on this phone. | Muestra las notificaciones en el panel, los puntos en los iconos y los controles de música. Todo se queda en este teléfono.
+p_notifications | Notifications | Notificaciones
+p_notifications_why | Shows the emergency exit, alarms, timers and recordings. | Muestra la salida de emergencia, alarmas, temporizadores y grabaciones.
+p_write | Modify system settings | Modificar ajustes del sistema
+p_write_why | Changes brightness, rotation and ringtones. Original values are saved first. | Cambia el brillo, la rotación y los tonos. Antes se guardan los valores originales.
+p_secure | Shizuku or ADB access | Acceso con Shizuku o ADB
+p_secure_why | Only for monochrome mode, animation speeds and direct Wi-Fi, data and Bluetooth switches. Everything else works without it. | Solo para el modo monocromo, la velocidad de las animaciones y los interruptores directos de Wi-Fi, datos y Bluetooth. Todo lo demás funciona sin esto.
+p_dnd | Do not disturb access | Acceso a No molestar
+p_dnd_why | Lets the panel and flip to silence turn Do not disturb on and off. | Permite que el panel y el gesto de girar activen y desactiven No molestar.
+p_usage | Usage access | Acceso al uso
+p_usage_why | Shows screen time and suggests apps you use often. | Muestra el tiempo de pantalla y sugiere las apps que más usas.
+p_full_screen | Full-screen notifications | Notificaciones a pantalla completa
+p_full_screen_why | Lets alarms and the lock screen clock appear when the screen is off. | Permite que las alarmas y el reloj aparezcan con la pantalla apagada.
+p_alarm | Exact alarms | Alarmas exactas
+p_alarm_why | Rings alarms on time and keeps clock widgets correct. | Hace sonar las alarmas a su hora y mantiene los relojes en hora.
+p_battery | Unrestricted battery use | Uso de batería sin restricciones
+p_battery_why | Stops One UI from putting DotLook to sleep, which would close the panel and status bar. | Evita que One UI suspenda DotLook, lo que cerraría el panel y la barra de estado.
+p_calendar | Calendar | Calendario
+p_calendar_why | Shows your next events in widgets. | Muestra tus próximos eventos en los widgets.
+p_contacts | Contacts | Contactos
+p_contacts_why | Finds contacts in search and in the contacts widget. | Busca contactos en la búsqueda y en el widget de contactos.
+p_steps | Physical activity | Actividad física
+p_steps_why | Counts steps for the steps widget. | Cuenta los pasos para el widget de pasos.
+p_nearby | Nearby devices | Dispositivos cercanos
+p_nearby_why | Reads the battery of connected headphones and watches. | Lee la batería de auriculares y relojes conectados.
+p_location | Approximate location | Ubicación aproximada
+p_location_why | Finds your local weather. You can type a city instead. | Encuentra el tiempo de tu zona. También puedes escribir una ciudad.
+p_mic | Microphone | Micrófono
+p_mic_why | Records voice memos when you press record. | Graba notas de voz cuando pulsas grabar.
+p_audio | Music files | Archivos de música
+p_audio_why | Plays the music stored on this phone. | Reproduce la música guardada en este teléfono.
+p_photos | Photos | Fotos
+p_photos_why | Shows your photos in the gallery. | Muestra tus fotos en la galería.
+# revert
+o_wallpaper | Wallpaper | Fondo de pantalla
+o_sounds | Ringtones and sounds | Tonos y sonidos
+o_animations | Animation speed | Velocidad de animaciones
+o_dark_mode | Dark mode | Modo oscuro
+m_home | Choose your home app | Elige tu app de inicio
+m_home_how | Select One UI Home. | Selecciona One UI Home.
+m_keyboard | Turn off the DotLook keyboard | Desactiva el teclado de DotLook
+m_keyboard_how | Switch DotLook off in the keyboard list. | Desactiva DotLook en la lista de teclados.
+m_accessibility | Turn off the accessibility service | Desactiva el servicio de accesibilidad
+m_accessibility_how | Open Installed apps, DotLook, and switch it off. | Abre Aplicaciones instaladas, DotLook, y desactívalo.
+m_listener | Turn off notification access | Desactiva el acceso a notificaciones
+m_listener_how | Switch DotLook off in the list. | Desactiva DotLook en la lista.
+m_screen_saver | Choose another screen saver | Elige otro salvapantallas
+m_screen_saver_how | Select a different one, or none. | Selecciona otro, o ninguno.
