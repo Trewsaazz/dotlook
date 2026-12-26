@@ -367,3 +367,100 @@ todo_empty | Nothing to do. Press + to add a task. | Nada pendiente. Pulsa + par
 todo_done | done | hecha
 todo_open | not done | pendiente
 o_controls | Switches and sliders | Interruptores y controles
+# actions
+a_drawer | App drawer | Cajón de apps
+a_system_notifications | Samsung notifications | Notificaciones de Samsung
+a_system_panel | Samsung quick settings | Ajustes rápidos de Samsung
+a_lock | Lock the screen | Bloquear la pantalla
+a_screenshot | Screenshot | Captura de pantalla
+a_home | Home | Inicio
+a_recents | Recent apps | Apps recientes
+a_capture | Quick capture | Captura rápida
+a_dotlook | Open DotLook | Abrir DotLook
+# launcher
+launcher_label | DotLook Home | Inicio DotLook
+needs_service | Switch on DotLook in Accessibility to use this. | Activa DotLook en Accesibilidad para usar esto.
+home_is_locked | The layout is locked | El diseño está bloqueado
+home_lock | Lock layout | Bloquear diseño
+home_lock_sum | Icons and widgets cannot be moved by accident | Los iconos y widgets no se pueden mover sin querer
+home_settings | Home settings | Ajustes de inicio
+home_grid | Home screen | Pantalla de inicio
+page_n_of_m | Page %1$d of %2$d | Página %1$d de %2$d
+options | Options | Opciones
+folder | Folder | Carpeta
+folder_name | Folder name | Nombre de la carpeta
+narrower | Narrower | Más estrecho
+wider | Wider | Más ancho
+search_all | Search apps, contacts, settings | Busca apps, contactos, ajustes
+search_web | Search the web for "%1$s" | Buscar "%1$s" en la web
+search_contacts_too | Allow contacts to search them here | Permite los contactos para buscarlos aquí
+clear | Clear | Borrar
+personal | Personal | Personal
+work | Work | Trabajo
+work_pause | Pause | Pausar
+all | All | Todas
+no_apps_here | No apps here | No hay apps aquí
+c_social | Social | Social
+c_media | Music and video | Música y vídeo
+c_photo | Photos | Fotos
+c_maps | Maps | Mapas
+c_work | Reading and work | Lectura y trabajo
+c_games | Games | Juegos
+pin_to_home | Put on the home screen | Poner en la pantalla de inicio
+add_to_home | Add to home screen | Añadir a inicio
+resize | Resize | Cambiar tamaño
+make_big | Enlarge | Agrandar
+make_small | Normal size | Tamaño normal
+next_page | Move to next page | Mover a la página siguiente
+icon_change | Change icon | Cambiar icono
+hide_app | Hide in the drawer | Ocultar en el cajón
+uninstall_app | Uninstall | Desinstalar
+remove_from_home | Remove from home screen | Quitar de inicio
+columns | Columns | Columnas
+rows | Rows | Filas
+dock_icons | Icons in the dock | Iconos en el dock
+icon_size | Icon size | Tamaño de los iconos
+show_labels | Names under icons | Nombres bajo los iconos
+notification_dots | Notification dots | Puntos de notificación
+notification_dots_sum | Needs notification access | Necesita acceso a notificaciones
+transition | Page transition | Transición entre páginas
+tr_slide | Slide | Deslizar
+tr_fade | Fade | Fundido
+tr_scale | Scale | Escala
+tr_turn | Turn | Giro
+categories | Categories | Categorías
+suggestions | Suggested apps | Apps sugeridas
+suggestions_sum | Counted on this phone only | Se cuenta solo en este teléfono
+gestures | Gestures | Gestos
+g_up | Swipe up | Deslizar hacia arriba
+g_down | Swipe down | Deslizar hacia abajo
+g_two_down | Swipe down with two fingers | Deslizar hacia abajo con dos dedos
+g_double | Double tap | Doble toque
+saved | Saved | Guardado
+restored | Restored | Restaurado
+restore | Restore | Restaurar
+file_failed | This file could not be used | No se pudo usar este archivo
+hidden_apps | Hidden apps | Apps ocultas
+show | Show | Mostrar
+good_to_know | Good to know | Conviene saber
+secure_folder_note | Apps inside Samsung Secure Folder stay private and cannot be listed by any other launcher. Add the Secure Folder app itself to open them. | Las apps de la Carpeta Segura de Samsung son privadas y ningún otro launcher puede mostrarlas. Añade la propia app Carpeta Segura para abrirlas.
+s_wifi | Wi-Fi | Wi-Fi
+s_bluetooth | Bluetooth | Bluetooth
+s_display | Display | Pantalla
+s_sound | Sound and vibration | Sonido y vibración
+s_battery | Battery | Batería
+s_storage | Storage | Almacenamiento
+s_location | Location | Ubicación
+s_security | Security | Seguridad
+s_apps | Apps | Aplicaciones
+s_date | Date and time | Fecha y hora
+s_language | Language | Idioma
+s_accessibility | Accessibility | Accesibilidad
+s_developer | Developer options | Opciones de desarrollador
+s_nfc | NFC | NFC
+s_data | Data usage | Uso de datos
+s_vpn | VPN | VPN
+s_keyboard | Keyboards | Teclados
+s_about | About phone | Acerca del teléfono
+s_home | Default home app | App de inicio predeterminada
+s_all | All settings | Todos los ajustes

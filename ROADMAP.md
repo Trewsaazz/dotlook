@@ -64,16 +64,16 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | A1 | Home pages, dock, resizable grid | Items stay where they are put | B1 | Home role | high | todo |
-| [ ] | A2 | Folders, enlarged folders and icons | Create by drop, enlarge, rename | A1 | - | med | todo |
-| [ ] | A3 | Drag and drop | Across pages, dock, folders; no lost items | A1 | - | high | todo |
-| [ ] | A4 | Widget hosting | Add, resize, remove, configure | A1 | - | high | todo |
-| [ ] | A5 | Drawer: search, categories, suggestions, hidden, fast scroll | Smooth with 200 apps | A1 | Usage access optional | med | todo |
-| [ ] | A6 | Universal search | Apps, contacts, settings, calculator, web | A5 | Contacts optional | low | todo |
-| [ ] | A7 | Gestures, dots, shortcuts, transitions | Configurable | A1 | - | med | todo |
-| [ ] | A8 | Icon overrides per app | Glyph, style or original | B2 | - | low | todo |
-| [ ] | A9 | Backup, restore, lock layout, landscape | Round trip keeps layout | A1 | - | med | todo |
-| [ ] | A10 | Work profile, Secure Folder | Work badge; honest note for Secure Folder | A1 | - | med | todo |
+| [x] | A1 | Home pages, dock, resizable grid | Items stay where they are put | B1 | Home role | high | built (emulator) |
+| [x] | A2 | Folders, enlarged folders and icons | Create by drop, enlarge, rename | A1 | - | med | built (emulator) |
+| [x] | A3 | Drag and drop | Across pages, dock, folders; no lost items | A1 | - | high | built (emulator) |
+| [x] | A4 | Widget hosting | Add, resize, remove, configure | A1 | - | high | built (emulator) |
+| [x] | A5 | Drawer: search, categories, suggestions, hidden, fast scroll | Smooth with 200 apps | A1 | Usage access optional | med | built (emulator) |
+| [x] | A6 | Universal search | Apps, contacts, settings, calculator, web | A5 | Contacts optional | low | built (emulator) |
+| [x] | A7 | Gestures, dots, shortcuts, transitions | Configurable | A1 | - | med | built (emulator) |
+| [x] | A8 | Icon overrides per app | Glyph, style or original | B2 | - | low | built |
+| [x] | A9 | Backup, restore, lock layout, landscape | Round trip keeps layout | A1 | - | med | built (emulator) |
+| [x] | A10 | Work profile, Secure Folder | Work badge; honest note for Secure Folder | A1 | - | med | built |
 
 ## Phase 5: Quick settings and notifications
 

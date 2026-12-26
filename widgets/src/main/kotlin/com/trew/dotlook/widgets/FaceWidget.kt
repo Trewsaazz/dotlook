@@ -9,8 +9,6 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.hardware.camera2.CameraCharacteristics
-import android.hardware.camera2.CameraManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -26,6 +24,7 @@ import com.trew.dotlook.core.DataEvents
 import com.trew.dotlook.core.MediaHub
 import com.trew.dotlook.core.Permission
 import com.trew.dotlook.core.Timers
+import com.trew.dotlook.core.Torch
 import com.trew.dotlook.core.asClock
 import com.trew.dotlook.core.goAsync
 import com.trew.dotlook.core.pref
@@ -79,7 +78,8 @@ object Widgets {
 
     private val ZONES = intArrayOf(R.id.zone0, R.id.zone1, R.id.zone2, R.id.zone3)
 
-    private suspend fun views(c: Context, kind: WidgetKind, w: Int, h: Int, config: WidgetConfig, id: Int): RemoteViews {
+    /** The finished widget. Also used by our launcher, which shows these without going through the widget system. */
+    suspend fun views(c: Context, kind: WidgetKind, w: Int, h: Int, config: WidgetConfig, id: Int): RemoteViews {
         val face = face(c, kind, w, h, config)
         return RemoteViews(c.packageName, R.layout.widget_face).apply {
             setImageViewBitmap(R.id.face, face.bitmap)
@@ -89,7 +89,7 @@ object Widgets {
             else {
                 setViewVisibility(R.id.zones, View.VISIBLE)
                 val count = if (kind == WidgetKind.CONTACTS) Contact.parse(config.option).size else kind.zones.size
-                if (count == 0) setOnClickPendingIntent(R.id.face, configure(c, id))
+                if (count == 0) setOnClickPendingIntent(R.id.face, configure(c, id, kind))
                 ZONES.forEachIndexed { i, zone -> setViewVisibility(zone, if (i < count) View.VISIBLE else View.GONE) }
                 kind.zones.take(count).forEachIndexed { i, action ->
                     setContentDescription(ZONES[i], if (kind == WidgetKind.CONTACTS) Contact.parse(config.option)[i].name else c.getString(actionLabel(action)))
@@ -128,7 +128,9 @@ object Widgets {
 
     private const val FLAGS = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     private fun open(c: Context, id: Int, intent: Intent) = PendingIntent.getActivity(c, id, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), FLAGS)
-    fun configure(c: Context, id: Int) = open(c, id, Intent(c, ConfigureActivity::class.java).setData(Uri.parse("widget:$id")).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
+    fun configure(c: Context, id: Int, kind: WidgetKind? = null) = open(c, id, configureIntent(c, id, kind))
+    /** [kind] is only needed for widgets drawn by our launcher; the widget system knows the others. */
+    fun configureIntent(c: Context, id: Int, kind: WidgetKind? = null): Intent = Intent(c, ConfigureActivity::class.java).putExtra("kind", kind?.name).setData(Uri.parse("widget:$id")).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
     private fun companion(app: String) = Intent().setClassName("com.trew.dotlook", "com.trew.dotlook.companion.CompanionActivity").setData(Uri.parse("dotlook:$app"))
 
     private fun action(c: Context, action: String, id: Int, config: WidgetConfig): PendingIntent = when {
@@ -151,7 +153,7 @@ object Widgets {
         WidgetKind.DEVICES -> if (Permission.NEARBY.granted(c)) open(c, id, Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) else app(c, id, "permissions")
         WidgetKind.STORAGE -> open(c, id, Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
         WidgetKind.STEPS, WidgetKind.SCREEN -> app(c, id, "permissions")
-        WidgetKind.COUNTDOWN, WidgetKind.PHOTO -> configure(c, id)
+        WidgetKind.COUNTDOWN, WidgetKind.PHOTO -> configure(c, id, kind)
         WidgetKind.COMPASS -> PendingIntent.getBroadcast(c, 0, Intent(c, WidgetEvents::class.java).setAction("compass"), FLAGS)
         else -> null
     }
@@ -218,10 +220,7 @@ class WidgetEvents : BroadcastReceiver() {
     private suspend fun toggle(c: Context, what: String) {
         when (what) {
             "torch" -> {
-                val on = !c.settings.now(WidgetState.TORCH)
-                val cameras = c.getSystemService(CameraManager::class.java)
-                val id = cameras.cameraIdList.firstOrNull { cameras.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true } ?: return
-                cameras.setTorchMode(id, on); c.settings.set(WidgetState.TORCH, on)
+                Torch.toggle(c); c.settings.set(WidgetState.TORCH, Torch.on.value)
             }
             "rotate" -> c.controls.toggleRotation(c)
             "dnd" -> c.controls.toggleDnd(c)

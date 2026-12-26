@@ -48,6 +48,7 @@ class ConfigureActivity : ComponentActivity() {
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
         val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id)
         val kind = WIDGET_CLASSES.entries.find { it.value.name == info?.provider?.className }?.key
+            ?: intent.getStringExtra("kind")?.let { name -> WidgetKind.entries.find { it.name == name } }
         // Cancelled is the answer until the owner presses Save, so the launcher does not keep an unfinished widget.
         setResult(RESULT_CANCELED, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         if (kind == null) return finish()
@@ -59,7 +60,7 @@ class ConfigureActivity : ComponentActivity() {
                 Editor(kind, config, ::finish, { config = it }) {
                     scope.launch {
                         WidgetConfig.write(settings, id, config)
-                        Widgets.draw(this@ConfigureActivity, kind, id); Widgets.scheduleMinute(this@ConfigureActivity)
+                        if (id > 0) { Widgets.draw(this@ConfigureActivity, kind, id); Widgets.scheduleMinute(this@ConfigureActivity) }
                         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)); finish()
                     }
                 }

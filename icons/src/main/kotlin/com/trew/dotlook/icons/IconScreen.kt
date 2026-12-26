@@ -61,17 +61,25 @@ fun rememberApps(): List<AppEntry> {
     return apps
 }
 
-/** App icon in the current DotLook style, drawn off the main thread. */
+/** Finished icons, up to 24 MB, so scrolling does not draw them again. */
+private val cache = object : android.util.LruCache<List<Any?>, android.graphics.Bitmap>(24 * 1024 * 1024) {
+    override fun sizeOf(key: List<Any?>, value: android.graphics.Bitmap) = value.byteCount
+}
+
+/** App icon in the current DotLook style, drawn off the main thread. [minute] redraws the clock icon. */
 @Composable
-fun AppIcon(pkg: String, size: Dp, modifier: Modifier = Modifier) {
+fun AppIcon(pkg: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0) {
     val context = LocalContext.current
     val renderer = remember { context.icons }
     val px = (size.value * context.resources.displayMetrics.density).toInt()
     val style by IconPrefs.STYLE.asState(); val back by IconPrefs.BACK.asState(); val round by IconPrefs.ROUND.asState()
     val overrides by IconPrefs.OVERRIDES.asState()
-    val bmp by produceState<android.graphics.Bitmap?>(null, pkg, px, style, back, round, overrides, Dot.look.palette) {
+    // Only the clock and calendar icons depend on the time.
+    val key = listOf(pkg, px, style, back, round, Dot.look.dot, IconPrefs.overrides(overrides)[pkg], Dot.look.palette, if (renderer.isDynamic(pkg)) minute else 0)
+    val bmp by produceState(cache[key], key) {
+        if (cache[key] != null) { value = cache[key]; return@produceState }
         value = withContext(Dispatchers.Default) {
-            renderer.render(pkg, px) { runCatching { context.packageManager.getApplicationIcon(pkg) }.getOrNull() }
+            renderer.render(pkg, px) { runCatching { context.packageManager.getApplicationIcon(pkg) }.getOrNull() }.also { cache.put(key, it) }
         }
     }
     Box(modifier.size(size)) { bmp?.let { Image(it.asImageBitmap(), null, Modifier.size(size)) } }

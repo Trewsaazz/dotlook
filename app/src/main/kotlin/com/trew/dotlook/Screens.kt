@@ -33,6 +33,7 @@ import com.trew.dotlook.design.Type
 import com.trew.dotlook.design.onEachResume
 import com.trew.dotlook.revert.Status
 import com.trew.dotlook.icons.IconScreen
+import com.trew.dotlook.launcher.LauncherSettings
 import com.trew.dotlook.sounds.SoundScreen
 import com.trew.dotlook.wallpapers.WallpaperScreen
 import com.trew.dotlook.widgets.WidgetScreen
@@ -45,6 +46,7 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
     val arg = route.substringAfter('/', "")
     when (route.substringBefore('/')) {
         "category" -> CategoryScreen(Category.valueOf(arg), nav)
+        "feature" -> FeatureScreen(Feature.valueOf(arg), nav)
         "look" -> LookScreen(nav)
         "icons" -> IconScreen(nav.back)
         "widgets" -> WidgetScreen(nav.back)
@@ -87,8 +89,17 @@ private fun categorySummary(category: Category): String {
 @Composable
 private fun CategoryScreen(category: Category, nav: Nav) = DotScreen(stringResource(category.title), nav.back) {
     Feature.entries.filter { it.category == category }.forEach { f -> item(key = f.name) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { FeatureRow(f) }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { FeatureRow(f, if (f in WITH_SETTINGS) ({ nav.go("feature/${f.name}") }) else null) }
     } }
+}
+
+private val WITH_SETTINGS = setOf(Feature.LAUNCHER)
+
+/** Own settings page of a feature. */
+@Composable
+private fun FeatureScreen(feature: Feature, nav: Nav) = when (feature) {
+    Feature.LAUNCHER -> LauncherSettings(nav.back)
+    else -> CategoryScreen(feature.category, nav)
 }
 
 /** Shown only while safe mode is on. */

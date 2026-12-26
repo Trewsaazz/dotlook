@@ -4,5 +4,5 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":design"))
     implementation(project(":icons"))
-    ksp(libs.room.compiler)
+    implementation(project(":widgets"))
 }

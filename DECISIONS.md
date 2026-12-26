@@ -17,3 +17,6 @@
 15. **Kotlin 2.4.21, not 2.5**: Hilt 2.61 stops with "maximum supported version is 2.4.0".
 16. **Switches and sliders use the journal too** (`Controls` in `revert`): rotation, Do not disturb, brightness, volume, ringer and radios. Returning to the original value closes the entry. "Restore everything" therefore also puts back volume and switches.
 17. **The torch is not in the journal**. Android ties it to the app that switched it on and turns it off when that app stops, so there is no saved value to restore.
+18. **The home layout is an immutable value in one JSON file**, not a database. A move is applied completely or not at all, the backup file is the same text, and the rules are tested with thousands of random moves.
+19. **The launcher draws DotLook's own widgets itself**, so a new home screen works without the "allow widgets" dialog. Widgets of other apps use Android's normal widget system.
+20. **The home activity is disabled while the launcher switch is off.** Switching it off hands the home screen back to One UI Home without a visit to settings.
