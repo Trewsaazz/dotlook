@@ -52,7 +52,7 @@ object Glyphs {
     fun drawDots(canvas: Canvas, name: String, x: Float, y: Float, size: Float, paint: Paint, fill: Float, cells: Int = 18) {
         val pitch = size / cells
         sample(name, cells).forEachIndexed { i, lit ->
-            if (lit) canvas.drawCircle(x + (i % cells + 0.5f) * pitch, y + (i / cells + 0.5f) * pitch, pitch * fill / 2, paint)
+            if (lit) canvas.dot(x + (i % cells + 0.5f) * pitch, y + (i / cells + 0.5f) * pitch, pitch * fill / 2, paint)
         }
     }
 

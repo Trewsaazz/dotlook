@@ -872,3 +872,175 @@ no_panel | Removing Samsung's panel and status bar – DotLook draws its own abo
 no_radios | Wi-Fi, data and Bluetooth with one tap – with Shizuku, or the system page opens | Wi-Fi, datos y Bluetooth con un toque – con Shizuku, o se abre la página del sistema
 no_glyph | Real light strips on the back – light around the screen and slow flash patterns | Luces reales en la parte trasera – luz alrededor de la pantalla y patrones lentos del flash
 no_wall | Reading your current wallpaper – DotLook asks you for the picture | Leer tu fondo actual – DotLook te pide la imagen
+# more options, version 1.1
+size | Size | Tamaño
+gap | Space between | Espacio entre elementos
+color | Colour | Color
+colors | Colours | Colores
+own | Own | Propio
+accent | Accent | Acento
+white | White | Blanco
+thin | Thin | Fino
+hue | hue | tono
+strength | strength | intensidad
+own_color | Your own accent colour | Tu propio color de acento
+c_cyan | Cyan | Cian
+c_violet | Violet | Violeta
+c_pink | Pink | Rosa
+c_lime | Lime | Lima
+c_mint | Mint | Menta
+c_amber | Amber | Ámbar
+dot_shape | Shape of the dots | Forma de los puntos
+shape_look | Normal | Normal
+shape_round | Round | Redondo
+shape_square | Square | Cuadrado
+shape_diamond | Diamond | Rombo
+shape_plus | Plus | Cruz
+shape_dash | Dash | Guion
+look_display | Display effects | Efectos de pantalla
+look_glow | Glow of numbers | Brillo de los números
+look_ghost | Unlit dots | Puntos apagados
+look_ghost_sum | Shows the empty dots behind numbers, like an old display | Muestra los puntos vacíos tras los números, como una pantalla antigua
+look_backdrop | Page background | Fondo de las páginas
+look_aura | Colour glow behind pages | Resplandor de color tras las páginas
+look_outline | Outline of cards | Contorno de las tarjetas
+back_cross | Crosses | Cruces
+back_scan | Scan lines | Líneas de barrido
+styles | Styles | Estilos
+styles_sum | Complete looks in one tap | Aspectos completos con un toque
+styles_how | A style changes colours, dots, glass, clocks and keys together. It never switches features on or off. | Un estilo cambia a la vez colores, puntos, cristal, relojes y teclas. Nunca activa ni desactiva funciones.
+styles_undo | Back to my own look | Volver a mi aspecto
+st_original | Original | Original
+st_original_sum | DotLook as it was on the first day | DotLook como el primer día
+st_liquid | Liquid glass | Cristal líquido
+st_liquid_sum | Clear glass that bends the light, blue glow | Cristal transparente que curva la luz, resplandor azul
+st_frost | Frost | Escarcha
+st_frost_sum | Bright, milky glass | Cristal claro y esmerilado
+st_terminal | Terminal | Terminal
+st_terminal_sum | Green pixels on black, binary clock | Píxeles verdes sobre negro, reloj binario
+st_blueprint | Blueprint | Plano
+st_blueprint_sum | Thin lines and crosses, cyan | Líneas finas y cruces, cian
+st_neon | Neon | Neón
+st_neon_sum | Glowing numbers, tinted glass, colourful edge light | Números brillantes, cristal teñido, luz de colores en los bordes
+st_paper | Paper | Papel
+st_paper_sum | Light, calm, fine dots | Claro, tranquilo, puntos finos
+glass | Glass | Cristal
+glass_sum | Frosted, clear or liquid surfaces | Superficies esmeriladas, transparentes o líquidas
+glass_how | Turns cards, tiles, popups and folders into glass. Off keeps the plain surfaces. | Convierte tarjetas, controles, avisos y carpetas en cristal. Desactivado mantiene las superficies lisas.
+gl_frosted | Frosted | Esmerilado
+gl_clear | Clear | Transparente
+gl_liquid | Liquid | Líquido
+gl_tint | Tint | Tinte
+gl_bend | Bending at the edges | Curvatura en los bordes
+gl_rim | Light on the rim | Luz en el borde
+gl_blur | Blur behind | Desenfoque de fondo
+gl_no_blur | The phone has blur switched off right now, for example in power saving mode. The glass uses more tint instead. | El teléfono tiene el desenfoque desactivado ahora, por ejemplo en ahorro de energía. El cristal usa más tinte.
+gl_neutral | Neutral | Neutro
+gl_cool | Cool | Frío
+gl_warm | Warm | Cálido
+gl_tilt | Light follows the phone | La luz sigue al teléfono
+gl_tilt_sum | The rim moves when you tilt it. Uses the motion sensor only while glass is visible | El borde se mueve al inclinarlo. Usa el sensor solo mientras se ve el cristal
+gl_texture | Dots inside the glass | Puntos dentro del cristal
+gl_where | Where to use it | Dónde usarlo
+gl_panel_sum | Also the power menu | También el menú de apagado
+gl_popups | Popups and volume | Avisos y volumen
+gl_popups_sum | Charging, notifications and the navigation pill too | También carga, notificaciones y barra de navegación
+gl_home_sum | Dock, folders and app drawer | Dock, carpetas y cajón de apps
+gl_app | Pages of DotLook | Páginas de DotLook
+gl_app_sum | Settings and tools | Ajustes y herramientas
+gl_need_back | Glass shows best over a pattern or a glow. Choose one here | El cristal luce más sobre un patrón o un resplandor. Elige uno aquí
+gl_contrast | High contrast is on, so glass stays off. | El alto contraste está activado, así que el cristal queda desactivado.
+gl_limits | Real bending works on DotLook's own pages. Over other apps Android only allows blur, and small popups get tint without blur. | La curvatura real funciona en las páginas de DotLook. Sobre otras apps Android solo permite desenfoque, y los avisos pequeños llevan tinte sin desenfoque.
+# overlays
+size_normal | Normal | Normal
+size_large | Large | Grande
+side | Side | Lado
+side_left | Left | Izquierda
+side_right | Right | Derecha
+thickness | Thickness | Grosor
+visible | Visibility | Visibilidad
+tile_shape | Shape of the tiles | Forma de los controles
+tile_names | Names on small tiles | Nombres en los controles pequeños
+tile_accent | Active tiles in the accent colour | Controles activos en color de acento
+tile_dots | Tile symbols in dots | Símbolos en puntos
+panel_sliders | Brightness and volume sliders | Barras de brillo y volumen
+panel_media | Music controls | Controles de música
+popup_bottom | Show at the bottom | Mostrar abajo
+bar_seconds | Seconds | Segundos
+bar_seconds_sum | Draws once a second, so it uses a little more battery | Se dibuja cada segundo, así que gasta algo más de batería
+bar_accent | Clock in the accent colour | Reloj en color de acento
+bar_max | Most icons shown | Máximo de iconos
+bar_battery_style | Battery style | Estilo de la batería
+bar_black | Always black | Siempre negra
+bar_straight | Straight ends | Extremos rectos
+bat_number | Number | Número
+bat_percent | Percent | Porcentaje
+bat_cell | Battery | Pila
+vol_bar | Bar | Barra
+vol_wedge | Wedge | Cuña
+vol_place | Higher or lower | Más arriba o más abajo
+vol_number | Show the number | Mostrar el número
+vol_seconds | Stays for | Permanece
+charge_time | Time until full | Tiempo hasta completar la carga
+charge_time_sum | As soon as Android can estimate it | En cuanto Android pueda calcularlo
+charge_left | Full in %s | Completa en %s
+low_level | First warning at | Primer aviso al
+power_grid | Large round buttons | Botones redondos grandes
+pill_line | Line | Línea
+pill_dashes | Dashes | Guiones
+pill_single | One dot | Un punto
+pill_plate | Background | Fondo
+pill_accent | Accent in the middle | Acento en el centro
+edge_show | Visibility of the handles | Visibilidad de los tiradores
+ck_style | Clock style | Estilo del reloj
+ck_line | Line | Línea
+ck_stack | Stacked | Apilado
+ck_dial | Dial | Esfera
+ck_ring | Ring | Anillo
+ck_grid | Minute grid | Cuadrícula de minutos
+ck_binary | Binary | Binario
+ck_accent | Minutes in the accent colour | Minutos en color de acento
+# home, light, keyboard, wallpapers
+indicator | Page indicator | Indicador de página
+dock_plate | Plate behind the dock | Placa tras el dock
+lattice | Dots at the grid corners | Puntos en las esquinas de la cuadrícula
+home_dim | Dim the wallpaper | Oscurecer el fondo
+home_margin | Side margins | Márgenes laterales
+label_size | Label size | Tamaño de los nombres
+label_dots | Labels in dots | Nombres en puntos
+folder_round | Round folders | Carpetas redondas
+folder_cols | Columns in folders | Columnas en las carpetas
+spectrum | Spectrum | Espectro
+repeats | Repeats | Repeticiones
+halo | Soft halo | Halo suave
+pt_scan | Scan | Barrido
+pt_orbit | Orbit | Órbita
+pt_fill | Fill | Relleno
+pt_cross | Cross | Cruz
+pt_breathe | Breathe | Respiración
+pt_comet | Comet | Cometa
+kb_style | Key style | Estilo de las teclas
+kb_filled | Filled | Rellenas
+kb_flat | Flat | Planas
+kb_accent | Enter key in the accent colour | Tecla Intro en color de acento
+wall_grid | Dots per row | Puntos por fila
+w_circuit | Circuit | Circuito
+w_radar | Radar | Radar
+w_terminal | Terminal | Terminal
+w_topo | Contours | Curvas de nivel
+w_helix | Helix | Hélice
+w_stars | Stars | Estrellas
+w_code | Code | Código
+w_tunnel | Tunnel | Túnel
+w_lens | Glass balls | Bolas de cristal
+w_drops | Liquid | Líquido
+w_levels | Levels | Niveles
+wc_theme | Like the app | Como la app
+wc_black | Black | Negro
+wc_paper | Paper | Papel
+wc_accent | Accent | Acento
+wc_tint | Accent on black | Acento sobre negro
+wc_blueprint | Blueprint | Plano
+wc_amber | Amber | Ámbar
+wc_phosphor | Phosphor | Fósforo
+wc_ice | Ice | Hielo

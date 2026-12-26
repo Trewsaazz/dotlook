@@ -1,5 +1,6 @@
 package com.trew.dotlook.design
 
+import androidx.compose.ui.semantics.selected
 import android.graphics.Paint
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -120,7 +121,7 @@ fun MatrixText(
     height: Dp,
     modifier: Modifier = Modifier,
     color: Color = Dot.look.text,
-    showOff: Boolean = false,
+    showOff: Boolean = Dot.look.ghost,
     label: String = text,
 ) {
     val look = Dot.look
@@ -165,7 +166,7 @@ fun Modifier.press(
 
 @Composable
 fun DotCard(modifier: Modifier = Modifier, color: Color = Dot.look.surface, padding: Int = 18, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().clip(Dot.look.shape()).background(color).padding(Dot.look.space(padding)),
+    Column(modifier.fillMaxWidth().sheet(color).padding(Dot.look.space(padding)),
         verticalArrangement = Arrangement.spacedBy(6.dp), content = content)
 }
 
@@ -181,7 +182,7 @@ fun DotScreen(
     val look = Dot.look
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val dir = LocalLayoutDirection.current
-    Column(Modifier.fillMaxSize().background(look.background), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().backdrop(), horizontalAlignment = Alignment.CenterHorizontally) {
         LazyColumn(
             Modifier.weight(1f).widthIn(max = 720.dp).fillMaxWidth(),
             contentPadding = PaddingValues(
@@ -214,9 +215,13 @@ fun DotScreen(
 fun DotDialog(onDismiss: () -> Unit, title: String? = null, content: @Composable ColumnScope.() -> Unit) {
     val look = Dot.look
     Dialog(onDismiss) {
+        val window = (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+        val blur = look.glass?.takeIf { it.blurs && !it.solid }?.blur ?: 0
+        androidx.compose.runtime.LaunchedEffect(window, blur) {
+            if (window != null && blur > 0) { window.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND); window.attributes = window.attributes.also { it.blurBehindRadius = blur } }
+        }
         Column(
-            Modifier.widthIn(max = 480.dp).fillMaxWidth().clip(look.shape()).background(look.surface)
-                .border(1.dp, look.line, look.shape()).verticalScroll(rememberScrollState()).padding(look.space(22)),
+            Modifier.widthIn(max = 480.dp).fillMaxWidth().sheet(outline = true).verticalScroll(rememberScrollState()).padding(look.space(22)),
             verticalArrangement = Arrangement.spacedBy(look.space(14)),
         ) {
             if (title != null) DotText(title, Modifier.semantics { heading() }, Type.title)
@@ -338,9 +343,9 @@ fun DotSlider(
         for (i in 0 until dots) {
             val on = i <= lit + 0.01f
             val head = i == lit.roundToInt()
-            drawCircle(
+            dot(
                 color = if (head) look.accent else if (on) look.text else look.line,
-                radius = if (head) gap * 0.48f.coerceAtMost(size.height / gap / 2) else gap * 0.42f * look.dot,
+                r = if (head) gap * 0.48f.coerceAtMost(size.height / gap / 2) else gap * 0.42f * look.dot,
                 center = Offset(gap * (i + 0.5f), size.height / 2),
             )
         }
@@ -425,7 +430,7 @@ fun DotMeter(part: Float, modifier: Modifier = Modifier, dots: Int = 20, color: 
     val look = Dot.look
     Canvas(modifier.fillMaxWidth().height(10.dp)) {
         val gap = size.width / dots
-        for (i in 0 until dots) drawCircle(
+        for (i in 0 until dots) dot(
             if (i < part * dots) color else look.line, minOf(gap, size.height) / 2 * look.dot, Offset(gap * (i + 0.5f), size.height / 2),
         )
     }
@@ -441,7 +446,7 @@ fun DotRing(part: Float, modifier: Modifier = Modifier, dots: Int = 48, color: C
             val dot = (Math.PI * r / dots).toFloat() * 0.8f * look.dot
             for (i in 0 until dots) {
                 val a = Math.toRadians(i * 360.0 / dots - 90)
-                drawCircle(if (i < part * dots) color else look.line, dot, center + Offset((r * Math.cos(a)).toFloat(), (r * Math.sin(a)).toFloat()))
+                dot(if (i < part * dots) color else look.line, dot, center + Offset((r * Math.cos(a)).toFloat(), (r * Math.sin(a)).toFloat()))
             }
         }
         content()
@@ -460,7 +465,7 @@ fun DotRow(
 ) {
     val look = Dot.look
     Row(
-        modifier.fillMaxWidth().clip(look.shape()).background(look.surface).heightIn(min = 64.dp)
+        modifier.fillMaxWidth().sheet().heightIn(min = 64.dp)
             .padding(horizontal = look.space(18), vertical = look.space(13)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -505,6 +510,49 @@ fun <T : Any> PrefChoice(title: String, pref: Pref<T>, options: List<Pair<T, Str
         DotText(title, style = Type.strong)
         Spacer(Modifier.height(10.dp))
         DotSegmented(options, value) { store.put(pref, it) }
+    }
+}
+
+/** Like [PrefChoice], for more options than fit side by side. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun <T : Any> PrefPick(title: String, pref: Pref<T>, options: List<Pair<T, String>>) {
+    val store = rememberSettings()
+    val value by pref.asState()
+    DotCard {
+        DotText(title, style = Type.strong)
+        androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 6.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+            for ((v, text) in options) DotChip(text, v == value) { store.put(pref, v) }
+        }
+    }
+}
+
+/** Every colour of the hue circle in one strip. Tap or drag to choose. [strong] goes from pale to full. */
+@Composable
+fun HueCard(title: String, color: Int, onChange: (Int) -> Unit) {
+    val now = remember(color) { FloatArray(3).also { android.graphics.Color.colorToHSV(color, it) } }
+    var hue by remember { androidx.compose.runtime.mutableFloatStateOf(now[0]) }
+    var strong by remember { androidx.compose.runtime.mutableFloatStateOf(((now[1] - 0.25f) / 0.7f).coerceIn(0f, 1f)) }
+    val change by rememberUpdatedState(onChange)
+    val strips = remember(hue) { listOf(List(36) { Color(Look.hue(it * 10f, 1f)) }, List(24) { Color(Look.hue(hue, it / 23f)) }) }
+    DotCard {
+        DotText(title, style = Type.strong)
+        strips.forEachIndexed { row, colors ->
+            val part = if (row == 0) hue / 360f else strong
+            val label = title + " " + stringResource(if (row == 0) Core.string.hue else Core.string.strength)
+            fun set(p: Float) { if (row == 0) hue = p * 359f else strong = p; change(Look.hue(hue, strong)) }
+            val latest by rememberUpdatedState(::set)
+            Canvas(Modifier.fillMaxWidth().height(40.dp).semantics {
+                contentDescription = label; stateDescription = "${(part * 100).roundToInt()} %"; progressBarRangeInfo = ProgressBarRangeInfo(part, 0f..1f); setProgress { latest(it.coerceIn(0f, 1f)); true }
+            }.pointerInput(row) {
+                fun at(x: Float) = latest((x / size.width).coerceIn(0f, 1f))
+                awaitEachGesture { val down = awaitFirstDown(); at(down.position.x); horizontalDrag(down.id) { at(it.position.x); it.consume() } }
+            }) {
+                val gap = size.width / colors.size
+                val at = (part * (colors.size - 1)).roundToInt()
+                colors.forEachIndexed { i, c -> dot(c, if (i == at) minOf(gap * 0.9f, size.height / 2) else gap * 0.36f, Offset(gap * (i + 0.5f), size.height / 2)) }
+            }
+        }
     }
 }
 
@@ -577,3 +625,15 @@ fun RowScope.DayDot(short: String, full: String, on: Boolean, onClick: () -> Uni
 
 /** Gives a drawn switch inside a larger card its own name for TalkBack. */
 fun Modifier.semanticsLabel(label: String, on: Boolean): Modifier = semantics { contentDescription = label; toggleableState = ToggleableState(on) }
+
+/** Round colour button. */
+@Composable
+fun Swatch(color: Color, label: String, on: Boolean, onClick: () -> Unit) = Box(
+    Modifier.press(onClick = onClick).size(44.dp).clip(CircleShape).border(if (on) 3.dp else 1.dp, if (on) Dot.look.text else Dot.look.line, CircleShape)
+        .padding(7.dp).clip(CircleShape).background(color).semantics { contentDescription = label; selected = on },
+)
+
+/** Name of one of [Look.ACCENTS]. */
+@Composable
+fun accentName(i: Int) = stringResource(listOf(Core.string.c_red, Core.string.c_orange, Core.string.c_yellow, Core.string.c_green, Core.string.c_blue, Core.string.c_mono,
+    Core.string.c_cyan, Core.string.c_violet, Core.string.c_pink, Core.string.c_lime, Core.string.c_mint, Core.string.c_amber)[i])

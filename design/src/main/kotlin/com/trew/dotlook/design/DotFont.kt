@@ -41,12 +41,16 @@ object DotFont {
     fun draw(canvas: Canvas, text: String, x: Float, y: Float, pitch: Float, fill: Float, on: Paint, off: Paint? = null) {
         val r = pitch * fill / 2
         var left = x
+        val glow = Dots.glow
+        // A wide, faint dot under each lit one: much cheaper than a real blur and it also works in widgets.
+        val halo = if (glow > 0f) Paint(on).apply { alpha = (on.alpha * 0.22f * glow).toInt() } else null
         for (c in text) {
             get(c)?.let { ch ->
                 ch.rows.forEachIndexed { j, row ->
                     row.forEachIndexed { i, lit ->
                         val paint = if (lit) on else off
-                        if (paint != null) canvas.drawCircle(left + (i + 0.5f) * pitch, y + (j + 0.5f) * pitch, r, paint)
+                        if (lit && halo != null) canvas.drawCircle(left + (i + 0.5f) * pitch, y + (j + 0.5f) * pitch, r * 2.1f, halo)
+                        if (paint != null) canvas.dot(left + (i + 0.5f) * pitch, y + (j + 0.5f) * pitch, r, paint)
                     }
                 }
             }

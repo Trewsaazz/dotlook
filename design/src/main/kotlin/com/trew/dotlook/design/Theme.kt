@@ -54,20 +54,28 @@ class DotLookValues(
     private val radius: Int,
     val opacity: Float,
     private val motion: Float,
+    val ghost: Boolean = false,
+    val backdrop: Int = 0,
+    val glow: Float = 0f,
+    val outline: Int = 0,
+    /** Null where surfaces are plain colours. */
+    val glass: Glass? = null,
 ) {
     val background = Color(palette.background)
     val surface = Color(palette.surface)
-    val raised = Color(palette.raised)
+    val raised = Color(palette.raised).let { if (glass == null) it else it.copy(alpha = 0.6f) } // buttons on glass let it through
     val line = Color(palette.line)
     val text = Color(palette.text)
-    val dim = Color(palette.dim)
+    /** Over other apps the background can be any brightness, so secondary text moves closer to the main colour there. */
+    val dim = Color(palette.dim).let { if (glass == null || glass.solid) it else androidx.compose.ui.graphics.lerp(it, text, 0.6f) }
     val accent = Color(palette.accent)
 
     /** Spacing that follows the density setting. */
     fun space(dp: Int): Dp = (dp * density).dp
 
     /** Corner radius that follows the radius setting; [scale] makes inner corners smaller than outer ones. */
-    fun shape(scale: Float = 1f): Shape = RoundedCornerShape((radius * scale).dp)
+    fun shape(scale: Float = 1f): Shape = RoundedCornerShape(radius(scale))
+    fun radius(scale: Float = 1f): Dp = (radius * scale).dp
 
     /** Precise, mechanical easing: quick start, no bounce. */
     fun <T> move(ms: Int = 220): FiniteAnimationSpec<T> =
@@ -82,7 +90,7 @@ object Dot {
 }
 
 @Composable
-fun DotTheme(forceDark: Boolean = false, content: @Composable () -> Unit) {
+fun DotTheme(forceDark: Boolean = false, place: GlassPlace = GlassPlace.APP, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val theme by Look.THEME.asState()
     val accent by Look.ACCENT.asState()
@@ -96,11 +104,31 @@ fun DotTheme(forceDark: Boolean = false, content: @Composable () -> Unit) {
     val contrast = wanted || LocalContext.current.getSystemService(android.app.UiModeManager::class.java).contrast > 0.3f
     val dark = forceDark || if (theme == Look.AUTO) isSystemInDarkTheme() else theme != Look.LIGHT
     remember(context) { DotFont.load(context); Glyphs.load(context); true }
-    val look = remember(dark, theme, accent, dot, density, radius, opacity, motion, contrast) {
+    val ghost by Look.GHOST.asState(); val backdrop by Look.BACKDROP.asState(); val aura by Look.AURA.asState(); val outline by Look.OUTLINE.asState()
+    val glass = rememberGlass(place, Look.palette(dark, theme == Look.OLED, accent, contrast), contrast)
+    val look = remember(dark, theme, accent, dot, density, radius, opacity, motion, contrast, ghost, backdrop, aura, outline, glass) {
         DotLookValues(
             Look.palette(dark, theme == Look.OLED, accent, contrast), dot, density, radius, opacity,
-            if (Look.reducedMotion(context)) 0f else motion,
+            if (Look.reducedMotion(context)) 0f else motion, ghost, backdrop, aura, outline, glass,
         )
     }
     CompositionLocalProvider(LocalLook provides look, content = content)
+}
+
+/** High contrast wins over glass: see-through surfaces are the opposite of what it is for. */
+@Composable
+private fun rememberGlass(place: GlassPlace, palette: Palette, contrast: Boolean): Glass? {
+    val style by Look.GLASS.asState(); val here by Look.glassIn(place).asState()
+    val on = style != Glass.OFF && (here || place == GlassPlace.SAMPLE) && place != GlassPlace.PLAIN && !contrast
+    val tilt by Look.GLASS_TILT.asState()
+    val context = LocalContext.current
+    val light = rememberLight(on && tilt && !Look.reducedMotion(context))
+    val tint by Look.GLASS_TINT.asState(); val bend by Look.GLASS_BEND.asState(); val rim by Look.GLASS_RIM.asState(); val blur by Look.GLASS_BLUR.asState()
+    val color by Look.GLASS_COLOR.asState(); val texture by Look.GLASS_TEXTURE.asState()
+    return remember(on, style, tint, bend, rim, blur, color, texture, palette, place) {
+        if (!on) return@remember null
+        val m = Glass.mix(style, tint, bend)
+        Glass(m[0], rim, m[1], m[2], m[3], texture, when (color) { 1 -> Color(palette.accent); 2 -> Color(0xFF4C8DFF); 3 -> Color(0xFFFFA25C); else -> Color.Unspecified },
+            solid = place == GlassPlace.APP, blurs = (place == GlassPlace.PANEL || place == GlassPlace.HOME || place == GlassPlace.SAMPLE) && blur > 0 && context.canBlur(), blur, light)
+    }
 }
