@@ -91,7 +91,9 @@ fun DotTheme(forceDark: Boolean = false, content: @Composable () -> Unit) {
     val radius by Look.RADIUS.asState()
     val opacity by Look.OPACITY.asState()
     val motion by Look.MOTION.asState()
-    val contrast by Look.CONTRAST.asState()
+    val wanted by Look.CONTRAST.asState()
+    // The phone's own contrast setting counts too. Android changes the configuration when it changes.
+    val contrast = wanted || LocalContext.current.getSystemService(android.app.UiModeManager::class.java).contrast > 0.3f
     val dark = forceDark || if (theme == Look.AUTO) isSystemInDarkTheme() else theme != Look.LIGHT
     remember(context) { DotFont.load(context); Glyphs.load(context); true }
     val look = remember(dark, theme, accent, dot, density, radius, opacity, motion, contrast) {

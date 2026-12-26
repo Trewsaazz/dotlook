@@ -23,6 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.trew.dotlook.core.AppScope
 import com.trew.dotlook.core.DeviceInfo
@@ -117,14 +120,15 @@ class EdgeLight(private val context: Context, private val scope: CoroutineScope)
                 val time by rememberClock(remember { Look.reducedMotion(context) })
                 Canvas(Modifier.fillMaxSize()) {
                     val t = time
-                    lights(place, 3f * size, color, hole) { turn ->
+                    // Nothing is drawn in the top right corner: Android shows camera, microphone and location use there.
+                    clipRect(this.size.width - 110.dp.toPx(), 0f, this.size.width, 40.dp.toPx(), ClipOp.Difference) { lights(place, 3f * size, color, hole) { turn ->
                         when (s.signal.occasion) {
                             // Fills up clockwise to the level, then fades.
                             Occasion.CHARGING, Occasion.VOLUME -> if (turn <= s.signal.level * min(1f, t / 500f)) min(1f, (FILL_MS - t) / 400f).coerceAtLeast(0f) else 0f
                             Occasion.MUSIC -> 0.15f + 0.45f * s.pattern.light(zone(turn), t / 2)
                             else -> s.pattern.light(zone(turn), t)
                         }
-                    }
+                    } }
                 }
             }
         }

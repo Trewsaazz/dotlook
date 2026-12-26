@@ -18,6 +18,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.ZoneId
 import com.trew.dotlook.core.R as Core
 
@@ -57,8 +58,8 @@ fun CaptureApp(onBack: () -> Unit) {
         val now = LocalDateTime.now()
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DotChip("10 min", false) { at(now.plusMinutes(10)) }; DotChip("1 h", false) { at(now.plusHours(1)) }
-            if (now.hour < 19) DotChip(stringResource(Core.string.tonight), false) { at(LocalDate.now().atTime(20, 0)) }
-            DotChip(stringResource(Core.string.tomorrow_9), false) { at(LocalDate.now().plusDays(1).atTime(9, 0)) }
+            if (now.hour < 19) DotChip(stringResource(Core.string.tonight, LocalTime.of(20, 0).format(context.timeFormat())), false) { at(LocalDate.now().atTime(20, 0)) }
+            DotChip(stringResource(Core.string.tomorrow_9, LocalTime.of(9, 0).run { "${format(context.timeFormat())} ${context.amPm(this)}".trim() }), false) { at(LocalDate.now().plusDays(1).atTime(9, 0)) }
         }
         TimeEditor(minute) { minute = it }
         DotButton(stringResource(Core.string.save), Modifier.fillMaxWidth(), "check") { val t = LocalDate.now().atTime(minute / 60, minute % 60); at(if (t > LocalDateTime.now()) t else t.plusDays(1)) }

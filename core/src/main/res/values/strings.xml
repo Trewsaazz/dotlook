@@ -717,8 +717,8 @@
     <string name="capture_hint">What do you want to keep?</string>
     <string name="capture_shot">Closes this page first</string>
     <string name="camera">Camera</string>
-    <string name="tonight">Tonight, 20:00</string>
-    <string name="tomorrow_9">Tomorrow, 9:00</string>
+    <string name="tonight">Tonight, %1$s</string>
+    <string name="tomorrow_9">Tomorrow, %1$s</string>
     <string name="share">Share</string>
     <string name="keyboard">DotLook keyboard</string>
     <string name="kb_about">A plain dot-matrix keyboard for Spanish and English. It works without internet and never saves or logs what you type. It has no word suggestions or autocorrect: for those, keep the Samsung keyboard.</string>

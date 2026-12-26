@@ -40,3 +40,13 @@
 35. **Tools are one activity with aliases.** "Show tools as separate apps" only switches the aliases on, so there is no second app to
     install, update or remove.
 36. **A note gets its number when it is opened, not when it is saved**, so rotating the phone in the middle cannot save it twice.
+37. **A front window that cannot be read counts as private.** Android 17 hides permission dialogs from accessibility services, so
+    their name is never known. Found by testing: the status bar stayed visible over them. An app that is just starting gets
+    0.3 seconds to become readable, otherwise the bar would blink at every start.
+38. **"Transform my phone" uses the same list as the "Full" mode**, plus wallpaper and sounds. One list, one undo. It never switches
+    on the rear flash, monochrome, weather or automation.
+39. **Battery use is described, not invented.** Android does not tell an app its own consumption. The page shows measured processor
+    time and memory, says why each feature costs something, and links to the phone's own battery page.
+40. **The edge light leaves out the top right corner**, for the same reason as the status bar.
+41. **Without a private key, release builds are signed with the debug key**, so `assembleRelease` always gives an installable APK.
+    `docs/RELEASE.md` explains the limits and how to make a key.

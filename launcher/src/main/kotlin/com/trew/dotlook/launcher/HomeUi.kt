@@ -340,10 +340,11 @@ private fun Pages(modifier: Modifier, activity: LauncherActivity, l: Layout, all
                     3 -> { rotationY = -away * 40f; cameraDistance = 16 * density }
                 }
             }) {
+                val seen by remember(page) { derivedStateOf { pager.currentPage == page || pager.isScrollInProgress } }
                 val cw = maxWidth / l.cols; val ch = maxHeight / l.rows
                 l.items.filter { it.page == page }.forEach { item ->
                     key(item.id) {
-                        Box(Modifier.offset(cw * item.x, ch * item.y).size(cw * item.w, ch * item.h), Alignment.Center) { Placed(activity, item, all, cw * item.w, ch * item.h, textColor, !landscape) }
+                        Box(Modifier.offset(cw * item.x, ch * item.y).size(cw * item.w, ch * item.h), Alignment.Center) { Placed(activity, item, all, cw * item.w, ch * item.h, textColor, !landscape, seen) }
                         if (state.resizing == item.id) ResizeFrame(activity, l, item, cw, ch)
                     }
                 }
@@ -373,7 +374,7 @@ private fun Dock(activity: LauncherActivity, l: Layout, all: List<App>, textColo
 }
 
 @Composable
-private fun Placed(activity: LauncherActivity, item: Item, all: List<App>, w: Dp, h: Dp, textColor: Color, labelRoom: Boolean) {
+private fun Placed(activity: LauncherActivity, item: Item, all: List<App>, w: Dp, h: Dp, textColor: Color, labelRoom: Boolean, seen: Boolean = true) {
     val state = activity.home
     val hit = Hit.Placed(item.id)
     ForgetArea(state, hit)
@@ -402,6 +403,7 @@ private fun Placed(activity: LauncherActivity, item: Item, all: List<App>, w: Dp
         Kind.FACE -> Face(activity, item, m.fillMaxSize().padding(5.dp), w - 10.dp, h - 10.dp)
         Kind.WIDGET -> AndroidView({ c -> activity.widgetView(item.widget) ?: FrameLayout(c) }, m.fillMaxSize().padding(5.dp)) { v ->
             v.tag = "item${item.id}"
+            v.visibility = if (seen) View.VISIBLE else View.INVISIBLE // a clock on a page nobody sees must not tick
             (v as? android.appwidget.AppWidgetHostView)?.updateAppWidgetSize(Bundle(), listOf(SizeF(w.value - 10, h.value - 10)))
         }
     }

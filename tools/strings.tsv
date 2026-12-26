@@ -734,8 +734,8 @@ gallery_mono | Show in black and white | Mostrar en blanco y negro
 capture_hint | What do you want to keep? | ¿Qué quieres guardar?
 capture_shot | Closes this page first | Antes cierra esta página
 camera | Camera | Cámara
-tonight | Tonight, 20:00 | Esta noche, 20:00
-tomorrow_9 | Tomorrow, 9:00 | Mañana, 9:00
+tonight | Tonight, %1$s | Esta noche, %1$s
+tomorrow_9 | Tomorrow, %1$s | Mañana, %1$s
 share | Share | Compartir
 keyboard | DotLook keyboard | Teclado DotLook
 kb_about | A plain dot-matrix keyboard for Spanish and English. It works without internet and never saves or logs what you type. It has no word suggestions or autocorrect: for those, keep the Samsung keyboard. | Un teclado sencillo de puntos para español e inglés. Funciona sin internet y nunca guarda ni registra lo que escribes. No sugiere palabras ni corrige: para eso, sigue con el teclado de Samsung.

@@ -45,7 +45,8 @@ Nothing OS inspired look, and reverts cleanly. It is a finished product, not a d
 .\g.ps1 :app:assembleDebug            # PowerShell; ./g.sh in Git Bash. Uses Android Studio's bundled JDK
 .\g.ps1 testDebugUnitTest             # unit tests
 .\g.ps1 :app:lintDebug                # lint for all modules
-.\g.ps1 :app:connectedDebugAndroidTest
+.\g.ps1 :app:assembleRelease           # R8 build; signed with the debug key unless keystore.properties exists
+# UI tests: install the androidTest APK and use `am instrument` (TESTING.md). connectedAndroidTest uninstalls the app and its journal
 node tools/strings.mjs                # tools/strings.tsv -> values/ and values-es/ strings.xml
 node tools/glyphs.mjs                 # tools/glyphs.txt + iconmap.txt -> icon assets, drawables, appfilter.xml
 ```

@@ -717,8 +717,8 @@
     <string name="capture_hint">¿Qué quieres guardar?</string>
     <string name="capture_shot">Antes cierra esta página</string>
     <string name="camera">Cámara</string>
-    <string name="tonight">Esta noche, 20:00</string>
-    <string name="tomorrow_9">Mañana, 9:00</string>
+    <string name="tonight">Esta noche, %1$s</string>
+    <string name="tomorrow_9">Mañana, %1$s</string>
     <string name="share">Compartir</string>
     <string name="keyboard">Teclado DotLook</string>
     <string name="kb_about">Un teclado sencillo de puntos para español e inglés. Funciona sin internet y nunca guarda ni registra lo que escribes. No sugiere palabras ni corrige: para eso, sigue con el teclado de Samsung.</string>

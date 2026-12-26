@@ -20,7 +20,7 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 | [x] | D2 | Dot-matrix renderer and glyph set | Numbers, letters, Spanish characters render at any dot size | D1 | - | low | built (emulator) |
 | [x] | D3 | Components and hidden gallery | Gallery shows every component | D1 | - | low | built (emulator) |
 | [x] | D4 | Haptics and interface sounds | Switchable, respect system silent state | D1 | - | low | built (emulator) |
-| [ ] | D5 | Reduced motion, TalkBack, large text, contrast | Font scale 2.0 usable, labels present | D1 | - | med | in progress |
+| [x] | D5 | Reduced motion, TalkBack, large text, contrast | Font scale 2.0 usable, labels present | D1 | - | med | built (emulator) |
 | [x] | R1 | Change journal | No change happens without a stored original | P0 | - | high | built (emulator) |
 | [x] | R2 | Revert one, category, all; read back | Result screen lists restored and failed | R1 | - | high | built (emulator) |
 | [x] | R3 | Backup export and PowerShell ADB script | Script restores with app removed | R1 | - | high | built (emulator) |
@@ -146,12 +146,12 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 
 | | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
 |---|---|---|---|---|---|---|---|
-| [ ] | M2 | Onboarding, Transform with summary, before/after, preview | Every change listed first | all | - | med | todo |
-| [ ] | M3 | Permission centre, health check, battery page, compatibility report, search | Real data | M1 | - | low | todo |
-| [ ] | Q1 | Performance | Startup, scrolling, memory measured | all | - | med | todo |
-| [ ] | Q2 | Accessibility and translations | Checked at 2.0 font scale, both languages | all | - | med | todo |
-| [ ] | Q3 | Full revert test | Interrupted change, reboot, update, revoked permission, Shizuku stop | R2 | - | high | todo |
-| [ ] | Q4 | Release build and signing guide | R8 build runs | all | - | med | todo |
+| [x] | M2 | Onboarding, Transform with summary, before/after, preview | Every change listed first | all | - | med | built (emulator) |
+| [x] | M3 | Permission centre, health check, battery page, compatibility report, search | Real data | M1 | - | low | built (emulator) |
+| [x] | Q1 | Performance | Startup, scrolling, memory measured | all | - | med | built (emulator) |
+| [x] | Q2 | Accessibility and translations | Checked at 2.0 font scale, both languages | all | - | med | built (emulator) |
+| [x] | Q3 | Full revert test | Interrupted change, reboot, update, revoked permission, Shizuku stop | R2 | - | high | built (emulator) |
+| [x] | Q4 | Release build and signing guide | R8 build runs | all | - | med | built (emulator) |
 
 ## Ideas for later
 

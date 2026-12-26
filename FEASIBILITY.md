@@ -48,13 +48,16 @@ one `adb` grant · **Good Lock** only Samsung's own tools can do it · **No** im
 | Samsung themes, fabricated overlays | Not included | Not proven on One UI 9 and could not be tested without the phone. |
 | Side button opens Quick capture | API | One UI lets you choose an app for double press (Settings > Advanced features > Side button). The app cannot set it. |
 | Keyboard | API | `InputMethodService`. |
-| Alarms | API | `setAlarmClock` + foreground service + full-screen notification. |
+| Alarms | API | `setAlarmClock` + foreground service + full-screen notification. After a restart they work only once the phone was unlocked, because the app data is encrypted until then. |
 
 ## Android 17 rules that shape the code
 - **Background audio**: sound, audio focus and volume changes need a visible activity or a foreground service with
   while-in-use capability. Failures are silent. Alarms with exact-alarm permission and `USAGE_ALARM` are exempt.
 - **Overlays and accessibility**: sideloaded apps start with "restricted settings". The owner must allow them in
   App info > menu > Allow restricted settings. Advanced Protection mode blocks this kind of service.
+- **Permission dialogs** are invisible to accessibility services that are not certified as accessibility tools. We treat every
+  window we cannot read as private.
+- **Shizuku** gives access only to app processes that start after it. DotLook has a button that restarts it for this.
 - **Large screens** ignore orientation locks when targeting 37, so every screen is resizable.
 
 ## Installing a sideloaded app in 2026 and later
