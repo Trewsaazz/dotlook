@@ -1,6 +1,7 @@
 package com.trew.dotlook.overlays
 
 import android.content.Context
+import android.os.SystemClock
 import android.view.WindowManager.LayoutParams
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -29,6 +30,7 @@ class Panel(private val context: Context, private val scope: CoroutineScope) : O
     private var window: OverlayWindow? = null
     private var settling: Job? = null
     private var app = ""
+    private var shownAt = 0L
 
     override fun start() {
         val m = context.resources.displayMetrics
@@ -46,7 +48,9 @@ class Panel(private val context: Context, private val scope: CoroutineScope) : O
 
     override fun scene(scene: Scene) {
         if (scene.clear && !scene.fullscreen) trigger?.show() else trigger?.hide()
-        if (window != null && (!scene.clear || app.isNotEmpty() && scene.app != app)) close()
+        // News about an app that opened just before the panel arrives late, and must not close it again.
+        val moved = app.isNotEmpty() && scene.app != app && SystemClock.elapsedRealtime() - shownAt > 1_500
+        if (window != null && (!scene.clear || moved)) close()
         app = scene.app
     }
 
@@ -55,6 +59,7 @@ class Panel(private val context: Context, private val scope: CoroutineScope) : O
     private fun show() {
         settling?.cancel()
         if (window != null) return
+        shownAt = SystemClock.elapsedRealtime()
         // Focusable, because replying to a message needs the keyboard and Back should close the panel.
         // Until the finger lifts it takes neither touches nor focus, otherwise Android would cancel the swipe that opens it.
         val params = OverlayWindow.params(height = LayoutParams.MATCH_PARENT, focusable = true).apply {

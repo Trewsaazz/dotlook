@@ -13,6 +13,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.trew.dotlook.design.DotEmpty
+import com.trew.dotlook.design.DotField
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,6 +62,11 @@ import com.trew.dotlook.core.R as Core
 fun Screen(route: String, nav: Nav, deps: Deps) {
     val arg = route.substringAfter('/', "")
     when (route.substringBefore('/')) {
+        "welcome" -> WelcomeScreen(nav)
+        "transform" -> TransformScreen(nav)
+        "health" -> HealthScreen(nav, deps)
+        "battery" -> BatteryScreen(nav)
+        "compat" -> CompatScreen(nav)
         "category" -> CategoryScreen(Category.valueOf(arg), nav)
         "feature" -> FeatureScreen(Feature.valueOf(arg), nav)
         "saver" -> SaverScreen(nav.back)
@@ -81,16 +90,30 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
 private fun HomeScreen(nav: Nav, deps: Deps) {
     val changes by deps.engine.journal.collectAsStateWithLifecycle(emptyList())
     val open = changes.count { it.status != Status.RESTORED }
+    val context = LocalContext.current; val resources = LocalResources.current
+    var query by rememberSaveable { mutableStateOf("") }
+    val all = remember(resources) { entries(resources::getString) }
+    val found = remember(query, all) { find(all, query) }
     DotScreen(stringResource(Core.string.app_name)) {
         item { SafeModeCard() }
+        item { DotField(query, { query = it }, stringResource(Core.string.search_dotlook), glyph = "search") }
+        if (query.isNotBlank()) {
+            if (found.isEmpty()) item { DotEmpty("search", stringResource(Core.string.search_none)) }
+            found.forEachIndexed { i, e -> item(key = "s$i") { NavRow(e.title, e.summary, e.glyph) { e.open(context, nav) } } }
+            return@DotScreen
+        }
+        item { NavRow(stringResource(Core.string.transform), stringResource(Core.string.transform_sum), "sparkle") { nav.go("transform") } }
         items(Category.entries.size) { i ->
             val c = Category.entries[i]
-            NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go(when (c) { Category.SOUND -> "sounds"; Category.LOOK -> "systemlook"; else -> "category/${c.name}" }) }
+            NavRow(stringResource(c.title), categorySummary(c), c.glyph) { nav.go(c.route) }
         }
         item { NavRow(stringResource(Core.string.widgets), glyph = "widget") { nav.go("widgets") } }
         item { NavRow(stringResource(Core.string.wallpapers), glyph = "wallpaper") { nav.go("wallpapers") } }
         item { NavRow(stringResource(Core.string.icons), glyph = "grid") { nav.go("icons") } }
         item { NavRow(stringResource(Core.string.look), stringResource(Core.string.look_sum), "brush") { nav.go("look") } }
+        item { NavRow(stringResource(Core.string.health), stringResource(Core.string.health_sum), "health") { nav.go("health") } }
+        item { NavRow(stringResource(Core.string.battery_page), stringResource(Core.string.battery_page_sum), "battery") { nav.go("battery") } }
+        item { NavRow(stringResource(Core.string.compat), stringResource(Core.string.compat_sum), "phone") { nav.go("compat") } }
         item { NavRow(stringResource(Core.string.permissions), stringResource(Core.string.permissions_sum), "key") { nav.go("permissions") } }
         item { NavRow(stringResource(Core.string.revert), if (open == 0) stringResource(Core.string.revert_nothing) else stringResource(Core.string.revert_open_n, open), "undo") { nav.go("revert") } }
     }

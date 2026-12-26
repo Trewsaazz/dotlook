@@ -44,7 +44,7 @@ import com.trew.dotlook.core.R as Core
 
 /** Human name of a journal target such as "setting:global:window_animation_scale". */
 @Composable
-private fun Change.label(): String = when {
+internal fun Change.label(): String = when {
     target == "sound:1" -> stringResource(Core.string.t_ringtone)
     target == "sound:2" -> stringResource(Core.string.t_notification)
     target == "sound:4" -> stringResource(Core.string.t_alarm)

@@ -25,6 +25,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -166,7 +167,7 @@ private fun TileButton(p: Placed, s: TileState, modifier: Modifier, onLong: () -
     val back by animateColorAsState(if (s.on) look.text else look.surface, look.move(160), label = "tile")
     val front = if (s.on) look.background else look.text
     val name = stringResource(p.tile.title)
-    Row(modifier.height(62.dp).press(onLongClick = onLong, longLabel = stringResource(Core.string.settings), onClick = onClick).semantics(mergeDescendants = true) { contentDescription = name; stateDescription = s.detail }
+    Row(modifier.height(62.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)).press(onLongClick = onLong, longLabel = stringResource(Core.string.settings), onClick = onClick).semantics(mergeDescendants = true) { contentDescription = name; stateDescription = s.detail }
         .clip(look.shape()).background(back).padding(horizontal = if (p.span > 1) 16.dp else 4.dp), Arrangement.spacedBy(12.dp, if (p.span > 1) Alignment.Start else Alignment.CenterHorizontally), Alignment.CenterVertically) {
         GlyphIcon(s.glyph ?: p.tile.glyph, size = 24.dp, color = front, dots = false)
         if (p.span > 1) Column {

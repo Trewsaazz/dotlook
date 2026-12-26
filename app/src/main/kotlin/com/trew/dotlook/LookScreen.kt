@@ -37,6 +37,7 @@ fun LookScreen(nav: Nav) {
     val store = rememberSettings()
     val accent by Look.ACCENT.asState()
     DotScreen(stringResource(Core.string.look), nav.back) {
+        item { Box(Modifier.fillMaxWidth(), Alignment.Center) { PhonePreview(dotted = true) } }
         item {
             DotCard {
                 MatrixText("20:47", 64.dp, showOff = true)

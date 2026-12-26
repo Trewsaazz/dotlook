@@ -118,25 +118,33 @@ class DotService : AccessibilityService() {
         look.trySend(Unit)
     }
 
-    private fun update() { readScene()?.let { Scenes.now.value = it } }
+    private suspend fun update() { readScene()?.let { Scenes.now.value = it } }
 
     /** For `adb shell dumpsys activity service com.trew.dotlook/.overlays.DotService`. */
     override fun dump(fd: FileDescriptor, writer: PrintWriter, args: Array<out String>?) {
         writer.println("running ${running.map { it.feature }} safe mode ${dotCore.safeMode().isActive()}"); writer.println(Scenes.now.value); writer.println("errors ${guard.errors.value}")
     }
 
-    private fun readScene(): Scene? = try {
+    private suspend fun readScene(): Scene? = try {
         val all = windows
         val apps = all.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
         val front = apps.firstOrNull { it.isActive } ?: apps.maxByOrNull { it.layer }
-        val pkg = front?.root?.packageName?.toString() ?: Scenes.now.value.app
+        // Android hides protected windows, such as permission dialogs, from this service. So a window that cannot be
+        // read counts as private. The splash screen of an app that starts cannot be read either, but it never has the focus.
+        // An app that has just opened gets a moment to become readable, or our bar would blink at every start.
+        val root = front?.run { root ?: run { var r: AccessibilityNodeInfo? = null; var left = 6; while (r == null && isFocused && left-- > 0) { delay(50); r = root }; r } }
+        val hidden = root == null && front?.isFocused == true
+        val pkg = root?.packageName?.toString() ?: Scenes.now.value.app
         val dialog = all.any { it.type == AccessibilityWindowInfo.TYPE_SYSTEM && it.isFocused } // notification shade, fingerprint prompt, USB question
         val password = findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.isPassword == true
         val m = resources.displayMetrics
         val bar = android.graphics.Rect()
+        // Settings asks some permission questions itself, in a window smaller than the screen.
+        front?.getBoundsInScreen(bar)
+        val question = pkg == "com.android.settings" && front != null && bar.height() < m.heightPixels * 0.8f
         // The system status bar is a thin system window at the very top. It disappears in full screen apps.
         val barShown = all.any { it.type == AccessibilityWindowInfo.TYPE_SYSTEM && it.run { getBoundsInScreen(bar); bar.top <= 0 && bar.height() in 1..statusBarHeight() * 2 && bar.width() > m.widthPixels / 2 } }
-        Scene(pkg, password || dialog || Sensitive.app(pkg, settings.now(Sensitive.EXCLUDED).asSet()), !barShown, m.widthPixels > m.heightPixels,
+        Scene(pkg, hidden || question || password || dialog || Sensitive.app(pkg, settings.now(Sensitive.EXCLUDED).asSet()), !barShown, m.widthPixels > m.heightPixels,
             keyguard.isKeyguardLocked, audio.mode != AudioManager.MODE_NORMAL)
     } catch (_: IllegalStateException) { null } catch (_: SecurityException) { null }
 

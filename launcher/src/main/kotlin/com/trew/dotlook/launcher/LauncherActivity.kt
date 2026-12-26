@@ -56,7 +56,8 @@ class LauncherActivity : ComponentActivity() {
         act(intent)
     }
 
-    private fun readColors(c: WallpaperColors?) { darkText = c != null && c.colorHints and WallpaperColors.HINT_SUPPORTS_DARK_TEXT != 0 }
+    /** Android's own hint is strict: a few dark dots on a light picture are enough for white text. So look at the main colour too. */
+    private fun readColors(c: WallpaperColors?) { darkText = c != null && (c.colorHints and WallpaperColors.HINT_SUPPORTS_DARK_TEXT != 0 || c.primaryColor.luminance() > 0.5f) }
 
     override fun onStart() {
         super.onStart()

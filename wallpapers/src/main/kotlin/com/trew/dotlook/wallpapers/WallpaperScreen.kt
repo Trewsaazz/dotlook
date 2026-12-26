@@ -166,7 +166,7 @@ private fun PatternStrip(selected: Int, onSelect: (Int) -> Unit) {
 
 /** Android does not let apps read the wallpaper, so ask for the original before the first change. */
 @Composable
-private fun OriginalDialog(applier: WallpaperApplier, target: Int, onDismiss: () -> Unit, onContinue: () -> Unit) {
+fun OriginalDialog(applier: WallpaperApplier, target: Int, onDismiss: () -> Unit, onContinue: () -> Unit) {
     val scope = rememberCoroutineScope()
     var home by remember { mutableStateOf(applier.hasOriginal(HOME)) }
     var lock by remember { mutableStateOf(applier.hasOriginal(LOCK)) }

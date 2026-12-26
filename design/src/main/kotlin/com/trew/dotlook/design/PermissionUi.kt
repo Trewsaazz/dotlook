@@ -4,6 +4,9 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.SystemClock
+import android.content.ContextWrapper
+import android.app.Activity
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -52,8 +56,10 @@ fun <T> onEachResume(vararg keys: Any?, read: (Context) -> T): T {
 }
 
 /** Opens a system page. Some pages do not exist on every phone, so fall back to the app's own page. */
+/** Opens on top of the current screen, so Back returns here. Services have no screen and need a new task. */
 fun Context.openSafely(intent: Intent): Boolean = try {
-    startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+    if (generateSequence(this) { (it as? ContextWrapper)?.baseContext }.none { it is Activity }) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    startActivity(intent); true
 } catch (_: ActivityNotFoundException) { false } catch (_: SecurityException) { false }
 
 fun Context.appInfo() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
@@ -62,9 +68,10 @@ fun Context.appInfo() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri
 @Composable
 fun PermissionDialog(permission: Permission, onClose: () -> Unit) {
     val context = LocalContext.current
+    var asked by remember { mutableLongStateOf(0) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
-        // After two refusals Android stops showing its dialog, so open the app page instead.
-        if (result.values.any { !it }) context.openSafely(context.appInfo())
+        // After two refusals Android answers at once without showing its dialog. Then open the app page instead.
+        if (result.values.any { !it } && SystemClock.elapsedRealtime() - asked < 500) context.openSafely(context.appInfo())
         onClose()
     }
     val role = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { onClose() }
@@ -83,7 +90,7 @@ fun PermissionDialog(permission: Permission, onClose: () -> Unit) {
                 when {
                     permission == Permission.HOME_ROLE && intent != null -> role.launch(intent)
                     intent != null -> { if (!context.openSafely(intent)) context.openSafely(context.appInfo()); onClose() }
-                    else -> launcher.launch(permission.runtime.toTypedArray())
+                    else -> { asked = SystemClock.elapsedRealtime(); launcher.launch(permission.runtime.toTypedArray()) }
                 }
             }
         }

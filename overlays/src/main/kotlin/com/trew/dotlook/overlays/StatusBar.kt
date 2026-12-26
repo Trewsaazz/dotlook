@@ -9,6 +9,7 @@ import android.view.Gravity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,7 +65,7 @@ class StatusBar(private val context: Context) : Overlay {
 
 /** The system bar below already speaks for screen readers, so this copy stays silent. */
 @Composable
-private fun Pill(align: Alignment, content: @Composable RowScope.() -> Unit) = Box(Modifier.fillMaxSize().clearAndSetSemantics { }.padding(horizontal = 4.dp, vertical = 2.dp), align) {
+private fun Pill(align: Alignment, content: @Composable RowScope.() -> Unit) = Box(Modifier.fillMaxSize().clearAndSetSemantics { }.padding(horizontal = 4.dp), align) {
     Row(Modifier.fillMaxHeight().clip(CircleShape).background(Dot.look.background).padding(horizontal = 10.dp), Arrangement.spacedBy(7.dp), Alignment.CenterVertically, content)
 }
 
@@ -74,7 +75,7 @@ private fun Left() {
     val now by rememberNow(); val notices by NoticeHub.current.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
     // Full width, so Samsung's own clock and icons never show through beside ours.
-    Row(Modifier.fillMaxSize().clearAndSetSemantics { }.padding(vertical = 2.dp).padding(start = 6.dp).clip(CircleShape).background(Dot.look.background).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    Row(Modifier.fillMaxSize().clearAndSetSemantics { }.clip(RoundedCornerShape(topEndPercent = 50, bottomEndPercent = 50)).background(Dot.look.background).padding(start = 18.dp, end = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         if (clock) MatrixText(now.format(context.timeFormat()), 13.dp)
         if (icons) {
             val pkgs = notices.filter { it.importance >= NotificationManager.IMPORTANCE_LOW }.sortedByDescending { it.time }.map { it.pkg }.distinct()

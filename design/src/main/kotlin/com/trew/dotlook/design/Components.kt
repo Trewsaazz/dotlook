@@ -351,18 +351,23 @@ fun DotSlider(
 fun <T> DotSegmented(options: List<Pair<T, String>>, selected: T, modifier: Modifier = Modifier, onSelect: (T) -> Unit) {
     val look = Dot.look
     val feedback = rememberFeedback()
-    Row(modifier.fillMaxWidth().clip(CircleShape).background(look.raised).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    // With large text the words no longer fit side by side, so they go below each other.
+    val tall = options.size > 2 && LocalDensity.current.fontScale > 1.3f
+    @Composable fun Options(each: Modifier) {
         for ((value, text) in options) {
             val on = value == selected
             val back by animateColorAsState(if (on) look.text else Color.Transparent, look.move(140), label = "seg")
             Box(
-                Modifier.weight(1f).clip(CircleShape).background(back)
+                each.clip(CircleShape).background(back)
                     .selectable(on, role = Role.RadioButton) { feedback.play(Tick.TAP); onSelect(value) }
                     .heightIn(min = 40.dp).padding(horizontal = 6.dp, vertical = 8.dp),
                 Alignment.Center,
             ) { DotText(text, style = Type.small.copy(fontSize = 14.sp), color = if (on) look.background else look.text, maxLines = 2, align = TextAlign.Center) }
         }
     }
+    val box = modifier.fillMaxWidth().clip(if (tall) look.shape() else CircleShape).background(look.raised).padding(4.dp)
+    if (tall) Column(box, Arrangement.spacedBy(2.dp)) { Options(Modifier.fillMaxWidth()) }
+    else Row(box, Arrangement.spacedBy(2.dp)) { Options(Modifier.weight(1f)) }
 }
 
 @Composable
