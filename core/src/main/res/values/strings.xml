@@ -190,6 +190,10 @@
     <string name="st_failed">Not restored</string>
     <string name="st_changed">Changed %1$s</string>
     <string name="icons">Icons</string>
+    <string name="icon_use">DotLook icons</string>
+    <string name="icon_use_all">For all apps</string>
+    <string name="icon_use_drawn">Only apps with their own drawing</string>
+    <string name="icon_use_off">Off, original icons</string>
     <string name="icon_style">Drawing</string>
     <string name="icon_line">Lines</string>
     <string name="icon_dots">Dots</string>

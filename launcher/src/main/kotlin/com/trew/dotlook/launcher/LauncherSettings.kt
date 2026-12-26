@@ -18,6 +18,7 @@ import com.trew.dotlook.core.asSet
 import com.trew.dotlook.core.asState
 import com.trew.dotlook.design.*
 import com.trew.dotlook.icons.AppIcon
+import com.trew.dotlook.icons.IconUse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -43,6 +44,7 @@ fun LauncherSettings(onBack: () -> Unit) {
         item { PrefIntSlider(stringResource(Core.string.columns), HomePrefs.COLS, 3..7) }
         item { PrefIntSlider(stringResource(Core.string.rows), HomePrefs.ROWS, 4..9) }
         item { PrefIntSlider(stringResource(Core.string.dock_icons), HomePrefs.DOCK, 3..7) }
+        item { IconUse() }
         item { PrefSlider(stringResource(Core.string.icon_size), HomePrefs.ICON, 0.8f..1.3f) }
         item { PrefSwitch(stringResource(Core.string.show_labels), HomePrefs.LABELS) }
         item { PrefSwitch(stringResource(Core.string.notification_dots), HomePrefs.DOTS, stringResource(Core.string.notification_dots_sum)) }

@@ -190,6 +190,10 @@
     <string name="st_failed">No restaurado</string>
     <string name="st_changed">Cambiado el %1$s</string>
     <string name="icons">Iconos</string>
+    <string name="icon_use">Iconos de DotLook</string>
+    <string name="icon_use_all">En todas las apps</string>
+    <string name="icon_use_drawn">Solo apps con dibujo propio</string>
+    <string name="icon_use_off">Desactivados, iconos originales</string>
     <string name="icon_style">Dibujo</string>
     <string name="icon_line">Líneas</string>
     <string name="icon_dots">Puntos</string>

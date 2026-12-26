@@ -162,6 +162,7 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 | [x] | O3 | Seven complete styles | One tap, one undo | O1 | - | low | built (emulator) |
 | [x] | O4 | Options for status bar, panel, volume, charging, power menu, pill, clocks, home, light, keyboard, widgets | Each has a control and an effect | O1 | - | med | built (emulator) |
 | [x] | O5 | 11 wallpapers, 9 colour schemes, 6 light patterns, 6 sounds | Original, flash limit kept | - | - | low | built (emulator) |
+| [x] | O6 | DotLook icons for all apps, only drawn ones, or off | A choice for one app wins | O1 | - | low | built (emulator) |
 
 ## Ideas for later
 

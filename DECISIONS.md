@@ -61,3 +61,5 @@
 46. **A cancelled touch on the panel strip opens the panel.** Right after a start Android takes the finger over before the app sees
     a movement. In 1.0 that first swipe was lost. A tap ends with a normal release and still does nothing.
 47. **The home screen dims slightly when it blurs.** Android leaves the blur of an activity out when its dimming is zero.
+48. **DotLook icons can be switched off for all apps**, or kept only for apps that have a drawing. A choice for one app always wins.
+    DotLook's own tools keep their drawings, because they share a single app icon and would look the same.

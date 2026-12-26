@@ -76,9 +76,9 @@ fun AppIcon(id: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0
     val renderer = remember { context.icons }
     val px = (size.value * LocalResources.current.displayMetrics.density).toInt()
     val style by IconPrefs.STYLE.asState(); val back by IconPrefs.BACK.asState(); val round by IconPrefs.ROUND.asState()
-    val overrides by IconPrefs.OVERRIDES.asState()
+    val overrides by IconPrefs.OVERRIDES.asState(); val use by IconPrefs.USE.asState()
     // Only the clock and calendar icons depend on the time.
-    val key = listOf(pkg, px, style, back, round, Dot.look.dot, Dots.shape, IconPrefs.overrides(overrides)[pkg], Dot.look.palette, if (renderer.isDynamic(pkg)) minute else 0)
+    val key = listOf(pkg, px, use, style, back, round, Dot.look.dot, Dots.shape, IconPrefs.overrides(overrides)[pkg], Dot.look.palette, if (renderer.isDynamic(pkg)) minute else 0)
     val bmp by produceState(cache[key], key) {
         if (cache[key] != null) { value = cache[key]; return@produceState }
         value = withContext(Dispatchers.Default) {
@@ -87,6 +87,11 @@ fun AppIcon(id: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0
     }
     Box(modifier.size(size)) { bmp?.let { Image(it.asImageBitmap(), null, Modifier.size(size)) } }
 }
+
+/** Whether apps get DotLook icons at all. Shown on the icon page and in the launcher settings. */
+@Composable
+fun IconUse() = PrefPick(stringResource(Core.string.icon_use), IconPrefs.USE, listOf(
+    0 to stringResource(Core.string.icon_use_all), 1 to stringResource(Core.string.icon_use_drawn), 2 to stringResource(Core.string.icon_use_off)))
 
 @Composable
 fun IconScreen(onBack: () -> Unit) {
@@ -104,6 +109,7 @@ fun IconScreen(onBack: () -> Unit) {
                 }
             }
         }
+        item { IconUse() }
         item { PrefChoice(stringResource(Core.string.icon_style), IconPrefs.STYLE, listOf(
             0 to stringResource(Core.string.icon_line), 1 to stringResource(Core.string.icon_dots), 2 to stringResource(Core.string.icon_bold))) }
         item { PrefChoice(stringResource(Core.string.icon_back), IconPrefs.BACK, listOf(

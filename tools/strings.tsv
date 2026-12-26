@@ -194,6 +194,10 @@ st_failed | Not restored | No restaurado
 st_changed | Changed %1$s | Cambiado el %1$s
 # icons
 icons | Icons | Iconos
+icon_use | DotLook icons | Iconos de DotLook
+icon_use_all | For all apps | En todas las apps
+icon_use_drawn | Only apps with their own drawing | Solo apps con dibujo propio
+icon_use_off | Off, original icons | Desactivados, iconos originales
 icon_style | Drawing | Dibujo
 icon_line | Lines | Líneas
 icon_dots | Dots | Puntos

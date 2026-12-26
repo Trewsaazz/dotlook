@@ -32,6 +32,8 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 object IconPrefs {
+    /** 0 all apps, 1 only apps DotLook has a drawing for, 2 off: every app keeps its own icon. */
+    val USE = pref("icon_use", 0)
     val STYLE = pref("icon_style", 0) // IconStyle ordinal
     val BACK = pref("icon_back", 0) // IconBack ordinal
     val ROUND = pref("icon_round", 1f) // 1 = circle, 0 = square
@@ -42,13 +44,24 @@ object IconPrefs {
 
     fun overrides(text: String): Map<String, String> =
         text.asSet().mapNotNull { e -> e.split(':').takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
+
+    /**
+     * What to draw for an app: a glyph name, [ORIGINAL], or null to turn its own icon into the DotLook style.
+     * A choice for one app always wins. DotLook's own tools share one app icon, so they keep their drawings.
+     */
+    fun glyph(pkg: String, use: Int, chosen: String?, drawn: String?): String? = when {
+        chosen != null -> chosen
+        pkg.startsWith("com.trew.dotlook") -> drawn
+        use == 2 || use == 1 && drawn == null -> ORIGINAL
+        else -> drawn
+    }
 }
 
 enum class IconStyle { LINE, DOTS, BOLD }
 enum class IconBack { DARK, LIGHT, OUTLINE, NONE }
 
 /** Everything that changes how icons look. When it is equal, cached icons are still valid. */
-data class IconLook(val style: IconStyle, val back: IconBack, val round: Float, val scale: Float, val dot: Float, val palette: Palette, val overrides: Map<String, String>)
+data class IconLook(val style: IconStyle, val back: IconBack, val round: Float, val scale: Float, val dot: Float, val palette: Palette, val overrides: Map<String, String>, val use: Int = 0)
 
 @Singleton
 class IconRenderer @Inject constructor(@param:ApplicationContext private val context: Context, private val store: SettingsStore) {
@@ -61,11 +74,12 @@ class IconRenderer @Inject constructor(@param:ApplicationContext private val con
     fun look() = IconLook(
         IconStyle.entries[store.now(IconPrefs.STYLE).coerceIn(0, 2)], IconBack.entries[store.now(IconPrefs.BACK).coerceIn(0, 3)],
         store.now(IconPrefs.ROUND), store.now(IconPrefs.SCALE), store.now(Look.DOT), Look.palette(context, store),
-        IconPrefs.overrides(store.now(IconPrefs.OVERRIDES)),
+        IconPrefs.overrides(store.now(IconPrefs.OVERRIDES)), store.now(IconPrefs.USE),
     )
 
     fun glyphFor(pkg: String): String? = known[pkg]
-    fun isDynamic(pkg: String, look: IconLook = look()) = (look.overrides[pkg] ?: known[pkg]).let { it == "clock" || it == "calendar" }
+    private fun pick(pkg: String, look: IconLook) = IconPrefs.glyph(pkg, look.use, look.overrides[pkg], known[pkg])
+    fun isDynamic(pkg: String, look: IconLook = look()) = pick(pkg, look).let { it == "clock" || it == "calendar" }
 
     /**
      * Icon for [pkg]. [original] is only loaded when there is no drawing for the app, because loading is slow.
@@ -74,7 +88,7 @@ class IconRenderer @Inject constructor(@param:ApplicationContext private val con
     fun render(pkg: String, size: Int, look: IconLook = look(), original: () -> Drawable?): Bitmap {
         val out = createBitmap(size, size)
         val canvas = Canvas(out)
-        val glyph = look.overrides[pkg] ?: known[pkg]
+        val glyph = pick(pkg, look)
         if (glyph == IconPrefs.ORIGINAL) {
             original()?.apply { setBounds(0, 0, size, size); draw(canvas) }
             return out
