@@ -1,6 +1,5 @@
 # key | English | Spanish. Run "node tools/strings.mjs" after editing.
 app_name | DotLook | DotLook
-ok | OK | Aceptar
 cancel | Cancel | Cancelar
 back | Back | Atrás
 close | Close | Cerrar
@@ -10,25 +9,17 @@ delete | Delete | Eliminar
 edit | Edit | Editar
 add | Add | Añadir
 remove | Remove | Quitar
-apply | Apply | Aplicar
 search | Search | Buscar
 settings | Settings | Ajustes
 on | On | Activado
 off | Off | Desactivado
 none | None | Ninguno
-default_ | Default | Predeterminado
-more | More | Más
 open | Open | Abrir
 name | Name | Nombre
-start | Start | Iniciar
-stop | Stop | Parar
-pause | Pause | Pausar
 reset | Reset | Reiniciar
 allow | Allow | Permitir
 granted | Allowed | Permitido
 not_now | Not now | Ahora no
-retry | Try again | Reintentar
-minutes_n | %1$d min | %1$d min
 # categories
 cat_home | Home screen | Pantalla de inicio
 cat_system | System surfaces | Superficies del sistema
@@ -464,3 +455,133 @@ s_keyboard | Keyboards | Teclados
 s_about | About phone | Acerca del teléfono
 s_home | Default home app | App de inicio predeterminada
 s_all | All settings | Todos los ajustes
+# overlays
+service_description | Draws the panel, status bar, volume panel and light patterns over other apps, and runs gestures. It checks which app is in front and whether a password field is active, so it can hide. It never reads, stores or sends what is on your screen. | Dibuja el panel, la barra de estado, el volumen y los patrones de luz sobre otras apps, y ejecuta gestos. Comprueba qué app está delante y si hay un campo de contraseña activo, para ocultarse. Nunca lee, guarda ni envía lo que hay en tu pantalla.
+service_summary | Panel, status bar, gestures and lights | Panel, barra de estado, gestos y luces
+exit_channel | Emergency exit | Salida de emergencia
+exit_title | DotLook is drawing over other apps | DotLook se muestra sobre otras apps
+exit_text | You can also hold both volume keys for two seconds | También puedes mantener pulsadas las dos teclas de volumen dos segundos
+exit_do | Remove everything now | Quitar todo ahora
+saver_label | DotLook clock | Reloj DotLook
+t_data | Mobile data | Datos móviles
+t_airplane | Flight mode | Modo avión
+t_hotspot | Hotspot | Zona Wi-Fi
+t_sound | Sound | Sonido
+t_silent | Silent | Silencio
+t_vibrate | Vibrate | Vibración
+t_device | Device | Dispositivo
+samsung_panel | Samsung panel | Panel de Samsung
+tiles_how | Hold and drag a tile to move it. Tap one below to add it. | Mantén pulsado y arrastra un control para moverlo. Toca uno de abajo para añadirlo.
+brightness | Brightness | Brillo
+media_volume | Media volume | Volumen multimedia
+v_ring | Ringtone volume | Volumen del tono
+v_alarm | Alarm volume | Volumen de alarmas
+no_notifications | No notifications | Sin notificaciones
+notifications | Notifications | Notificaciones
+clear_all | Clear all | Borrar todas
+history | Earlier notifications | Notificaciones anteriores
+history_sum | Kept in memory only, gone after a restart | Solo en memoria; se borra al reiniciar
+show_less | Show less | Mostrar menos
+n_more | %1$d more | %1$d más
+dismiss | Dismiss | Descartar
+send | Send | Enviar
+n_min | %1$d min | %1$d min
+n_hours | %1$d h | %1$d h
+restart | Restart | Reiniciar
+power_off | Power off | Apagar
+restart_sure | Restart the phone now? | ¿Reiniciar el teléfono ahora?
+off_sure | Turn the phone off now? | ¿Apagar el teléfono ahora?
+samsung_power | Samsung power menu | Menú de apagado de Samsung
+samsung_power_sum | Restart, power off and medical info | Reiniciar, apagar e información médica
+emergency_call | Emergency call | Llamada de emergencia
+low_battery_text | Battery is low. Connect a charger. | Queda poca batería. Conecta un cargador.
+unlock | Unlock | Desbloquear
+# lights
+oc_call | Incoming call | Llamada entrante
+oc_charging | Charger connected | Cargador conectado
+oc_timer | Timer finished | Temporizador terminado
+oc_volume | Volume | Volumen
+oc_music | Music | Música
+pt_pulse | Pulse | Pulso
+pt_chase | Chase | Carrera
+pt_sides | Sides | Lados
+pt_rise | Rise | Subida
+pt_double | Double | Doble
+pt_corners | Corners | Esquinas
+# overlay settings
+n_apps | Apps: %1$d | Apps: %1$d
+width | Width | Ancho
+panel_how | Swipe down on the left part of the status bar. The right part always opens Samsung's own panel. | Desliza hacia abajo en la parte izquierda de la barra de estado. La parte derecha siempre abre el panel de Samsung.
+open_panel | Open the panel now | Abrir el panel ahora
+radio_note | Wi-Fi, mobile data, Bluetooth and NFC open Samsung's switch. With Shizuku running they switch at once. | Wi-Fi, datos, Bluetooth y NFC abren el interruptor de Samsung. Con Shizuku activo cambian al instante.
+excluded | Never draw over these apps | No mostrar nunca sobre estas apps
+excluded_sum | Banks, payments, passwords and permission dialogs are always excluded | Bancos, pagos, contraseñas y permisos siempre quedan excluidos
+popup_how | Shows a card for apps whose Samsung popup is off. To let DotLook take over an app, open its notification settings and turn off "Show as pop-up". Samsung's popups are never switched off for the whole phone, because that could hide incoming calls. | Muestra una tarjeta para las apps cuyo aviso emergente de Samsung está desactivado. Para que DotLook se encargue de una app, abre sus ajustes de notificación y desactiva "Mostrar como emergente". Los avisos de Samsung nunca se desactivan en todo el teléfono, porque eso podría ocultar llamadas.
+popup_samsung | Notification settings | Ajustes de notificaciones
+popup_all | Show for every app | Mostrar para todas las apps
+popup_all_sum | You may see two popups for the same message | Puedes ver dos avisos del mismo mensaje
+popup_seconds | Time on screen | Tiempo en pantalla
+popup_quiet | Apps without cards | Apps sin tarjetas
+bar_how | Covers the clock side and the space next to the camera. The right end stays Samsung's, because Android shows camera, microphone and location use there. | Cubre el lado del reloj y el espacio junto a la cámara. El extremo derecho sigue siendo de Samsung, porque Android muestra ahí el uso de cámara, micrófono y ubicación.
+bar_clock | Clock | Reloj
+bar_icons | Notification icons | Iconos de notificación
+bar_right | Next to the camera | Junto a la cámara
+bar_signal | Mobile signal | Señal móvil
+bar_speed | Network speed | Velocidad de red
+bar_reserve | Space left for Samsung | Espacio para Samsung
+bar_quickstar | Two battery levels? Hide Samsung's own icons with Good Lock, module QuickStar. | ¿Dos niveles de batería? Oculta los iconos de Samsung con Good Lock, módulo QuickStar.
+bar_landscape | Also in landscape | También en horizontal
+bar_off_apps | Apps without this status bar | Apps sin esta barra de estado
+volume_how | Used while you are in apps and on the home screen. Calls, alarms, the lock screen and camera apps keep Samsung's panel. | Se usa en las apps y en la pantalla de inicio. Llamadas, alarmas, pantalla de bloqueo y cámaras mantienen el panel de Samsung.
+power_how | Open it from the panel, a gesture or a tile. The side key belongs to Android and cannot be changed by apps. Restart and power off need Shizuku; Samsung's own menu is always one tap away. | Ábrelo desde el panel, un gesto o un control. La tecla lateral es de Android y las apps no pueden cambiarla. Reiniciar y apagar necesitan Shizuku; el menú de Samsung siempre está a un toque.
+open_power | Open the power menu now | Abrir el menú ahora
+pill_how | Samsung's gesture bar stays. This adds a second bar above it that you can configure. | La barra de gestos de Samsung sigue ahí. Esto añade una segunda barra encima que puedes configurar.
+pill_tap | Tap | Tocar
+pill_hold | Hold | Mantener
+pill_left | Swipe left | Deslizar a la izquierda
+pill_right | Swipe right | Deslizar a la derecha
+pill_bottom | Distance from the bottom | Distancia desde abajo
+edge_how | Swipe inwards from the small mark at each side. Samsung's Back gesture works everywhere else on the edge. | Desliza hacia dentro desde la marca de cada lado. El gesto Atrás de Samsung funciona en el resto del borde.
+edge_left | From the left | Desde la izquierda
+edge_right | From the right | Desde la derecha
+edge_top | Position | Posición
+edge_height | Height | Altura
+lock_how | Appears when you wake the locked phone. Swipe up or press Unlock and Android asks for your PIN or fingerprint as always. Press Back for the normal lock screen. | Aparece al encender el teléfono bloqueado. Desliza hacia arriba o pulsa Desbloquear y Android pedirá tu PIN o huella como siempre. Pulsa Atrás para ver el bloqueo normal.
+lock_media | Show music controls | Mostrar controles de música
+saver | Screen saver | Salvapantallas
+saver_how | Shows while the phone is charging or docked. Choose DotLook clock in Android's screen saver settings. | Se muestra mientras el teléfono carga. Elige Reloj DotLook en los ajustes de salvapantallas de Android.
+saver_clock | Clock | Reloj
+saver_weather | Weather | El tiempo
+saver_light | Light | Luz
+saver_choose | Choose screen saver | Elegir salvapantallas
+# light settings
+torch_warning | Warning: flashing light can cause seizures in people with photosensitive epilepsy. Patterns are limited to three flashes a second. Do not use this if you or people near you are sensitive to flashing light. | Aviso: la luz intermitente puede provocar convulsiones en personas con epilepsia fotosensible. Los patrones se limitan a tres destellos por segundo. No lo uses si tú o alguien cercano es sensible a los destellos.
+torch_accept | Turn on | Activar
+torch_down | Only when face down | Solo boca abajo
+torch_down_sum | So it never flashes at people in front of you | Para no deslumbrar a quien tengas delante
+pattern | Pattern | Patrón
+pt_slow | Slow | Lento
+place | Position | Posición
+place_edge | Edge | Borde
+place_camera | Camera | Cámara
+place_both | Both | Ambos
+when_ | When | Cuándo
+music_light_note | Moves slowly when a song starts. It does not listen to the sound | Se mueve despacio al empezar una canción. No escucha el sonido
+own_rules | Rules for apps and people | Reglas por app y persona
+rule_app | App | App
+rule_person | Person | Persona
+rule_person_how | The name exactly as it appears in the notification title. | El nombre tal como aparece en el título de la notificación.
+own_patterns | Your patterns | Tus patrones
+new_pattern | New pattern | Nuevo patrón
+editor_how | Each row is one step. The eight dots go clockwise from the top. | Cada fila es un paso. Los ocho puntos van en sentido horario desde arriba.
+frame_zone | Step %1$d, light %2$d | Paso %1$d, luz %2$d
+add_frame | Add step | Añadir paso
+speed | Speed | Velocidad
+limits | Limits | Límites
+limits_sum | Light effects always stop in power saving mode and when the battery is hotter than 41 °C. | Los efectos de luz siempre se detienen en ahorro de energía y con la batería a más de 41 °C.
+min_battery | Stop below | Parar por debajo de
+quiet_hours | Quiet hours | Horas de silencio
+from | From | Desde
+until | Until | Hasta
+paused_safe | Paused, because safe mode is on | En pausa, porque el modo seguro está activo
+just_now | now | ahora

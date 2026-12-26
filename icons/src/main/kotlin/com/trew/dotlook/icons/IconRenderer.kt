@@ -154,7 +154,7 @@ class IconRenderer @Inject constructor(@param:ApplicationContext private val con
     /** Apps without a drawing: use the app's own monochrome layer, or turn its picture into grey dots. */
     private fun themed(canvas: Canvas, icon: Drawable?, size: Int, color: Int, look: IconLook) {
         val adaptive = icon as? AdaptiveIconDrawable
-        val mono = if (Build.VERSION.SDK_INT >= 33) adaptive?.monochrome else null
+        val mono = adaptive?.monochrome
         if (icon == null) return glyph(canvas, "grid", size.toFloat(), color, look)
         if (mono != null && look.style != IconStyle.DOTS) {
             // Adaptive layers are 108 units wide with a visible 72, so draw them larger than the plate.

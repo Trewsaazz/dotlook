@@ -1,7 +1,6 @@
 package com.trew.dotlook.widgets
 
 import android.app.AlarmManager
-import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.BitmapShader
 import android.graphics.Matrix
@@ -9,15 +8,17 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 import android.hardware.Sensor
-import android.text.format.DateFormat
 import com.trew.dotlook.core.DeviceInfo
 import com.trew.dotlook.core.MediaHub
 import com.trew.dotlook.core.Permission
 import com.trew.dotlook.core.R
+import com.trew.dotlook.core.cap
 import com.trew.dotlook.core.data
+import com.trew.dotlook.core.day
 import com.trew.dotlook.core.gb
 import com.trew.dotlook.core.pref
 import com.trew.dotlook.core.settings
+import com.trew.dotlook.core.timeFormat
 import com.trew.dotlook.revert.dndOn
 import com.trew.dotlook.revert.rotationOn
 import java.time.Instant
@@ -32,9 +33,6 @@ import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
-fun Context.timeFormat(): DateTimeFormatter = DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(this)) "HH:mm" else "h:mm", Locale.getDefault())
-private fun day(pattern: String): DateTimeFormatter = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(Locale.getDefault(), pattern), Locale.getDefault())
-private fun String.cap() = replaceFirstChar { it.uppercase() }
 
 object WidgetState {
     val HEADING = pref("compass_heading", -1)

@@ -17,7 +17,7 @@ extensions.configure<LibraryExtension> {
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     defaultConfig {
-        minSdk = 31
+        minSdk = 35
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions {
@@ -27,6 +27,8 @@ extensions.configure<LibraryExtension> {
     buildFeatures { compose = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
+
+tasks.withType<Test>().configureEach { failOnNoDiscoveredTests = false } // not every module has logic worth a unit test
 
 dependencies {
     "implementation"(platform(lib("compose-bom")))

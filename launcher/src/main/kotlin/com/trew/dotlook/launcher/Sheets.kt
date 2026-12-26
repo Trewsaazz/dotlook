@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
@@ -145,9 +146,10 @@ fun WidgetPicker(activity: LauncherActivity, l: Layout, close: () -> Unit) {
                 .groupBy { i -> runCatching { pm.getApplicationLabel(pm.getApplicationInfo(i.provider.packageName, 0)).toString() }.getOrDefault(i.provider.packageName) }.toList().sortedBy { it.first.lowercase() }
         }
     }
+    val resources = LocalResources.current
     DotScreen(stringResource(Core.string.widgets), close) {
         item { DotField(query, { query = it }, stringResource(Core.string.search), glyph = "search") }
-        val kinds = WidgetKind.entries.filter { query.isBlank() || context.getString(it.title).contains(query, true) }
+        val kinds = WidgetKind.entries.filter { query.isBlank() || resources.getString(it.title).contains(query, true) }
         if (kinds.isNotEmpty()) item { SectionTitle("DotLook") }
         kinds.forEach { kind -> item(key = kind.name) {
             NavRow(stringResource(kind.title), glyph = kind.glyph) {

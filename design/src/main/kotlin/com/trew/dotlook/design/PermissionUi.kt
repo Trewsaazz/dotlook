@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.trew.dotlook.core.Feature
 import com.trew.dotlook.core.Permission
+import com.trew.dotlook.core.SafeMode
 import com.trew.dotlook.core.ShellState
 import com.trew.dotlook.core.asState
 import com.trew.dotlook.core.dotCore
@@ -120,14 +121,18 @@ fun FeatureRow(feature: Feature, onSettings: (() -> Unit)? = null) {
     val on by feature.switch.asState()
     var asking by remember { mutableStateOf<Permission?>(null) }
     val missing = onEachResume(asking, on) { c -> feature.needs.filterNot { it.granted(c) } }
-    val summary = if (on && missing.isNotEmpty()) {
-        stringResource(Core.string.waiting_for, missing.map { context.getString(it.title) }.joinToString())
+    val safe by SafeMode.ACTIVE.asState()
+    val summary = if (on && safe && feature.overlay) stringResource(Core.string.paused_safe) else if (on && missing.isNotEmpty()) {
+        stringResource(Core.string.waiting_for, missing.map { stringResource(it.title) }.joinToString())
     } else stringResource(feature.summary)
-    SwitchRow(stringResource(feature.title), on, summary, feature.glyph) { value ->
+    var warn by remember { mutableStateOf(false) }
+    fun set(value: Boolean) {
         store.put(feature.switch, value)
         context.dotCore.guard().clear(feature)
         if (value) asking = feature.needs.firstOrNull { !it.granted(context) }
     }
+    SwitchRow(stringResource(feature.title), on, summary, feature.glyph) { value -> if (value && feature == Feature.GLYPH_TORCH) warn = true else set(value) }
+    if (warn) ConfirmDialog(stringResource(feature.title), stringResource(Core.string.torch_warning), stringResource(Core.string.torch_accept), onDismiss = { warn = false }) { set(true) }
     if (on && missing.isNotEmpty()) DotButton(stringResource(Core.string.fix_permission), Modifier.fillMaxWidth(), "key") { asking = missing.first() }
     if (on && onSettings != null) NavRow(stringResource(Core.string.customise, stringResource(feature.title)), glyph = "sliders", onClick = onSettings)
     asking?.let { p ->

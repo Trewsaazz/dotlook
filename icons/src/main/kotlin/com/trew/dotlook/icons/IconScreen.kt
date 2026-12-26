@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -71,7 +72,7 @@ private val cache = object : android.util.LruCache<List<Any?>, android.graphics.
 fun AppIcon(pkg: String, size: Dp, modifier: Modifier = Modifier, minute: Int = 0) {
     val context = LocalContext.current
     val renderer = remember { context.icons }
-    val px = (size.value * context.resources.displayMetrics.density).toInt()
+    val px = (size.value * LocalResources.current.displayMetrics.density).toInt()
     val style by IconPrefs.STYLE.asState(); val back by IconPrefs.BACK.asState(); val round by IconPrefs.ROUND.asState()
     val overrides by IconPrefs.OVERRIDES.asState()
     // Only the clock and calendar icons depend on the time.

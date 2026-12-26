@@ -14,7 +14,7 @@ android {
     buildToolsVersion = "36.0.0"
     defaultConfig {
         applicationId = "com.trew.dotlook"
-        minSdk = 31
+        minSdk = 35
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
@@ -42,7 +42,7 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
-    lint { checkDependencies = true; abortOnError = true }
+    lint { checkDependencies = true; abortOnError = true; lintConfig = rootProject.file("lint.xml") }
 }
 
 dependencies {

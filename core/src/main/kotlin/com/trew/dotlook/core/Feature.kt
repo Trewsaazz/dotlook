@@ -35,7 +35,7 @@ enum class Feature(
     LOW_BATTERY(Category.SYSTEM, R.string.f_low_battery, R.string.f_low_battery_sum, "battery", listOf(ACCESSIBILITY), overlay = true),
     NAV_PILL(Category.SYSTEM, R.string.f_nav_pill, R.string.f_nav_pill_sum, "remove", listOf(ACCESSIBILITY), overlay = true),
     EDGE_GESTURES(Category.SYSTEM, R.string.f_edge, R.string.f_edge_sum, "back", listOf(ACCESSIBILITY), overlay = true),
-    LOCK_CLOCK(Category.SYSTEM, R.string.f_lock_clock, R.string.f_lock_clock_sum, "clock", listOf(ACCESSIBILITY, NOTIFICATIONS, FULL_SCREEN)),
+    LOCK_CLOCK(Category.SYSTEM, R.string.f_lock_clock, R.string.f_lock_clock_sum, "clock", listOf(ACCESSIBILITY)),
     GLYPH_EDGE(Category.LIGHT, R.string.f_glyph_edge, R.string.f_glyph_edge_sum, "glyph", listOf(ACCESSIBILITY), overlay = true),
     GLYPH_TORCH(Category.LIGHT, R.string.f_glyph_torch, R.string.f_glyph_torch_sum, "torch", listOf(ACCESSIBILITY, NOTIFICATION_ACCESS)),
     FLIP_SILENCE(Category.LIGHT, R.string.f_flip, R.string.f_flip_sum, "dnd", listOf(ACCESSIBILITY, DND)),

@@ -176,7 +176,7 @@ object Widgets {
 
     /** Shows real pictures in the widget list of the launcher (Android 15 and later). Once per app version. */
     suspend fun publishPreviews(c: Context, version: Int) {
-        if (Build.VERSION.SDK_INT < 35 || c.settings.now(PREVIEWS) == version) return
+        if (c.settings.now(PREVIEWS) == version) return
         val manager = AppWidgetManager.getInstance(c)
         for ((kind, cls) in WIDGET_CLASSES) {
             val info = manager.installedProviders.find { it.provider.className == cls.name } ?: continue

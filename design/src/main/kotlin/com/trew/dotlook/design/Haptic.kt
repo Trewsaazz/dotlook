@@ -1,6 +1,5 @@
 package com.trew.dotlook.design
 
-import android.media.AudioAttributes
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -38,7 +37,6 @@ enum class HapticPattern(@param:StringRes val title: Int, private val times: Lon
         // Marked as notification, so Android applies the owner's vibration settings and Do not disturb.
         val use = VibrationAttributes.Builder().setUsage(VibrationAttributes.USAGE_NOTIFICATION).build()
         val effect = VibrationEffect.createWaveform(times, strength, -1)
-        if (android.os.Build.VERSION.SDK_INT >= 33) vibrator.vibrate(effect, use)
-        else @Suppress("DEPRECATION") vibrator.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
+        vibrator.vibrate(effect, use)
     }
 }

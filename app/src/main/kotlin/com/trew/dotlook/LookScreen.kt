@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -94,7 +95,7 @@ fun GalleryScreen(nav: Nav) = DotScreen("Gallery", nav.back) {
     item { DotButton("Disabled", Modifier.fillMaxWidth(), enabled = false) {} }
     item { var on by remember { mutableStateOf(true) }; SwitchRow("Switch row", on, "With a summary", "bolt") { on = it } }
     item { var v by remember { mutableFloatStateOf(0.6f) }; SliderCard("Slider", v, 0f..1f, { "%.2f".format(it) }) { v = it } }
-    item { var s by remember { mutableStateOf(1) }; DotSegmented(listOf(1 to "One", 2 to "Two", 3 to "Three"), s) { s = it } }
+    item { var s by remember { mutableIntStateOf(1) }; DotSegmented(listOf(1 to "One", 2 to "Two", 3 to "Three"), s) { s = it } }
     item { var t by remember { mutableStateOf("") }; DotField(t, { t = it }, "Field", glyph = "search") }
     item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { DotIconButton("wifi", "Wi-Fi", active = true) {}; DotIconButton("bluetooth", "Bluetooth") {}; DotChip("Chip", true) {}; DotChip("Chip", false, glyph = "add") {} } }
     item { DotCard { DotMeter(0.62f); Spacer(Modifier.height(14.dp)); DotRing(0.7f, Modifier.size(120.dp)) { MatrixText("70", 34.dp) } } }

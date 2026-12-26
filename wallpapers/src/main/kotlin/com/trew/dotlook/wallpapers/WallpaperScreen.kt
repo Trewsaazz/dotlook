@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -69,7 +70,8 @@ fun WallpaperScreen(onBack: () -> Unit) {
     val store = rememberSettings()
     val scope = rememberCoroutineScope()
     val applier = remember { context.wallpapers }
-    val screen = remember { context.resources.displayMetrics.let { it.widthPixels.coerceAtMost(it.heightPixels) to it.widthPixels.coerceAtLeast(it.heightPixels) } }
+    val resources = LocalResources.current
+    val screen = remember(resources) { resources.displayMetrics.let { it.widthPixels.coerceAtMost(it.heightPixels) to it.widthPixels.coerceAtLeast(it.heightPixels) } }
     var pattern by remember { mutableIntStateOf(0) }
     var photo by remember { mutableStateOf<Uri?>(null) }
     var mode by remember { mutableStateOf(DotMode.HALFTONE) }

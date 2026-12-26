@@ -26,6 +26,9 @@ class Controls @Inject constructor(private val engine: RevertEngine, private val
     suspend fun brightness(level: Int) { autoBrightness(false); set(targets.setting(Table.SYSTEM, Settings.System.SCREEN_BRIGHTNESS), level) }
     suspend fun autoBrightness(on: Boolean) = set(targets.setting(Table.SYSTEM, Settings.System.SCREEN_BRIGHTNESS_MODE), if (on) 1 else 0)
 
+    /** Needs Shizuku. Belongs to the dark mode setting, so undoing that also undoes this. */
+    suspend fun dark(on: Boolean) = engine.apply(Owner.DARK_MODE, targets.night(), if (on) "yes" else "no")
+
     suspend fun toggleDnd(context: Context) = dnd(
         if (context.dndOn) NotificationManager.INTERRUPTION_FILTER_ALL else NotificationManager.INTERRUPTION_FILTER_PRIORITY)
     suspend fun toggleRotation(context: Context) = rotation(!context.rotationOn)

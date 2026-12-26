@@ -33,7 +33,11 @@ import com.trew.dotlook.design.Type
 import com.trew.dotlook.design.onEachResume
 import com.trew.dotlook.revert.Status
 import com.trew.dotlook.icons.IconScreen
+import com.trew.dotlook.glyph.GlyphSettings
 import com.trew.dotlook.launcher.LauncherSettings
+import com.trew.dotlook.overlays.OVERLAY_SETTINGS
+import com.trew.dotlook.overlays.OverlaySettings
+import com.trew.dotlook.overlays.SaverScreen
 import com.trew.dotlook.sounds.SoundScreen
 import com.trew.dotlook.wallpapers.WallpaperScreen
 import com.trew.dotlook.widgets.WidgetScreen
@@ -47,6 +51,7 @@ fun Screen(route: String, nav: Nav, deps: Deps) {
     when (route.substringBefore('/')) {
         "category" -> CategoryScreen(Category.valueOf(arg), nav)
         "feature" -> FeatureScreen(Feature.valueOf(arg), nav)
+        "saver" -> SaverScreen(nav.back)
         "look" -> LookScreen(nav)
         "icons" -> IconScreen(nav.back)
         "widgets" -> WidgetScreen(nav.back)
@@ -91,14 +96,17 @@ private fun CategoryScreen(category: Category, nav: Nav) = DotScreen(stringResou
     Feature.entries.filter { it.category == category }.forEach { f -> item(key = f.name) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { FeatureRow(f, if (f in WITH_SETTINGS) ({ nav.go("feature/${f.name}") }) else null) }
     } }
+    if (category == Category.SYSTEM) item { NavRow(stringResource(Core.string.saver), glyph = "moon") { nav.go("saver") } }
 }
 
-private val WITH_SETTINGS = setOf(Feature.LAUNCHER)
+private val WITH_SETTINGS = OVERLAY_SETTINGS + Feature.LAUNCHER + Feature.GLYPH_EDGE + Feature.GLYPH_TORCH
 
 /** Own settings page of a feature. */
 @Composable
 private fun FeatureScreen(feature: Feature, nav: Nav) = when (feature) {
     Feature.LAUNCHER -> LauncherSettings(nav.back)
+    Feature.GLYPH_EDGE, Feature.GLYPH_TORCH -> GlyphSettings(feature, nav.back)
+    in OVERLAY_SETTINGS -> OverlaySettings(feature, nav.back)
     else -> CategoryScreen(feature.category, nav)
 }
 

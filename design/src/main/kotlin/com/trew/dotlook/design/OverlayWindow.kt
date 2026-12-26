@@ -3,9 +3,11 @@ package com.trew.dotlook.design
 import android.content.Context
 import android.graphics.PixelFormat
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
+import android.window.OnBackInvokedDispatcher
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
@@ -46,6 +48,7 @@ class ComposeOwner : SavedStateRegistryOwner, ViewModelStoreOwner {
 class OverlayWindow(
     private val context: Context,
     val params: LayoutParams,
+    private val onBack: (() -> Unit)? = null, // only for focusable windows
     private val content: @Composable () -> Unit,
 ) {
     private val manager = context.getSystemService(WindowManager::class.java)
@@ -61,6 +64,12 @@ class OverlayWindow(
             setContent { DotTheme(content = content) }
         }
         manager.addView(newView, params)
+        onBack?.let { back ->
+            // Gestures report Back through this callback, a keyboard sends a key.
+            newView.findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
+            newView.setOnKeyListener { _, code, e -> (code == KeyEvent.KEYCODE_BACK).also { if (it && e.action == KeyEvent.ACTION_UP) back() } }
+            newView.isFocusableInTouchMode = true
+        }
         newOwner.resume()
         view = newView
         owner = newOwner

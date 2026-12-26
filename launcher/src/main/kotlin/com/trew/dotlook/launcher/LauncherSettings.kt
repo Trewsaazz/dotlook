@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.trew.dotlook.core.Act
@@ -26,7 +27,8 @@ import com.trew.dotlook.core.R as Core
 fun LauncherSettings(onBack: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    fun say(text: Int) = Toast.makeText(context, context.getString(text), Toast.LENGTH_LONG).show()
+    val resources = LocalResources.current
+    fun say(text: Int) = Toast.makeText(context, resources.getString(text), Toast.LENGTH_LONG).show()
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) scope.launch { say(if (withContext(Dispatchers.IO) { runCatching { context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(context.homeStore.export().toByteArray()) } }.isSuccess }) Core.string.saved else Core.string.file_failed) }
     }

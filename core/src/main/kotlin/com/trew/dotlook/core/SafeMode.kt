@@ -42,7 +42,9 @@ class SafeMode @Inject constructor(
     /** Called on every process start. Android keeps the exit reasons, including native crashes and freezes. */
     suspend fun checkCrashes(now: Long = System.currentTimeMillis()) {
         if (isActive()) return
-        val since = settings.now(SINCE).toLongOrNull() ?: 0L
+        // While an update is being installed Android may start the process before its files are ready, which looks like a crash.
+        val updated = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime + 5_000
+        val since = maxOf(settings.now(SINCE).toLongOrNull() ?: 0L, updated)
         val exits = context.getSystemService(ActivityManager::class.java)
             .getHistoricalProcessExitReasons(context.packageName, 0, 10)
             .filter { it.reason in BAD }.map { it.timestamp }

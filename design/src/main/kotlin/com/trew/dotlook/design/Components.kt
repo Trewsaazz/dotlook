@@ -82,6 +82,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -275,7 +276,7 @@ fun DotSwitch(checked: Boolean, modifier: Modifier = Modifier) {
     val x by animateDpAsState(if (checked) 25.dp else 3.dp, look.move(160), label = "knob")
     val track by animateColorAsState(if (checked) look.text else look.raised, look.move(160), label = "track")
     Box(modifier.size(52.dp, 30.dp).clip(CircleShape).background(track).border(1.dp, if (checked) look.text else look.dim, CircleShape)) {
-        Box(Modifier.offset(x, 3.dp).size(24.dp).clip(CircleShape).background(if (checked) look.background else look.dim), Alignment.Center) {
+        Box(Modifier.offset { IntOffset(x.roundToPx(), 3.dp.roundToPx()) }.size(24.dp).clip(CircleShape).background(if (checked) look.background else look.dim), Alignment.Center) {
             if (checked) Box(Modifier.size(7.dp).clip(CircleShape).background(look.accent))
         }
     }

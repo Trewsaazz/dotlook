@@ -32,7 +32,7 @@ enum class Permission(
     ACCESSIBILITY(R.string.p_accessibility, R.string.p_accessibility_why, "sliders"),
     NOTIFICATION_ACCESS(R.string.p_listener, R.string.p_listener_why, "bell"),
     NOTIFICATIONS(R.string.p_notifications, R.string.p_notifications_why, "message",
-        if (Build.VERSION.SDK_INT >= 33) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()),
+        listOf(Manifest.permission.POST_NOTIFICATIONS)),
     MODIFY_SETTINGS(R.string.p_write, R.string.p_write_why, "settings"),
     SECURE_SETTINGS(R.string.p_secure, R.string.p_secure_why, "terminal"),
     DND(R.string.p_dnd, R.string.p_dnd_why, "dnd"),
@@ -47,9 +47,9 @@ enum class Permission(
     LOCATION(R.string.p_location, R.string.p_location_why, "pin", listOf(Manifest.permission.ACCESS_COARSE_LOCATION)),
     MICROPHONE(R.string.p_mic, R.string.p_mic_why, "mic", listOf(Manifest.permission.RECORD_AUDIO)),
     AUDIO(R.string.p_audio, R.string.p_audio_why, "music",
-        listOf(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE)),
+        listOf(Manifest.permission.READ_MEDIA_AUDIO)),
     PHOTOS(R.string.p_photos, R.string.p_photos_why, "photo",
-        listOf(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE)),
+        listOf(Manifest.permission.READ_MEDIA_IMAGES)),
     ;
 
     fun granted(c: Context): Boolean = when (this) {
@@ -63,7 +63,7 @@ enum class Permission(
         DND -> c.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted
         USAGE -> c.getSystemService(AppOpsManager::class.java)
             .unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.packageName) == AppOpsManager.MODE_ALLOWED
-        FULL_SCREEN -> Build.VERSION.SDK_INT < 34 || c.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+        FULL_SCREEN -> c.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
         EXACT_ALARM -> c.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
         BATTERY -> c.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(c.packageName)
         else -> runtime.all { has(c, it) }
