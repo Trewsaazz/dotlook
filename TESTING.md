@@ -77,4 +77,7 @@ Do these in order. Tick them here and only then write "verified on device" in RO
 - [ ] Monochrome after a restart without Shizuku ("Keep access")
 - [ ] Widgets on the lock screen, if One UI offers them
 - [ ] Battery page of the phone after one day; try Battery saver mode if DotLook is above 3 %
+- [ ] Glass: One UI allows blur behind the panel (Appearance > Glass says so if not); no stutter when opening it
+- [ ] Glass: light on the rim follows the phone when you tilt it
+- [ ] First swipe for the panel works right after a restart
 - [ ] The rescue script from your computer

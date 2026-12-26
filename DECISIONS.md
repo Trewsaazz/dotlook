@@ -50,3 +50,14 @@
 40. **The edge light leaves out the top right corner**, for the same reason as the status bar.
 41. **Without a private key, release builds are signed with the debug key**, so `assembleRelease` always gives an installable APK.
     `docs/RELEASE.md` explains the limits and how to make a key.
+42. **New options never change the look on their own.** Every option of version 1.1 starts at the 1.0 look, and nothing from 1.0
+    was taken out. A complete style resets only the settings listed in `Style.KEYS` and remembers the look from before.
+43. **Glass has two honest forms.** An app gets no pixels of other apps, only a blur made by the system. So DotLook's own pages
+    draw their background themselves and really bend it. Panel, power menu, dialogs and app drawer use the system blur. Small
+    popups get tint and a lit rim without blur, because the system would blur the whole screen around them.
+44. **Readability beats transparency.** Small glass popups keep at least 78 % tint, secondary text gets brighter over other apps,
+    and high contrast switches glass off.
+45. **The edge light can only be slowed down, not sped up**, so the flash limit holds for every pattern.
+46. **A cancelled touch on the panel strip opens the panel.** Right after a start Android takes the finger over before the app sees
+    a movement. In 1.0 that first swipe was lost. A tap ends with a normal release and still does nothing.
+47. **The home screen dims slightly when it blurs.** Android leaves the blur of an activity out when its dimming is zero.

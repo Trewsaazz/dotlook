@@ -20,6 +20,7 @@ The fonts are Doto and Geist (SIL Open Font License, see `docs/licenses`).
 | System surfaces | Control panel with tiles and notifications, notification popups, status bar, volume panel, power menu, charging and low battery cards, lock screen clock, navigation pill, edge gestures, screen saver |
 | Light | Patterns around the screen edge or camera hole, rear flash patterns (slow and with a warning), flip to silence |
 | Sound | Ringtones, notification and alarm sounds, touch feedback |
+| Styles | Seven complete looks in one tap, frosted, clear or liquid glass, five dot shapes, any accent colour, about 200 settings |
 | System look | Monochrome screen, animation speed, dark mode schedule (Shizuku or one ADB command) |
 | Modes | Full, Minimal, Focus, Battery saver, Night, your own; rules by time, charger, Bluetooth, app or battery; setup files |
 | Tools | Clock with alarms, weather, calculator, notes and to-do, recorder, music, compass, gallery, quick capture, keyboard (English and Spanish) |

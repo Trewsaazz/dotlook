@@ -153,6 +153,16 @@ Nothing can be "verified on device" until the Galaxy S25 Ultra is connected.
 | [x] | Q3 | Full revert test | Interrupted change, reboot, update, revoked permission, Shizuku stop | R2 | - | high | built (emulator) |
 | [x] | Q4 | Release build and signing guide | R8 build runs | all | - | med | built (emulator) |
 
+## Phase 12: More options (1.1)
+
+| | ID | Feature | Acceptance | Depends on | Permissions | Risk | Status |
+|---|---|---|---|---|---|---|---|
+| [x] | O1 | Dot shapes, glow, unlit dots, page backgrounds, outlines, 12 accents and an own colour | Defaults look like 1.0 | D3 | - | low | built (emulator) |
+| [x] | O2 | Glass: frosted, clear, liquid | Real bending in the app, system blur elsewhere, off with high contrast | O1 | - | med | built (emulator) |
+| [x] | O3 | Seven complete styles | One tap, one undo | O1 | - | low | built (emulator) |
+| [x] | O4 | Options for status bar, panel, volume, charging, power menu, pill, clocks, home, light, keyboard, widgets | Each has a control and an effect | O1 | - | med | built (emulator) |
+| [x] | O5 | 11 wallpapers, 9 colour schemes, 6 light patterns, 6 sounds | Original, flash limit kept | - | - | low | built (emulator) |
+
 ## Ideas for later
 
 - Weather radar style dot map widget
